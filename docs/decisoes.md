@@ -32,6 +32,7 @@
 | P-09 | Paleta e componentes de [`design.md`](design.md) | Seguem as referências do dono, com o lilás mais escuro nos botões para o texto branco ficar legível |
 | P-10 | Título "Volte para o livro que ficou pela metade." e a história de um livro só: página 84, anotação feita na 81, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
 | P-11 | Tela Anotações do app na seção de anotações, em recorte e sem retoque | Mostra citação, spoiler escondido e marcadores, com o mesmo livro e a mesma frase do site |
+| P-12 | Telefone da abertura no formato da sessão do app, com Dicionário, Tradutor e Som ambiente para abrir | O dono pediu as três ferramentas, e elas ficam nesse lugar no app |
 
 ## Em aberto
 

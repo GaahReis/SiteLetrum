@@ -189,6 +189,17 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   await button('Pausar').click();
   assert.equal(await button('Retomar').count(), 1);
 
+  await button('Dicionário').click();
+  assert.equal(await page.getByText('Abertura estreita por onde passa luz ou ar.').isVisible(), true);
+  assert.equal(await page.locator('[data-clock]').isVisible(), false);
+  await button('Tradutor').click();
+  assert.equal(await page.getByText('Alguém deixou uma luz acesa.').isVisible(), true);
+  assert.equal(await page.getByText('Abertura estreita por onde passa luz ou ar.').isVisible(), false);
+  await button('Som ambiente').click();
+  assert.equal(await page.getByText('O som pausa junto com o cronômetro.').isVisible(), true);
+  await button('Som ambiente').click();
+  assert.equal(await page.locator('[data-clock]').isVisible(), true);
+
   await button('Registrar leitura de hoje').click();
   assert.equal(await page.locator('[data-streak]').textContent(), '15');
   await button('Desfazer').click();

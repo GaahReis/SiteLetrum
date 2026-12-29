@@ -38,10 +38,14 @@ const clock = $('[data-clock]');
 let elapsed = 0;
 let startedAt = 0;
 let ticking = 0;
+const GOAL = 25 * 60;
+const asClock = (seconds) => [seconds / 60, seconds % 60].map((value) => String(Math.floor(value)).padStart(2, '0')).join(':');
 const paint = () => {
   const seconds = Math.floor((elapsed + (ticking ? Date.now() - startedAt : 0)) / 1000);
-  const two = (value) => String(value).padStart(2, '0');
-  clock.textContent = `${two(Math.floor(seconds / 60))}:${two(seconds % 60)}`;
+  const left = Math.max(0, GOAL - seconds);
+  clock.textContent = asClock(seconds);
+  $('[data-goal]').textContent = left ? `Meta de 25\u00a0min · Tempo restante\u00a0${asClock(left)}` : 'Meta atingida';
+  $('[data-ring]').style.strokeDasharray = `${Math.max(0.01, 100 - (left / GOAL) * 100)} 200`;
 };
 timerButton.hidden = false;
 timerButton.addEventListener('click', () => {
@@ -57,6 +61,17 @@ timerButton.addEventListener('click', () => {
   timerButton.classList.toggle('is-running', Boolean(ticking));
   timerButton.querySelector('span').textContent = ticking ? 'Pausar' : 'Retomar';
 });
+
+// Session tools: one opens over the clock, and the same button closes it.
+const tools = document.querySelectorAll('[data-tool]');
+const setTool = (name) => {
+  for (const tool of tools) tool.setAttribute('aria-expanded', String(tool.dataset.tool === name));
+  for (const panel of document.querySelectorAll('[data-tool-panel]')) panel.hidden = panel.dataset.toolPanel !== name;
+  $('[data-session]').hidden = Boolean(name);
+};
+for (const tool of tools) {
+  tool.addEventListener('click', () => setTool(tool.getAttribute('aria-expanded') === 'true' ? '' : tool.dataset.tool));
+}
 
 // Streak: today counts as soon as the reading is recorded.
 const recordButton = $('[data-record]');

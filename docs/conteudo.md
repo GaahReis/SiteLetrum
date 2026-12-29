@@ -21,7 +21,7 @@ O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria
 | Ler junto | `#ler-junto` | Leia em dupla, sem levar spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário dela só aparece quando você termina o capítulo. |
 | Stories | `#stories` | Terminou o livro? Conte nos stories. | O Letrum transforma sua resenha em uma imagem pronta para compartilhar. |
 | Biblioteca | `#biblioteca` | Depois, ele ganha um lugar na estante. | O livro entra em Lidos e na meta do ano. Os outros continuam na página em que você parou. |
-| Outros recursos | sem âncora | Antes, durante e depois da leitura | Goodreads, código de barras, sons e retrospectiva |
+| Outros recursos | sem âncora | Antes, durante e depois da leitura | Goodreads, código de barras, dicionário, tradutor, sons e retrospectiva |
 | Dúvidas | `#duvidas` | Dúvidas sobre o Letrum | Perguntas abaixo |
 | Fechamento | sem âncora | Qual livro você vai terminar primeiro? | Muda com o estado de publicação |
 
@@ -43,7 +43,7 @@ Junto de Stories, depois do fim do livro. Título "E a leitura, como foi?" e tex
 
 ### Exemplos
 
-- **Telefone:** "A casa de agosto", página 84 de 240. O cronômetro conta de verdade.
+- **Telefone:** sessão de "A casa de agosto", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("fresta", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
 - **Anotações:** recorte da tela Anotações do app, com três itens de "A casa de agosto". A pergunta da página 81 é a mesma da frase grande.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
 - **Stories:** resenha fictícia de "A casa de agosto", com os fundos Creme, Noite e Areia.
@@ -72,6 +72,9 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Anotação | Texto com página opcional | Mostrar "Se ele nunca entrou na casa, como sabia da gaveta?" com "Página 81", como na tela do app |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
+| Dicionário | Abre no topo da sessão. Busca uma palavra em português e precisa de internet | Dizer que usa internet |
+| Tradutor | Abre no topo da sessão. Traduz no aparelho e pode baixar os idiomas no primeiro uso | Não prometer que funciona em todo aparelho |
+| Som ambiente | Seis opções: Lareira, Chuva, Natureza, Lo-fi, Jazz e Piano. Pausa e volta com o cronômetro | Usar esses nomes |
 | Despertador | Toca no horário escolhido e a sessão continua até a pessoa concluir | Não dizer que a leitura termina sozinha |
 | Meta anual | Conta os livros concluídos no ano | A contagem combina com a estante de exemplo |
 
