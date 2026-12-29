@@ -10,28 +10,31 @@
 | S-02 | A primeira entrega é uma prévia sem loja e com `noindex` | 28/12/2026 |
 | S-03 | A Biblioteca usa "Lidos", como no app | 28/12/2026 |
 | S-04 | A anotação de exemplo não leva reação. Reações aparecem separadas, como no app | 28/12/2026 |
-| S-05 | O visual usa componentes, cores e ícones originais do Letrum | 28/12/2026 |
+| S-05 | Substituída pela S-13. Os ícones originais continuam | 28/12/2026 |
 | S-06 | Sem mascotes por enquanto, inclusive na seção Metas | 28/12/2026 |
-| S-07 | Tema Ameixa como base das cores | 28/12/2026 |
+| S-07 | Substituída pela S-13 | 28/12/2026 |
 | S-08 | O exemplo da meta anual tem 3 capas e "3 de 12 livros concluídos", porque o cartão do app mostra até 3 | 28/12/2026 |
 | S-09 | Quatro fontes de skills, descritas em [`skills.md`](skills.md) | 28/12/2026 |
 | S-10 | O topo e o rodapé mostram só o nome "Letrum" escrito, sem o ícone | 28/12/2026 |
 | S-11 | Os modos de leitura incluem Pomodoro e Despertador | 28/12/2026 |
 | S-12 | As reações de exemplo deixam de ser Suspeito, Que virada, Eu sabia e Só mais um | 28/12/2026 |
+| S-13 | O site tem identidade própria: fundo claro, lilás e tons pastel, com exemplos para clicar. Não copia as cores nem o layout do app | 28/12/2026 |
 
 ## Proposto, à espera de aprovação
 
 | # | Proposta | Motivo |
 |---|---|---|
 | P-04 | Um script sem dependências (`build.mjs`) monta a página | Mantém os links em `site.config.json` e gera os dois estados de loja sem depender de JavaScript no navegador |
-| P-05 | Os números 84, 91 e 96 aparecem grandes ao longo da página | Mostram que é a mesma leitura avançando |
 | P-06 | Título "E a leitura, como foi?" e texto "Na ficha do livro, escolha as reações que combinam com ela." | Apresentam as reações separadas da anotação |
 | P-07 | Capas próprias em SVG para cinco livros fictícios | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
 | P-08 | Reações de exemplo: Chorei, Surtei, Me apaixonei e Obra-prima | Dizem como foi a leitura inteira e são fáceis de reconhecer |
+| P-09 | Paleta e componentes de [`design.md`](design.md) | Seguem as referências do dono, com o lilás mais escuro nos botões para o texto branco ficar legível |
+| P-10 | Título "Volte para o livro que ficou pela metade." e as seções Sequência, Stories, Ler junto e "Antes, durante e depois da leitura" | Mostram o que diferencia o app, só com recursos que existem nele |
 
 ## Em aberto
 
 - Arquivo vetorial do logo. Até lá, o ícone atual do app aparece só na aba do navegador e no atalho do celular
 - Capturas atuais do app. Até lá, o site usa composições de exemplo
 - Texto sobre preço e sobre a visibilidade das anotações
+- Lista de espera com e-mail: depende de onde guardar os endereços, do consentimento e da política de privacidade
 - Hospedagem e domínio

@@ -1,15 +1,18 @@
 # Conteúdo
 
-> **Resumo:** a página acompanha uma única leitura. O livro está na página 84, ganha uma anotação na 91 e termina a sessão na 96. No dia seguinte, a pessoa encontra tudo no lugar. Essa continuidade é a ideia central.
+> **Resumo:** a página convida quem parou um livro no meio a voltar para ele. Cada seção mostra um recurso do app com um exemplo que funciona ao clicar.
 
 ```mermaid
 flowchart LR
-  A["Abertura<br/>página 84"] --> B["Como funciona<br/>Tempo, Pomodoro, Páginas,<br/>Livre, Despertador"]
-  B --> C["Anotações<br/>página 91"]
-  C --> D["Biblioteca<br/>página 96"]
-  D --> E["Metas<br/>livros do ano"]
-  E --> F[Dúvidas]
-  F -.->|só com loja pública| G[Fechamento]
+  A["Abertura<br/>telefone com cronômetro"] --> B["Modos de leitura"]
+  B --> C["Sequência"]
+  C --> D["Anotações<br/>e reações"]
+  D --> E["Stories"]
+  E --> F["Ler junto"]
+  F --> G["Biblioteca<br/>e meta do ano"]
+  G --> H["Outros recursos"]
+  H --> I["Dúvidas"]
+  I --> J["Fechamento"]
 ```
 
 O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria. Nenhuma frase é atribuída a autor, livro ou leitor real.
@@ -18,14 +21,18 @@ O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria
 
 | Seção | Âncora | Título | Texto |
 |---|---|---|---|
-| Abertura | `#inicio` | Em que página você parou? | O Letrum é um app para acompanhar suas leituras. Marque a página e guarde o que você pensou enquanto lia. |
-| Como funciona | `#como-funciona` | Hoje dá tempo de ler quanto? | Leia por alguns minutos, por um número de páginas ou até a hora que você escolher. Também dá para começar sem marcar nada. |
+| Abertura | `#inicio` | Volte para o livro que ficou pela metade. | O Letrum é um app que guarda sua página, conta seu tempo de leitura e mostra quantos dias seguidos você leu. |
+| Modos | `#como-funciona` | Hoje dá tempo de ler quanto? | Leia por alguns minutos, por um número de páginas ou até a hora que você escolher. Também dá para começar sem marcar nada. |
+| Sequência | `#sequencia` | Ficou um dia sem ler? A sequência continua. | Você pode pausar por até 3 dias seguidos. Quando volta a ler, recupera as pausas. |
 | Anotações | `#anotacoes` | Eu já desconfiava dele na página 91. | Anote uma teoria enquanto lê. Quando chegar ao fim do livro, volte às suas anotações para ver se acertou. |
-| Biblioteca | `#biblioteca` | Um marcador para cada livro | Ao terminar, registre a página 96. Quando voltar à Biblioteca, você encontra o livro e pode retomar dali. |
-| Metas | sem âncora | O que você leu este ano | Na meta anual, cada livro que você termina aparece com a capa. |
+| Stories | `#stories` | Terminou o livro? Conte nos stories. | O Letrum transforma sua resenha em uma imagem pronta para compartilhar. |
+| Ler junto | `#ler-junto` | Leia em dupla, sem levar spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário dela só aparece quando você termina o capítulo. |
+| Biblioteca | `#biblioteca` | Um marcador para cada livro | Leia mais de um ao mesmo tempo e retome cada livro na página certa. |
+| Outros recursos | sem âncora | Antes, durante e depois da leitura | Goodreads, código de barras, sons e retrospectiva |
 | Dúvidas | `#duvidas` | Dúvidas sobre o Letrum | Perguntas abaixo |
+| Fechamento | sem âncora | Qual livro você vai terminar primeiro? | Muda com o estado de publicação |
 
-O menu leva a Como funciona, Anotações, Biblioteca e Dúvidas.
+O menu leva a Como funciona, Sequência, Ler junto, Biblioteca e Dúvidas. Os quatro atalhos da abertura levam a Modos, Sequência, Stories e Ler junto.
 
 ### Modos de leitura
 
@@ -43,9 +50,13 @@ Dentro de Anotações, mas separadas da nota de exemplo. Título "E a leitura, c
 
 ### Exemplos
 
-- **Abertura e modos:** "A casa de agosto", "Você parou na pág. 84".
-- **Biblioteca:** "A casa de agosto" na página 96 de 240 (40%) e "O mapa das marés" na 27 de 180 (15%).
-- **Lidos e meta anual:** "O rádio da vizinha", "Nove pedras pequenas" e "Quintal sem muro", com "3 de 12 livros concluídos".
+- **Telefone:** "A casa de agosto", página 84 de 240. O cronômetro conta de verdade.
+- **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
+- **Stories:** resenha fictícia de "O rádio da vizinha", com os fundos Creme, Noite e Areia.
+- **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 8. O comentário aparece ao tocar em "Terminei o capítulo 8".
+- **Biblioteca:** Lendo tem "A casa de agosto" (35%) e "O mapa das marés" (27 de 180, 15%). Lidos tem "O rádio da vizinha", "Nove pedras pequenas" e "Quintal sem muro", os 3 de 12 livros da meta.
+
+Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
 ### Dúvidas
 
@@ -60,20 +71,22 @@ Dentro de Anotações, mas separadas da nota de exemplo. Título "E a leitura, c
 
 | Assunto | Como o app faz | No site |
 |---|---|---|
-| Página atual | "Você parou na pág. 84", no painel que inicia a sessão | Usar esse rótulo e esse contexto |
+| Sequência | Aceita até 3 dias seguidos sem leitura. A pausa não aumenta a contagem | Não chamar de "ofensiva" |
+| Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
+| Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
 | Filtros da Biblioteca | Lendo, Lidos, Favoritos | Nunca "Concluídos" |
 | Anotação | Texto com página opcional | Mostrar "Se ele nunca entrou na casa, como sabia da gaveta?" com "Pág. 91" |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
 | Despertador | Toca no horário escolhido e a sessão continua até a pessoa concluir | Não dizer que a leitura termina sozinha |
-| Meta anual | O cartão mostra até 3 capas, as mais recentes | Capas e contagem precisam combinar |
+| Meta anual | Conta os livros concluídos no ano | A contagem combina com a estante de exemplo |
 
 ## Ações por estado de publicação
 
 | Estado | Abertura | Fim da página |
 |---|---|---|
-| **Prévia** (atual) | "Ver como funciona" | "Voltar ao início", depois das dúvidas |
-| **Android publicado** | "Ver na Google Play" e, como link secundário, "Ver como funciona" | "Qual livro você está lendo agora?" com a ação da loja |
+| **Prévia** (atual) | "Ver como funciona" | "O Letrum para Android está em preparação." |
+| **Android publicado** | "Ver na Google Play" e, como link secundário, "Ver como funciona" | "Adicione seu livro ao Letrum para Android e marque a página em que parou." com a ação da loja |
 
 A URL da loja só vale se abrir a ficha pública, sem convite. Na prévia não há lista de espera, formulário, contagem regressiva nem promessa de data.
 

@@ -23,7 +23,7 @@ npm install
 npm test
 ```
 
-Cobrem os dois estados de loja nas seis larguras com o axe, além de menu, modos, teclado, JavaScript desligado, imagens ausentes, zoom, movimento reduzido e configuração. O leitor de tela continua sendo teste manual.
+Cobrem os dois estados de loja nas seis larguras com o axe, além de menu, exemplos interativos, teclado, JavaScript desligado, imagens ausentes, zoom, movimento reduzido e configuração. O leitor de tela continua sendo teste manual.
 
 ## Metas
 

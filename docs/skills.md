@@ -50,8 +50,7 @@ IMPECCABLE_OFFLINE=1 DO_NOT_TRACK=1 npx impeccable@4.13.21 detect http://localho
 
 | A skill sugere | No Letrum |
 |---|---|
-| Impeccable aponta fundo creme e a fonte Inter como clichês | Os dois são da marca |
-| Impeccable aponta as linhas da folha de anotação como enfeite | Elas repetem a folha pautada do app |
+| Impeccable aponta fundo claro quente, lilás e a fonte Inter como clichês | O dono escolheu essa direção e a fonte é a do app |
 | Impeccable oferece direções visuais prontas e efeitos fortes (`overdrive`) | A identidade já existe e o movimento é discreto |
 | web-design-guidelines pede Title Case nos títulos | Em português, maiúscula só no início |
 | better-typography indica linhas de 60 a 75 caracteres | Média de até 60 |
