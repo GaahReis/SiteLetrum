@@ -164,18 +164,18 @@ test('menu: abre, fecha ao escolher e devolve o foco com Esc', async () => {
 test('modos: teclado troca o exemplo, mantém o foco e recarregar volta a Tempo', async () => {
   const page = await open('preview');
   const visible = () => page.locator('.mode__text:visible').allTextContents();
-  assert.match((await visible()).join(), /^Você tem 10/);
+  assert.match((await visible()).join(), /^Escolha quantos minutos/);
   await page.getByRole('radio', { name: 'Tempo' }).focus();
   await page.keyboard.press('ArrowDown');
   await page.waitForTimeout(250);
-  assert.deepEqual(await visible(), ['No modo Tempo, ligue o Pomodoro para ler 25\u00a0minutos e pausar\u00a05.']);
+  assert.deepEqual(await visible(), ['Leia por 25\u00a0minutos e descanse por\u00a05. É só ligar o Pomodoro no modo Tempo.']);
   await page.keyboard.press('ArrowDown');
   await page.waitForTimeout(250);
-  assert.deepEqual(await visible(), ['Da página\u00a084 até a\u00a096, faltam 12\u00a0páginas.']);
+  assert.deepEqual(await visible(), ['Escolha quantas páginas quer ler e veja em qual vai parar.']);
   assert.equal(await page.evaluate(() => document.activeElement.value), 'pages');
   await page.getByRole('radio', { name: 'Despertador' }).check();
   await page.waitForTimeout(250);
-  assert.deepEqual(await visible(), ['Escolha a hora de parar e o despertador avisa.']);
+  assert.deepEqual(await visible(), ['Escolha a hora de parar e leia sem olhar o relógio.']);
   await page.reload();
   assert.equal(await page.getByRole('radio', { name: 'Tempo' }).isChecked(), true);
   await page.context().close();

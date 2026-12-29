@@ -389,7 +389,7 @@ html:not(.js) .js-only { display: none; }
 /* A real screen, cropped by the end of the section */
 .capture { align-self: end; width: 100%; max-width: 23rem; margin-inline: auto; }
 .capture figcaption { margin: 0 0 1rem; color: #4b3f12; text-align: center; }
-.capture img { width: 100%; height: auto; border: 7px solid #1c1727; border-bottom: 0; border-radius: 3.25rem 3.25rem 0 0; background: #f8f0ec; }
+.capture img { width: 100%; height: auto; padding-top: 1.25rem; border: 7px solid #1c1727; border-bottom: 0; border-radius: 3.25rem 3.25rem 0 0; background: #f8f0ec; }
 
 @media (min-width: 900px) {
   .note__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: clamp(2.5rem, 6vw, 6rem); }

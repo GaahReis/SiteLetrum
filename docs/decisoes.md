@@ -26,13 +26,14 @@
 | # | Proposta | Motivo |
 |---|---|---|
 | P-04 | Um script sem dependências (`build.mjs`) monta a página | Mantém os links em `site.config.json` e gera os dois estados de loja sem depender de JavaScript no navegador |
-| P-06 | Título "E a leitura, como foi?" e texto "Na ficha do livro, escolha as reações que combinam com ela." | Apresentam as reações separadas da anotação |
+| P-06 | Título "Como foi essa leitura?" e texto "Você também pode escolher reações na ficha do livro." | Apresentam as reações separadas da anotação |
 | P-07 | Capas próprias em SVG para cinco livros fictícios | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
 | P-08 | Reações de exemplo: Chorei, Surtei, Me apaixonei e Obra-prima | Dizem como foi a leitura inteira e são fáceis de reconhecer |
 | P-09 | Paleta e componentes de [`design.md`](design.md) | Seguem as referências do dono, com o lilás mais escuro nos botões para o texto branco ficar legível |
-| P-10 | Título "Volte para o livro que ficou pela metade." e a história de um livro só: página 84, anotação feita na 81, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
+| P-10 | Título "Abra o livro e continue de onde parou." e a história de um livro só: página 84, anotação feita na 81, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
 | P-11 | Tela Anotações do app na seção de anotações, em recorte e sem retoque | Mostra citação, spoiler escondido e marcadores, com o mesmo livro e a mesma frase do site |
 | P-12 | Telefone da abertura no formato da sessão do app, com Dicionário, Tradutor e Som ambiente para abrir | O dono pediu as três ferramentas, e elas ficam nesse lugar no app |
+| P-13 | Textos da página reescritos: título com o que a pessoa consegue fazer e apoio com o como | O dono pediu a revisão de todos os textos |
 
 ## Em aberto
 
