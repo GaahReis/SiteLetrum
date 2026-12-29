@@ -22,6 +22,7 @@
 | S-14 | O site segue o [taste-skill](https://github.com/Leonxlnx/taste-skill) e as regras de toque, movimento e acessibilidade da coleção Mobile App Design, já aplicadas no app. O pedido do dono vale quando uma skill diverge | 28/12/2026 |
 | S-15 | Sem fundo amarelo nas seções. Anotações usa lilás bem claro e Avaliação, branco | 29/12/2026 |
 | S-16 | Os livros de exemplo são clássicos famosos no mundo todo e em domínio público, com capas próprias | 29/12/2026 |
+| S-17 | O redesenho a partir das necessidades de quem lê (commit `04d3a19`) foi descartado. Dele ficam só os cartões de anotação com o spoiler que aparece ao tocar | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 

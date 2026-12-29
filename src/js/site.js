@@ -85,6 +85,20 @@ recordButton.addEventListener('click', () => {
   recordButton.textContent = read ? 'Desfazer' : 'Registrar leitura de hoje';
 });
 
+// Spoiler: hidden until the reader asks for it.
+const spoilerText = $('[data-spoiler-text]');
+const spoilerButton = $('[data-spoiler]');
+const setSpoiler = (visible) => {
+  spoilerText.hidden = !visible;
+  spoilerButton.hidden = visible;
+  $('[data-spoiler-hidden]').hidden = visible;
+};
+setSpoiler(false);
+spoilerButton.addEventListener('click', () => {
+  setSpoiler(true);
+  spoilerText.focus();
+});
+
 // Goals: the sentence follows the choices.
 $('[data-goals]').addEventListener('change', (event) => {
   $(`[data-${event.target.name}]`).textContent = event.target.value.replace(' ', '\u00a0');

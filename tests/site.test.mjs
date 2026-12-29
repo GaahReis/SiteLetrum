@@ -224,6 +224,12 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   assert.equal(await page.getByRole('img', { name: '5 de 5 estrelas' }).count(), 1);
   assert.equal(await page.getByText('Li de luz acesa e dormi com a janela fechada.').isVisible(), true);
 
+  const spoiler = page.getByText('O bebê virou um porco e ninguém estranhou!');
+  assert.equal(await spoiler.isVisible(), false);
+  await button('Ver conteúdo com spoiler').click();
+  assert.equal(await spoiler.isVisible(), true);
+  assert.equal(await spoiler.evaluate((el) => el === document.activeElement), true);
+
   const comment = page.getByText('Ele criou a criatura e fugiu!');
   assert.equal(await comment.isVisible(), false);
   await button('Terminei o capítulo 5').click();
@@ -249,6 +255,7 @@ test('sem JavaScript: menu, cinco exemplos e respostas disponíveis', async () =
     const page = await open('preview', { width, javaScriptEnabled: false });
     assert.equal(await page.locator('.menu a:visible').count(), 6);
     assert.equal(await page.locator('.mode__text:visible').count(), 5);
+    assert.equal(await page.getByText('O bebê virou um porco e ninguém estranhou!').isVisible(), true);
     assert.equal(await page.locator('.pills.js-only').first().isVisible(), false);
     assert.equal(await page.locator('.menu-button').isVisible(), false);
     await page.locator('summary').first().click();

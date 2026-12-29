@@ -59,7 +59,7 @@ Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e
 ### Exemplos
 
 - **Telefone:** sessão de "Frankenstein", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("lúgubre", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
-- **Anotações:** composição com os nomes da tela do app e três itens de "Alice no País das Maravilhas". A pergunta da página 81 é a mesma da frase grande.
+- **Anotações:** três cartões de "Alice no País das Maravilhas". O primeiro tem spoiler, e o texto só aparece ao tocar em "Ver conteúdo com spoiler", como no app. O bebê vira um porco no mesmo capítulo 6 da citação. A pergunta da página 81 é a mesma da frase grande.
 - **Metas:** a frase "Quero ler 20 páginas por dia e 12 livros no ano." muda com as opções. Os valores são sugestões do app.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
 - **Avaliação:** estrelas para escolher e uma resenha fictícia de "Frankenstein".
