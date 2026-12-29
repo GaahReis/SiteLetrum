@@ -357,6 +357,7 @@ html:not(.js) .js-only { display: none; }
 
 @media (max-width: 639px) {
   .picker__books { padding-inline: 0.625rem; }
+  .pick::after { top: calc(100% - 1rem); width: 1.25rem; height: 2.25rem; margin-left: -0.625rem; }
   .pick { flex-basis: 5.5rem; }
 }
 
