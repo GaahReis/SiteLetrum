@@ -227,17 +227,8 @@
               <label class="pill"><input type="radio" name="goal-day" value="15" autocomplete="off"><span>15&nbsp;minutos</span></label>
               <label class="pill"><input type="radio" name="goal-day" value="30" autocomplete="off" checked><span>30&nbsp;minutos</span></label>
             </fieldset>
-            <div class="day-goal">
-              <div class="goal-ring">
-                <svg viewBox="0 0 200 200" aria-hidden="true" data-goal-ring><circle cx="100" cy="100" r="86" pathLength="100"/><circle cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="31.33 100" stroke-dashoffset="0"/><circle cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="14.67 100" stroke-dashoffset="-33.33"/><circle cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="24.67 100" stroke-dashoffset="-50"/></svg>
-                <p role="status" data-goal-day><b>23</b> de 30 min hoje</p>
-              </div>
-              <ul class="readings" data-readings>
-                <li>Manhã <b>10 min</b></li>
-                <li>Almoço <b>5 min</b></li>
-                <li>Noite <b>8 min</b></li>
-              </ul>
-            </div>
+            <ol class="minutes" aria-hidden="true" data-minutes><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li class="is-read"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+            <p class="goals__count" role="status" data-goal-day><b>23 de 30</b> min hoje</p>
           </div>
           <div class="goals__year">
             <fieldset class="pills js-only">
@@ -376,46 +367,52 @@
     </section>
 
     <section class="section" id="biblioteca" aria-labelledby="titulo-biblioteca">
-      <div class="wrap" data-switch>
+      <div class="wrap">
         <div class="library__text">
           <div>
-            <h2 id="titulo-biblioteca">Encontre todos os seus livros na Biblioteca.</h2>
-            <p>Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano.</p>
+            <h2 id="titulo-biblioteca">Organize o que você já leu e o que ainda quer ler.</h2>
+            <p>Mude o status de um livro quando quiser. Se ler de novo, registre a releitura sem perder as sessões e a avaliação da primeira vez.</p>
           </div>
           <!-- stores -->
         </div>
-        <figure aria-label="Estante">
+        <figure aria-label="Biblioteca" data-library>
           <fieldset class="pills js-only">
             <legend>Filtrar estante</legend>
+            <label class="pill"><input type="radio" name="shelf" value="want" autocomplete="off"><span>Quero ler</span></label>
             <label class="pill"><input type="radio" name="shelf" value="reading" autocomplete="off"><span>Lendo</span></label>
-            <label class="pill"><input type="radio" name="shelf" value="read" autocomplete="off" checked><span>Lidos</span></label>
+            <label class="pill"><input type="radio" name="shelf" value="finished" autocomplete="off" checked><span>Lidos</span></label>
+            <label class="pill"><input type="radio" name="shelf" value="paused" autocomplete="off"><span>Pausados</span></label>
+            <label class="pill"><input type="radio" name="shelf" value="abandoned" autocomplete="off"><span>Abandonados</span></label>
             <label class="pill"><input type="radio" name="shelf" value="favorites" autocomplete="off"><span>Favoritos</span></label>
           </fieldset>
-          <div class="panels" data-panels>
-            <div class="panel" data-panel="reading">
-              <h3>Lendo</h3>
-              <ul class="shelf">
-                <li><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Um estudo em vermelho</p><p>Página&nbsp;27 de 180 ·&nbsp;15%</p></div></li>
-              </ul>
+          <ul class="shelf">
+            <li data-status="want" data-times="0"><button class="shelf__book" type="button" aria-label="Dom Quixote" aria-pressed="false" disabled><img class="cover" src="images/front-dom-quixote.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Dom Quixote</p><p data-book-note>Quero ler</p></div></li>
+            <li data-status="reading" data-times="0"><button class="shelf__book" type="button" aria-label="Um estudo em vermelho" aria-pressed="false" disabled><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Um estudo em vermelho</p><p data-book-note>Página&nbsp;27 de 180 ·&nbsp;15%</p></div></li>
+            <li data-status="finished" data-times="1" data-favorite><button class="shelf__book" type="button" aria-label="Frankenstein" aria-pressed="false" disabled><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Frankenstein</p><p data-book-note>Concluído hoje</p></div></li>
+            <li data-status="finished" data-times="2" data-favorite><button class="shelf__book" type="button" aria-label="Drácula" aria-pressed="false" disabled><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Drácula</p><p data-book-note>Concluído</p></div></li>
+            <li data-status="finished" data-times="1"><button class="shelf__book" type="button" aria-label="Alice no País das Maravilhas" aria-pressed="false" disabled><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Alice no País das Maravilhas</p><p data-book-note>Concluído</p></div></li>
+            <li data-status="finished" data-times="1"><button class="shelf__book" type="button" aria-label="Orgulho e preconceito" aria-pressed="false" disabled><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Orgulho e preconceito</p><p data-book-note>Emprestado para Lia</p></div></li>
+            <li data-status="paused" data-times="0"><button class="shelf__book" type="button" aria-label="Moby Dick" aria-pressed="false" disabled><img class="cover" src="images/front-moby-dick.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Moby Dick</p><p data-book-note>Página&nbsp;112 de 640</p></div></li>
+          </ul>
+          <p class="shelf__empty" data-shelf-empty hidden></p>
+          <div class="manage js-only" data-manage>
+            <div>
+              <h3 data-manage-title>Frankenstein</h3>
+              <p role="status" data-manage-count>Lido 1 vez</p>
             </div>
-            <div class="panel is-active" data-panel="read">
-              <h3>Lidos</h3>
-              <ul class="shelf">
-                <li><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Frankenstein</p><p>Concluído hoje</p></div></li>
-                <li><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Drácula</p><p>1&nbsp;releitura concluída</p></div></li>
-                <li><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Alice no País das Maravilhas</p></div></li>
-                <li><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Orgulho e preconceito</p><p>Emprestado para Lia</p></div></li>
-              </ul>
-            </div>
-            <div class="panel" data-panel="favorites">
-              <h3>Favoritos</h3>
-              <ul class="shelf">
-                <li><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Frankenstein</p><p>Concluído hoje</p></div></li>
-                <li><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Drácula</p><p>1&nbsp;releitura concluída</p></div></li>
-              </ul>
+            <fieldset class="pills">
+              <legend>Mudar status</legend>
+              <label class="pill"><input type="radio" name="status" value="want" autocomplete="off"><span>Quero ler</span></label>
+              <label class="pill"><input type="radio" name="status" value="reading" autocomplete="off"><span>Lendo</span></label>
+              <label class="pill"><input type="radio" name="status" value="finished" autocomplete="off" checked><span>Concluído</span></label>
+              <label class="pill"><input type="radio" name="status" value="paused" autocomplete="off"><span>Pausado</span></label>
+              <label class="pill"><input type="radio" name="status" value="abandoned" autocomplete="off"><span>Abandonado</span></label>
+            </fieldset>
+            <div class="manage__actions" data-manage-actions>
+              <button class="button button--small" type="button" data-reread>Iniciar releitura</button>
+              <button class="button button--small button--quiet" type="button" data-prior>Registrar leitura anterior</button>
             </div>
           </div>
-          <p class="goal"><b>4 de 12 livros</b> concluídos no ano</p>
         </figure>
       </div>
     </section>
@@ -424,7 +421,6 @@
       <div class="wrap extras">
         <h2 id="titulo-mais">O que mais você pode fazer</h2>
         <dl>
-          <div><dt>Registre suas releituras</dt><dd>Leia de novo sem perder as sessões e a avaliação da primeira vez.</dd></div>
           <div><dt>Controle os empréstimos</dt><dd>Anote com quem está seu livro, ou de quem você pegou, e a data de devolução.</dd></div>
           <div><dt>Traga seus livros do Goodreads</dt><dd>Importe sua estante com as notas e as resenhas.</dd></div>
           <div><dt>Adicione pelo código de barras</dt><dd>Aponte a câmera para o código e encontre o livro sem digitar.</dd></div>

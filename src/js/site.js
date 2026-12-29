@@ -1,5 +1,6 @@
 // Small enhancements. Without this file the page keeps every text and link.
 const $ = (selector) => document.querySelector(selector);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Menu on narrow screens.
 const menuButton = $('.menu-button');
@@ -21,7 +22,7 @@ document.addEventListener('keydown', (event) => {
   menuButton.focus();
 });
 
-// Reading modes and shelf: the options show one example at a time.
+// Reading modes: the options show one example at a time.
 for (const group of document.querySelectorAll('[data-switch]')) {
   const panels = group.querySelector('[data-panels]');
   const show = (name) => {
@@ -99,21 +100,16 @@ spoilerButton.addEventListener('click', () => {
   spoilerText.focus();
 });
 
-// Goals: each reading of the day is an arc of the ring, each slot of the bookcase is a book.
-const READINGS = { 5: [2, 1, 1], 15: [4, 3, 5], 30: [10, 5, 8] };
+// Goals: each slot is a minute of the day or a book of the year.
+const MINUTES_READ = { 5: 4, 15: 12, 30: 23 };
 const setDayGoal = (value) => {
-  const arcs = [...$('[data-goal-ring]').children].slice(1);
-  const items = $('[data-readings]').children;
-  let start = 0;
-  READINGS[value].forEach((minutes, index) => {
-    // The 2 points left out of each arc keep the readings apart.
-    arcs[index].setAttribute('stroke-dasharray', `${(minutes / value) * 100 - 2} 100`);
-    arcs[index].setAttribute('stroke-dashoffset', `${(-start / value) * 100}`);
-    items[index].querySelector('b').textContent = `${minutes} min`;
-    start += minutes;
-  });
-  $('[data-goal-day] b').textContent = start;
-  $('[data-goal-day]').lastChild.textContent = ` de ${value} min hoje`;
+  const read = MINUTES_READ[value];
+  $('[data-minutes]').replaceChildren(...Array.from({ length: value }, (_, index) => {
+    const slot = document.createElement('li');
+    slot.classList.toggle('is-read', index < read);
+    return slot;
+  }));
+  $('[data-goal-day] b').textContent = `${read} de ${value}`;
 };
 const setYearGoal = (value) => {
   const total = parseInt(value, 10);
@@ -158,19 +154,101 @@ const setRating = (rating, value) => {
 };
 for (const rating of document.querySelectorAll('[data-rating]')) {
   setRating(rating, Number(rating.dataset.rating));
+  const choose = (star) => setRating(rating, Number(rating.dataset.rating) === star && star > 1 ? star - 0.5 : star);
   rating.addEventListener('click', ({ target }) => {
-    if (!target.matches('input')) return;
-    const star = Number(target.value);
-    setRating(rating, Number(rating.dataset.rating) === star && star > 1 ? star - 0.5 : star);
+    if (target.matches('input')) choose(Number(target.value));
+  });
+  // The browser ignores Space on a chosen radio, so the half star needs its own answer.
+  for (const type of ['keydown', 'keyup']) {
+    rating.addEventListener(type, (event) => {
+      if (event.key !== ' ' || !event.target.checked) return;
+      event.preventDefault();
+      if (type === 'keydown' && !event.repeat) choose(Number(event.target.value));
+    });
+  }
+}
+
+// Library: the chosen book changes status, and the shelf follows it.
+const library = $('[data-library]');
+const shelfBooks = [...library.querySelectorAll('.shelf li')];
+const ORDINALS = ['Segunda', 'Terceira', 'Quarta', 'Quinta', 'Sexta', 'Sétima', 'Oitava', 'Nona', 'Décima'];
+let picked;
+// A book being read again stays among the finished ones, as in the app.
+const isOnShelf = ({ dataset }, filter) => dataset.status === filter
+  || (filter === 'finished' && 'rereading' in dataset)
+  || (filter === 'favorites' && 'favorite' in dataset);
+const paintBook = () => {
+  const { status, times, note } = picked.dataset;
+  const count = Number(times);
+  const rereading = 'rereading' in picked.dataset;
+  const ordinal = ORDINALS[count - 1];
+  for (const item of shelfBooks) item.querySelector('button').setAttribute('aria-pressed', String(item === picked));
+  picked.querySelector('[data-book-note]').textContent = rereading ? 'Relendo agora' : note;
+  $('[data-manage-title]').textContent = picked.querySelector('.shelf__title').textContent;
+  let reading = '';
+  if (rereading) reading = ordinal ? `${ordinal} leitura deste livro` : `Leitura número ${count + 1} deste livro`;
+  else if (count) reading = `Lido ${count} ${count > 1 ? 'vezes' : 'vez'}`;
+  $('[data-manage-count]').textContent = reading;
+  library.querySelector(`[name="status"][value="${status}"]`).checked = true;
+  $('[data-manage-actions]').hidden = status !== 'finished';
+};
+const showShelf = (filter, keep) => {
+  const shown = shelfBooks.filter((item) => isOnShelf(item, filter));
+  for (const item of shelfBooks) item.hidden = !shown.includes(item);
+  const option = library.querySelector(`[name="shelf"][value="${filter}"]`);
+  option.checked = true;
+  $('[data-shelf-empty]').hidden = shown.length > 0;
+  $('[data-shelf-empty]').textContent = `Nenhum livro em “${option.nextElementSibling.textContent}”`;
+  $('[data-manage]').hidden = !shown.length;
+  if (!shown.length) return;
+  picked = shown.includes(keep) ? keep : shown[0];
+  paintBook();
+};
+const setStatus = (status, rereading = false) => {
+  const data = picked.dataset;
+  if (status === 'finished' && data.status !== 'finished') {
+    data.times = Number(data.times) + 1;
+    data.note = 'Concluído hoje';
+  } else if (status !== data.status) {
+    data.note = status === 'reading' ? 'Lendo agora' : '';
+  }
+  data.status = status;
+  if (rereading) data.rereading = '';
+  else delete data.rereading;
+  showShelf(status, picked);
+  picked.scrollIntoView({ block: 'nearest' });
+};
+for (const item of shelfBooks) {
+  const note = item.querySelector('[data-book-note]').textContent;
+  item.dataset.note = ['Quero ler', 'Concluído'].includes(note) ? '' : note;
+  item.querySelector('[data-book-note]').textContent = item.dataset.note;
+  item.querySelector('button').disabled = false;
+  item.querySelector('button').addEventListener('click', () => {
+    picked = item;
+    paintBook();
+    $('[data-manage]').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   });
 }
+library.addEventListener('change', ({ target }) => {
+  if (target.name === 'shelf') showShelf(target.value);
+  else setStatus(target.value);
+});
+$('[data-reread]').addEventListener('click', () => {
+  setStatus('reading', true);
+  // The button leaves with the new status, so the focus moves to the option it chose.
+  library.querySelector('[name="status"]:checked').focus({ preventScroll: true });
+});
+$('[data-prior]').addEventListener('click', () => {
+  picked.dataset.times = Number(picked.dataset.times) + 1;
+  paintBook();
+});
+showShelf('finished');
 
 // Closing shelf: a spine opens the book, a sentence becomes a note, and the note leads to the rating.
 const reader = $('[data-reader]');
 const spines = document.querySelectorAll('[data-open]');
 const books = document.querySelectorAll('[data-book]');
 const commentField = $('[data-comment-field]');
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let book;
 const setStep = (name, focus = true) => {
   for (const step of document.querySelectorAll('[data-step]')) step.hidden = step.dataset.step !== name;

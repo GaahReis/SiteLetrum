@@ -35,8 +35,8 @@ O livro de exemplo é **"Frankenstein"**, de Mary Shelley. Os livros da página 
 | Ler junto | `#ler-junto` | Leia com alguém, sem receber spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina. |
 | Avaliação | `#avaliacao` | Avalie o livro e escreva sua resenha. | Dê até 5 estrelas, conte o que achou e escolha as reações que combinam com a leitura. |
 | Stories | `#stories` | Compartilhe sua leitura nas redes sociais. | O Letrum cria a imagem com a capa do livro. Você escolhe o que mostrar, publica nos stories ou salva na galeria. |
-| Biblioteca | `#biblioteca` | Encontre todos os seus livros na Biblioteca. | Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano. |
-| Outros recursos | sem âncora | O que mais você pode fazer | Releituras, empréstimos, Goodreads, código de barras, dicionário, tradutor, sons e retrospectiva |
+| Biblioteca | `#biblioteca` | Organize o que você já leu e o que ainda quer ler. | Mude o status de um livro quando quiser. Se ler de novo, registre a releitura sem perder as sessões e a avaliação da primeira vez. |
+| Outros recursos | sem âncora | O que mais você pode fazer | Empréstimos, Goodreads, código de barras, dicionário, tradutor, sons e retrospectiva |
 | Dúvidas | `#duvidas` | Dúvidas frequentes | Perguntas abaixo |
 | Fechamento | sem âncora | Qual livro você vai abrir hoje? | Muda com o estado de publicação |
 
@@ -60,12 +60,12 @@ Junto da avaliação, com a pergunta do app: "Como foi a leitura?". Doze opçõe
 
 - **Telefone:** sessão de "Frankenstein", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("lúgubre", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
 - **Anotações:** três cartões de "Alice no País das Maravilhas". O primeiro tem spoiler, e o texto só aparece ao tocar em "Ver conteúdo com spoiler", como no app. O bebê vira um porco no mesmo capítulo 6 da citação. A pergunta da página 81 é a mesma da frase grande.
-- **Metas:** a diária aparece em minutos, num anel que soma as leituras da manhã, do almoço e da noite ("23 de 30 min hoje"). Não repete os modos, que tratam de uma sessão só. A anual aparece numa estante, com um lugar por livro ("4 de 12 livros no ano") e os mesmos quatro livros lidos da Biblioteca. Os valores das opções são sugestões do app.
+- **Metas:** as duas usam a mesma ideia, um lugar para cada unidade: a diária tem um traço por minuto ("23 de 30 min hoje") e a anual, um lugar por livro ("4 de 12 livros no ano"), com os mesmos quatro livros lidos da Biblioteca. Os valores das opções são sugestões do app.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
 - **Avaliação:** capa de "Frankenstein" ao lado das estrelas, que começam em 4,5. Tocar de novo na estrela escolhida tira metade dela, e o terceiro toque devolve, como no app. A menor nota é 1. A resenha é fictícia.
 - **Stories:** começa na sessão (25 min 10 s, "Drácula", página 168 de 420, 40%) e troca para a resenha, com 5 estrelas. A nota escolhida na seção anterior é de outro livro e não muda esta. Aceita os fundos Creme, Noite e Areia.
 - **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 5, em que a criatura ganha vida. O comentário aparece ao tocar em "Terminei o capítulo 5".
-- **Biblioteca:** começa em Lidos, com "Frankenstein" recém-concluído, "Drácula", "Alice no País das Maravilhas" e "Orgulho e preconceito", os 4 de 12 livros da meta. "Drácula" tem uma releitura e "Orgulho e preconceito" está emprestado para Lia, pessoa fictícia. Lendo tem "Um estudo em vermelho" (27 de 180, 15%).
+- **Biblioteca:** começa em Lidos, com "Frankenstein", "Drácula" (lido 2 vezes), "Alice no País das Maravilhas" e "Orgulho e preconceito" (emprestado para Lia, pessoa fictícia). "Um estudo em vermelho" está em Lendo, "Dom Quixote" em Quero ler e "Moby Dick" em Pausados. Tocar num livro abre o status dele embaixo da estante. Ao mudar o status, a estante acompanha o livro. Um livro concluído também mostra "Iniciar releitura", que o leva para Lendo sem tirar de Lidos, e "Registrar leitura anterior", que soma uma leitura.
 - **Fechamento:** estante com seis lombadas de colecionador, da maior para a menor, cada uma com título, autor, um símbolo da história e "Letrum" no pé, como o nome da editora: "Dom Quixote", "Moby Dick", "Drácula", "Orgulho e preconceito", "Frankenstein" e "Alice no País das Maravilhas". A lombada abre o livro em papel, fora do telefone, porque o Letrum não é leitor de e-book. A pessoa toca numa frase, anota, escolhe o marcador, salva e avalia, com os rótulos do app. O que ela escreve não sai da página nem fica guardado.
 - **Trechos do fechamento:** traduções próprias, feitas do texto original em domínio público. Não copie tradução publicada: ela tem direitos próprios. "[…]" marca o corte. Capítulos: 1 de "Dom Quixote", "Moby Dick", "Orgulho e preconceito" e "Alice", 2 de "Drácula" e 5 de "Frankenstein".
 
@@ -87,7 +87,7 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Sequência | Aceita até 3 dias seguidos sem leitura. A pausa não aumenta a contagem | Usar o texto da tela Proteção da sequência, sem mudar. Não chamar de "ofensiva" |
 | Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
 | Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
-| Filtros da Biblioteca | Lendo, Lidos, Favoritos | Nunca "Concluídos" |
+| Filtros da Biblioteca | Quero ler, Lendo, Lidos, Pausados, Abandonados e Favoritos. No livro, o status é Concluído, Pausado ou Abandonado | Nunca "Concluídos" no filtro |
 | Anotação | Texto com página opcional | Mostrar "E se o Gato for o único que fala a verdade?" com "Página 81", como na tela do app |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |

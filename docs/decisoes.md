@@ -31,6 +31,8 @@
 | S-23 | Botões de download em várias seções, desabilitados e com "Em breve" enquanto não houver link das lojas | 29/12/2026 |
 | S-24 | Sem legendas "Exemplo de…" na página: davam cara de trabalho de faculdade | 29/12/2026 |
 | S-25 | A avaliação mostra a capa do livro, aceita meia estrela no segundo toque e deixa escolher as reações | 29/12/2026 |
+| S-26 | A meta do dia deixa o anel com manhã, almoço e noite, que ficou estranho, e passa a ter um traço por minuto | 29/12/2026 |
+| S-27 | A Biblioteca deixa mudar o status do livro e registrar releituras na própria página | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
