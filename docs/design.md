@@ -41,7 +41,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 ## Layout
 
 - **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
-- **Telas largas** (900 por 560 px ou mais): o texto rola, e o telefone fica parado e troca de tela. Do convite ao recado, dois telefones ficam lado a lado a partir de 1100 px.
+- **Telas largas** (900 por 560 px ou mais): o texto rola, e o telefone fica parado e troca de tela. No Ler junto, dois telefones ficam lado a lado a partir de 1100 px.
 - **Telas estreitas:** texto, controle e telefone em sequência. No Ler junto, um telefone por vez, que troca de pessoa.
 - **O comentário da Marina** é o envelope na linha de leitura do cabeçalho. Fica na posição exata em que o comentário abre.
 - **Um elemento domina cada cena.** O controle fica junto do resultado que ele muda.

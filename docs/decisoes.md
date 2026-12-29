@@ -35,6 +35,8 @@
 | S-27 | A Biblioteca deixa mudar o status do livro e registrar releituras na própria página | 29/12/2026 |
 | S-28 | A página vira uma história guiada pela rolagem, com um livro escolhido pela pessoa, e volta a usar os mascotes do app | 29/12/2026 |
 | S-29 | Ações: "Escolher um livro", "Conhecer o Letrum" e "Experimentar novamente". "Em breve" é texto, sem beta, data nem botão desabilitado. A estrutura aceita os links do beta e das lojas | 29/12/2026 |
+| S-30 | O Ler junto não mostra o recado para um capítulo futuro | 29/12/2026 |
+| S-31 | O Impeccable é a skill de revisão visual do site, sem o hook automático | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
@@ -49,6 +51,7 @@
 | P-14 | Ler junto antes de terminar o livro, diferente do roteiro, que voltava no tempo | A ordem fica a da leitura, sem explicar uma volta ao passado |
 | P-15 | O comentário da Marina aparece fechado na abertura e só abre no capítulo 8 | Dá um motivo para seguir a rolagem e mostra a proteção contra spoiler |
 | P-16 | Meta do dia em um mostrador de 60 traços | O roteiro pede um círculo, e o anel anterior foi recusado |
+| P-18 | Revisão com o Impeccable: saem a cena de Estatísticas, que repetia o fim da sessão, e o item Metas do menu; o menu marca a seção atual, o ano enche conforme os minutos e as reações ficam em colunas | Menos repetição, e cada escolha muda algo visível |
 | P-17 | O site só emite eventos no próprio navegador, sem enviar nada ([`eventos.md`](eventos.md)) | Deixa a medição pronta sem coletar dados antes de uma decisão |
 
 ## Em aberto

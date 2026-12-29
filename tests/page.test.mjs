@@ -118,10 +118,10 @@ test('teclado: o primeiro Tab leva ao atalho de conteúdo', async () => {
 test('sem JavaScript: as cenas, os dois telefones e as respostas continuam na página', async () => {
   for (const width of [320, 1440]) {
     const page = await open('preview', { width, javaScriptEnabled: false });
-    assert.equal(await page.locator('.menu a:visible').count(), width < 1024 ? 7 : 6);
+    assert.equal(await page.locator('.menu a:visible').count(), width < 1024 ? 6 : 5);
     const steps = page.locator('.step__stage');
     for (let i = 0; i < (await steps.count()); i += 1) assert.equal(await steps.nth(i).isVisible(), true);
-    assert.equal(await page.locator('.pair__one:visible').count(), 8);
+    assert.equal(await page.locator('.pair__one:visible').count(), 6);
     assert.equal(await page.getByText('EU SABIA QUE TINHA').first().isVisible(), true);
     assert.equal(await page.locator('.js-only:visible').count(), 0);
     assert.equal(await page.locator('.menu-button').isVisible(), false);

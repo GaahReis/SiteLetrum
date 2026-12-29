@@ -84,11 +84,6 @@ const state = {
 };
 const initial = structuredClone(state);
 const coverOf = (slug) => `images/${BOOKS[slug].cover}-${slug}.svg`;
-const duration = (minutes) => {
-  const hours = Math.floor(minutes / 60);
-  if (!hours) return `${minutes} min`;
-  return minutes % 60 ? `${hours} h ${minutes % 60} min` : `${hours} h`;
-};
 const asClock = (seconds) => [seconds / 60, seconds % 60].map((value) => String(Math.floor(value)).padStart(2, '0')).join(':');
 const pagesRead = () => Math.max(3, Math.round(state.minutes * 0.8));
 const alarmAt = () => {
@@ -118,7 +113,7 @@ const paint = () => {
     ...book, minutes: state.minutes, hours: Math.round((state.minutes * 365) / 60), pagesRead: read, pageNow: now,
     percent: Math.round((now / book.total) * 100), language: book.language ?? 'inglês para português',
     modeName: MODES[state.mode], modeValue, modeUnit, modeNote, modeStart, toolClock: asClock(state.minutes * 24),
-    weekTime: duration(state.minutes * 7), weekPages: read * 7, review: state.stars && state.stars < 3 ? LOW_REVIEW : book.review,
+    review: state.stars && state.stars < 3 ? LOW_REVIEW : book.review,
   };
   for (const node of bound) if (node.dataset.b in values) write(node, values[node.dataset.b]);
   $('[data-original]').lang = book.lang ?? 'en';
@@ -126,6 +121,7 @@ const paint = () => {
   const before = READ_BEFORE.filter((slug) => slug !== state.book).slice(0, 3);
   readCovers.forEach((image, index) => { if (!image.src.endsWith(coverOf(before[index]))) image.src = coverOf(before[index]); });
   for (const bar of $$('[data-progress-bar]')) bar.style.setProperty('--fill', `${values.percent}%`);
+  $('[data-days]').style.setProperty('--hour', `${Math.round((state.minutes / 60) * 100)}%`);
 
   for (const page of $$('[data-page]')) page.hidden = page.dataset.page !== state.book;
   const phrases = $$(`[data-page="${state.book}"] input`);
@@ -172,6 +168,18 @@ const set = (change) => {
 const days = $('[data-days]');
 days.append(...Array.from({ length: 365 }, () => document.createElement('i')));
 let daysOn = 0;
+
+// The menu shows where the reader is.
+const places = $$('.menu li a[href^="#"]').map((link) => [link, $(link.hash)]).filter(([link]) => !['#estante', '#baixar'].includes(link.hash));
+const markPlace = (line) => {
+  const ended = $('#memoria').getBoundingClientRect().top <= line && $('#biblioteca').getBoundingClientRect().top > line;
+  const current = !ended && places.filter(([, place]) => place.getBoundingClientRect().top <= line).at(-1)?.[0];
+  for (const [link] of places) {
+    if (link === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+};
+
 const fillDays = (progress) => {
   const target = Math.round(progress * 365);
   for (; daysOn < target; daysOn += 1) days.children[daysOn].classList.add('is-on');
@@ -475,7 +483,7 @@ const wide = matchMedia('(min-width: 900px) and (min-height: 560px)');
 const wideDuo = matchMedia('(min-width: 1100px) and (min-height: 560px)');
 const journey = $('[data-journey]');
 // The light of the journey in each scene. On the way back it changes back.
-const LIGHT = { timer: 'night', tools: 'night', note: 'night', done: 'dusk', 'duo-invite': 'dusk', 'duo-pace': 'deep', 'duo-reveal': 'open', 'duo-letter': 'deep', stats: 'paper', review: 'paper', share: 'paper' };
+const LIGHT = { timer: 'night', tools: 'night', note: 'night', done: 'dusk', 'duo-invite': 'dusk', 'duo-pace': 'deep', 'duo-reveal': 'open', review: 'paper', share: 'paper' };
 $('.story--deep').classList.remove('story--deep');
 const setLight = (step) => {
   const light = LIGHT[step] ?? 'mist';
@@ -486,7 +494,7 @@ const setLight = (step) => {
 const seal = $('[data-seal]');
 const readingLine = $('.reading-line');
 const chapters = $$('[data-chapter]');
-const DONE = { done: 'session_complete', 'duo-reveal': 'coreading_view', 'duo-letter': 'experience_complete' };
+const DONE = { done: 'session_complete', 'duo-reveal': 'coreading_view', share: 'experience_complete' };
 const revealed = $('#duo-revela');
 const active = new Map();
 const activate = (item) => {
@@ -549,6 +557,7 @@ const update = () => {
     if (top <= height * 0.55 && bottom >= height * 0.55) break;
   }
   setLight(scene?.step.dataset.step);
+  markPlace(height * 0.5);
   // The seal sits where the comment opens.
   const target = revealed.getBoundingClientRect().top + scrollY - height * 0.4;
   const place = clamp(target / Math.max(1, root.scrollHeight - height));

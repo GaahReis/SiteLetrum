@@ -41,9 +41,8 @@ A ordem é a da leitura: ler junto vem antes de terminar e avaliar o livro.
 | Dicionário e tradutor | sem âncora | Apareceu uma palavra estranha? Procure ali mesmo. |
 | Anotação | sem âncora | Guarde a frase que fez você parar. |
 | Fim da sessão | sem âncora | 20 minutos depois, veja quanto você avançou. |
-| Ler junto | `#ler-junto` | O mesmo livro, dois ritmos. · Já quis comentar uma cena sem dar spoiler? · Capítulo 8. Agora você pode ler. · Deixe um recado para quando ela chegar lá. |
-| Estatísticas | `#memoria` | Veja o que você já leu. |
-| Avaliação | sem âncora | Um dia, chega a última página. E aí, o que achou? |
+| Ler junto | `#ler-junto` | O mesmo livro, dois ritmos. · Já quis comentar uma cena sem dar spoiler? · Capítulo 8. Agora você pode ler. |
+| Avaliação | `#memoria` | Um dia, chega a última página. E aí, o que achou? |
 | Compartilhar | sem âncora | Quem ia gostar desse livro? |
 | Biblioteca | `#biblioteca` | Organize o que você já leu e o que ainda quer ler. |
 | Outros recursos | sem âncora | O que mais você pode fazer |
@@ -65,9 +64,9 @@ Junto da avaliação, com a pergunta do app: "Como foi a leitura?". Doze opçõe
 ### Demonstração
 
 - **Um estado só:** livro, minutos, modo, meta do ano, som, frase anotada, comentário, marcador, nota, reações e fundo do story valem na página inteira, inclusive ao voltar. "Experimentar novamente" recomeça.
-- **Ano de leitura:** minutos por dia vezes 365, arredondado em horas ("cerca de 122 horas" com 20 minutos). O texto diz "pode chegar a".
+- **Ano de leitura:** um bloco por dia, cheio na proporção de minutos por hora. O total é minutos por dia vezes 365, arredondado em horas ("cerca de 122 horas" com 20 minutos). O texto diz "pode chegar a".
 - **Sons:** os seis do app. Só tocam depois do toque em "Ouvir", e a página carrega o arquivo nesse momento.
-- **Ler junto:** a pessoa lê até o capítulo 8, Marina já passou dele. O comentário fica fechado até "Terminei o capítulo 8". No recado, os papéis se invertem.
+- **Ler junto:** a pessoa lê até o capítulo 8, Marina já passou dele. O comentário fica fechado até "Terminei o capítulo 8".
 - **Anotações pessoais** nunca aparecem no telefone da Marina nem na imagem de compartilhar.
 - **Trechos dos livros:** traduções próprias, feitas do texto original em domínio público. "[…]" marca o corte.
 - **O que a pessoa escreve** não sai da página nem fica guardado.

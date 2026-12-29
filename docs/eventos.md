@@ -24,7 +24,7 @@ sequenceDiagram
 | `note_create` | Escreve um comentário | nenhum |
 | `session_complete` | Chega ao fim da sessão | nenhum |
 | `coreading_view` | O comentário da Marina abre | nenhum |
-| `experience_complete` | Chega ao recado | nenhum |
+| `experience_complete` | Chega à imagem para compartilhar | nenhum |
 | `share_preview` | Muda a imagem para compartilhar | conteúdo ou fundo |
 | `store_click` | Abre uma loja | `store` |
 

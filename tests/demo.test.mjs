@@ -232,7 +232,7 @@ test('movimento reduzido: tudo pronto, sem transição e com os dois telefones',
   const page = await open('preview', { width: 390, reducedMotion: 'reduce' });
   await settle(page);
   assert.equal(await page.locator('[data-goal-read]').textContent(), '20');
-  assert.equal(await page.locator('.pair__one:visible').count(), 8);
+  assert.equal(await page.locator('.pair__one:visible').count(), 6);
   assert.equal(await page.locator('.days .is-on').count(), 365);
   const moving = await page.$$eval('main *', (all) => all.filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01).length);
   assert.equal(moving, 0);
@@ -281,7 +281,7 @@ test('o selo do comentário abre no capítulo 8 e fecha na volta', async () => {
   const page = await open('preview');
   const isOpen = () => page.locator('[data-seal]').evaluate((el) => el.classList.contains('is-open'));
   assert.equal(await isOpen(), false);
-  await scrollTo(page, '[data-step=duo-letter] .step__text');
+  await scrollTo(page, '[data-step=review] .step__text');
   assert.equal(await isOpen(), true);
   await scrollTo(page, '[data-step=duo-invite] .step__text');
   assert.equal(await isOpen(), false);
@@ -302,5 +302,27 @@ test('escolher um livro leva o foco à estante, e experimentar novamente recome�
   assert.equal(await focused(), 'frankenstein');
   assert.deepEqual(await texts(page, 'minutes'), ['20']);
   assert.equal(await page.locator('[data-comment]').textContent(), '');
+  await page.context().close();
+});
+
+test('o menu mostra onde a pessoa está', async () => {
+  const page = await open('preview');
+  const current = () => page.locator('.menu [aria-current]').allTextContents();
+  assert.deepEqual(await current(), []);
+  await scrollTo(page, '[data-step=note] .step__text');
+  assert.deepEqual(await current(), ['Sessão']);
+  await scrollTo(page, '[data-step=duo-pace] .step__text');
+  assert.deepEqual(await current(), ['Ler junto']);
+  await scrollTo(page, '[data-step=share] .step__text');
+  assert.deepEqual(await current(), []);
+  await page.context().close();
+});
+
+test('o ano enche conforme os minutos escolhidos', async () => {
+  const page = await open('preview');
+  const hour = () => page.locator('[data-days]').evaluate((el) => el.style.getPropertyValue('--hour'));
+  assert.equal(await hour(), '33%');
+  await page.locator('[name=minutes][value="60"]').check();
+  assert.equal(await hour(), '100%');
   await page.context().close();
 });
