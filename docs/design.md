@@ -72,5 +72,5 @@ O movimento só responde a uma escolha: cor, opacidade e deslocamento de até 26
 - As capas são desenhos próprios em SVG, com o título convertido em traço. Fotos e capturas usam WebP; captura de tela, sem perda.
 - Tamanhos responsivos e dimensões reservadas.
 - A primeira imagem carrega sem atraso; as demais, sob demanda.
-- Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro Orgulho e preconceito".
+- Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro Frankenstein".
 - Capas de livros reais só com autorização.

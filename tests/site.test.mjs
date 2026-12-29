@@ -192,11 +192,11 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   await button('Dicionário').click();
   const [ground, ink] = await button('Dicionário').evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
   assert.deepEqual([ground, ink], ['rgb(77, 43, 163)', 'rgb(255, 255, 255)'], 'ícone aberto legível com o mouse em cima');
-  assert.equal(await page.getByText('Que mostra orgulho e se acha superior aos outros.').isVisible(), true);
+  assert.equal(await page.getByText('Triste e sombrio, a ponto de dar medo.').isVisible(), true);
   assert.equal(await page.locator('[data-clock]').isVisible(), false);
   await button('Tradutor').click();
-  assert.equal(await page.getByText('Até este momento, eu não me conhecia.').isVisible(), true);
-  assert.equal(await page.getByText('Que mostra orgulho e se acha superior aos outros.').isVisible(), false);
+  assert.equal(await page.getByText('Cuidado: não tenho medo de nada, e por isso sou poderoso.').isVisible(), true);
+  assert.equal(await page.getByText('Triste e sombrio, a ponto de dar medo.').isVisible(), false);
   await button('Som ambiente').click();
   assert.equal(await page.getByText('O som pausa junto com o cronômetro.').isVisible(), true);
   await button('Som ambiente').click();
@@ -221,12 +221,12 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   assert.equal(await page.getByText('Onde parei').isVisible(), true);
   await page.getByRole('radio', { name: 'Resenha' }).check();
   assert.equal(await page.getByText('Onde parei').isVisible(), false);
-  assert.equal(await page.getByRole('img', { name: '3 de 5 estrelas' }).count(), 1);
-  assert.equal(await page.locator('.stars .is-off').count(), 2);
+  assert.equal(await page.getByRole('img', { name: '5 de 5 estrelas' }).count(), 1);
+  assert.equal(await page.getByText('Li de luz acesa e dormi com a janela fechada.').isVisible(), true);
 
-  const comment = page.getByText('Eu não esperava esse pedido!');
+  const comment = page.getByText('Ele criou a criatura e fugiu!');
   assert.equal(await comment.isVisible(), false);
-  await button('Terminei o capítulo 34').click();
+  await button('Terminei o capítulo 5').click();
   assert.equal(await comment.isVisible(), true);
 
   await page.getByRole('radio', { name: 'Lendo' }).check();

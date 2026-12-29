@@ -90,22 +90,14 @@ $('[data-goals]').addEventListener('change', (event) => {
   $(`[data-${event.target.name}]`).textContent = event.target.value.replace(' ', '\u00a0');
 });
 
-// Review: the stars chosen here are the ones in the image.
-$('[data-rating]').addEventListener('change', (event) => {
-  const rating = Number(event.target.value);
-  const stars = $('[data-stars]');
-  stars.setAttribute('aria-label', `${rating} de 5 estrelas`);
-  [...stars.children].forEach((star, index) => star.classList.toggle('is-off', index >= rating));
-});
-
 // Reading together: the comment waits for the end of the chapter.
 const finishButton = $('[data-finish]');
 const setFinished = (finished) => {
   $('[data-hidden]').hidden = finished;
   $('[data-comment]').hidden = !finished;
   $('[data-path]').classList.toggle('is-finished', finished);
-  $('[data-chapter]').textContent = `terminou o capítulo\u00a0${finished ? 34 : 33}`;
-  finishButton.textContent = finished ? 'Voltar ao capítulo 33' : 'Terminei o capítulo 34';
+  $('[data-chapter]').textContent = `terminou o capítulo\u00a0${finished ? 5 : 4}`;
+  finishButton.textContent = finished ? 'Voltar ao capítulo 4' : 'Terminei o capítulo 5';
 };
 finishButton.hidden = false;
 setFinished(false);

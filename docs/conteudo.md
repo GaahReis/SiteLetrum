@@ -1,26 +1,26 @@
 # Conteúdo
 
-> **Resumo:** a página convida a abrir o livro e continuar de onde parou. A leitura de "Orgulho e preconceito" atravessa a página: começa na 84, ganha uma anotação, é comentada em dupla, vira resenha e termina na estante.
+> **Resumo:** a página convida a abrir o livro e continuar de onde parou. A leitura de "Frankenstein" atravessa a página: começa na 84, é comentada em dupla, ganha resenha e termina na estante. As anotações são de "Alice no País das Maravilhas", e a imagem para compartilhar é de "Drácula".
 
 ```mermaid
 flowchart LR
   A["Abertura<br/>página 84"] --> B["Modos<br/>até a página 96"] --> C["Anotação<br/>página 81"] --> M["Metas<br/>dia e ano"] --> D["Sequência<br/>14 dias"]
-  D --> E["Ler junto<br/>capítulo 34"] --> R["Avaliação<br/>estrelas e resenha"] --> F["Stories<br/>sessão ou resenha"] --> G["Biblioteca<br/>em Lidos"] --> H["Recursos e dúvidas"] --> I["Fechamento"]
+  D --> E["Ler junto<br/>capítulo 5"] --> R["Avaliação<br/>estrelas e resenha"] --> F["Stories<br/>sessão ou resenha"] --> G["Biblioteca<br/>em Lidos"] --> H["Recursos e dúvidas"] --> I["Fechamento"]
 ```
 
-O livro de exemplo é **"Orgulho e preconceito"**, de Jane Austen. Os livros da página são famosos no mundo todo e estão em domínio público no Brasil: o prazo é de 70 anos a partir de 1º de janeiro do ano seguinte à morte do autor ([Lei 9.610, art. 41](https://legis.senado.leg.br/norma/551486/publicacao/15716667)).
+O livro de exemplo é **"Frankenstein"**, de Mary Shelley. Os livros da página são famosos no mundo todo e estão em domínio público no Brasil: o prazo é de 70 anos a partir de 1º de janeiro do ano seguinte à morte do autor ([Lei 9.610, art. 41](https://legis.senado.leg.br/norma/551486/publicacao/15716667)).
 
 | Livro | Autor | Morte |
 |---|---|---|
-| Orgulho e preconceito | Jane Austen | 1817 |
+| Frankenstein | Mary Shelley | 1851 |
 | Drácula | Bram Stoker | 1912 |
 | Alice no País das Maravilhas | Lewis Carroll | 1898 |
-| Frankenstein | Mary Shelley | 1851 |
+| Orgulho e preconceito | Jane Austen | 1817 |
 | Um estudo em vermelho | Arthur Conan Doyle | 1930 |
 
 - **Capas:** desenhos próprios. A capa de uma edição atual e a imagem dos filmes podem ter direitos. A criatura de Frankenstein segue a descrição do livro (pele amarelada, cabelo preto e comprido), não a maquiagem do cinema, com cabeça reta e parafusos.
-- **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "She is tolerable, but not handsome enough to tempt me" é do [capítulo 3](https://www.gutenberg.org/cache/epub/1342/pg1342.html). "Till this moment I never knew myself." é do [capítulo 36](https://americanliterature.com/author/jane-austen/book/pride-and-prejudice/chapter-36).
-- **Páginas:** de uma edição de exemplo com 240 páginas.
+- **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "We're all mad here. I'm mad. You're mad." é do [capítulo 6 de Alice](https://etc.usf.edu/lit2go/1/alices-adventures-in-wonderland/16/chapter-vi-pig-and-pepper). "Beware, for I am fearless and therefore powerful." é do [capítulo 20 de Frankenstein](https://etc.usf.edu/lit2go/128/frankenstein-or-the-modern-prometheus/2310/chapter-20).
+- **Páginas:** de edições de exemplo: "Frankenstein" com 240 páginas e "Drácula" com 420.
 - **Leitores:** as anotações, a resenha e o comentário são fictícios.
 
 ## Seções
@@ -58,14 +58,14 @@ Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e
 
 ### Exemplos
 
-- **Telefone:** sessão de "Orgulho e preconceito", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("altivo", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
-- **Anotações:** composição com os nomes da tela do app e três itens de "Orgulho e preconceito". A pergunta da página 81 é a mesma da frase grande.
+- **Telefone:** sessão de "Frankenstein", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("lúgubre", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
+- **Anotações:** composição com os nomes da tela do app e três itens de "Alice no País das Maravilhas". A pergunta da página 81 é a mesma da frase grande.
 - **Metas:** a frase "Quero ler 20 páginas por dia e 12 livros no ano." muda com as opções. Os valores são sugestões do app.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
-- **Avaliação:** estrelas para escolher e uma resenha fictícia de "Orgulho e preconceito".
-- **Stories:** começa na sessão (25 min 10 s, página 96 de 240, 40%) e troca para a resenha, com as estrelas escolhidas na seção anterior. Aceita os fundos Creme, Noite e Areia.
-- **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 34, o do pedido de casamento. O comentário aparece ao tocar em "Terminei o capítulo 34".
-- **Biblioteca:** começa em Lidos, com "Orgulho e preconceito" recém-concluído, "Drácula", "Alice no País das Maravilhas" e "Frankenstein", os 4 de 12 livros da meta. "Drácula" tem uma releitura e "Frankenstein" está emprestado para Lia, pessoa fictícia. Lendo tem "Um estudo em vermelho" (27 de 180, 15%).
+- **Avaliação:** estrelas para escolher e uma resenha fictícia de "Frankenstein".
+- **Stories:** começa na sessão (25 min 10 s, "Drácula", página 168 de 420, 40%) e troca para a resenha, com 5 estrelas. A nota escolhida na seção anterior é de outro livro e não muda esta. Aceita os fundos Creme, Noite e Areia.
+- **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 5, em que a criatura ganha vida. O comentário aparece ao tocar em "Terminei o capítulo 5".
+- **Biblioteca:** começa em Lidos, com "Frankenstein" recém-concluído, "Drácula", "Alice no País das Maravilhas" e "Orgulho e preconceito", os 4 de 12 livros da meta. "Drácula" tem uma releitura e "Orgulho e preconceito" está emprestado para Lia, pessoa fictícia. Lendo tem "Um estudo em vermelho" (27 de 180, 15%).
 
 Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
@@ -86,7 +86,7 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
 | Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
 | Filtros da Biblioteca | Lendo, Lidos, Favoritos | Nunca "Concluídos" |
-| Anotação | Texto com página opcional | Mostrar "Será que eu julguei o Darcy cedo demais?" com "Página 81", como na tela do app |
+| Anotação | Texto com página opcional | Mostrar "E se o Gato for o único que fala a verdade?" com "Página 81", como na tela do app |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
 | Avaliação | De 1 a 5 estrelas, com meia estrela no segundo toque. A resenha é opcional | Chamar de "resenha", não de "análise" |
