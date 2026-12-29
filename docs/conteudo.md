@@ -1,14 +1,27 @@
 # Conteúdo
 
-> **Resumo:** a página convida a abrir o livro e continuar de onde parou. A leitura de "A casa de agosto" atravessa a página: começa na 84, ganha uma anotação, é comentada em dupla, vira resenha e termina na estante.
+> **Resumo:** a página convida a abrir o livro e continuar de onde parou. A leitura de "Orgulho e preconceito" atravessa a página: começa na 84, ganha uma anotação, é comentada em dupla, vira resenha e termina na estante.
 
 ```mermaid
 flowchart LR
   A["Abertura<br/>página 84"] --> B["Modos<br/>até a página 96"] --> C["Anotação<br/>página 81"] --> M["Metas<br/>dia e ano"] --> D["Sequência<br/>14 dias"]
-  D --> E["Ler junto<br/>capítulo 8"] --> R["Avaliação<br/>estrelas e resenha"] --> F["Stories<br/>sessão ou resenha"] --> G["Biblioteca<br/>em Lidos"] --> H["Recursos e dúvidas"] --> I["Fechamento"]
+  D --> E["Ler junto<br/>capítulo 34"] --> R["Avaliação<br/>estrelas e resenha"] --> F["Stories<br/>sessão ou resenha"] --> G["Biblioteca<br/>em Lidos"] --> H["Recursos e dúvidas"] --> I["Fechamento"]
 ```
 
-O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria. Nenhuma frase é atribuída a autor, livro ou leitor real.
+O livro de exemplo é **"Orgulho e preconceito"**, de Jane Austen. Os livros da página são famosos no mundo todo e estão em domínio público no Brasil: o prazo é de 70 anos a partir de 1º de janeiro do ano seguinte à morte do autor ([Lei 9.610, art. 41](https://legis.senado.leg.br/norma/551486/publicacao/15716667)).
+
+| Livro | Autor | Morte |
+|---|---|---|
+| Orgulho e preconceito | Jane Austen | 1817 |
+| Drácula | Bram Stoker | 1912 |
+| Alice no País das Maravilhas | Lewis Carroll | 1898 |
+| Frankenstein | Mary Shelley | 1851 |
+| Um estudo em vermelho | Arthur Conan Doyle | 1930 |
+
+- **Capas:** desenhos próprios. A capa de uma edição atual e a imagem dos filmes podem ter direitos.
+- **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "She is tolerable, but not handsome enough to tempt me" é do [capítulo 3](https://www.gutenberg.org/cache/epub/1342/pg1342.html). "Till this moment I never knew myself." é do [capítulo 36](https://americanliterature.com/author/jane-austen/book/pride-and-prejudice/chapter-36).
+- **Páginas:** de uma edição de exemplo com 240 páginas.
+- **Leitores:** as anotações, a resenha e o comentário são fictícios.
 
 ## Seções
 
@@ -45,14 +58,14 @@ Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e
 
 ### Exemplos
 
-- **Telefone:** sessão de "A casa de agosto", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("fresta", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
-- **Anotações:** recorte da tela Anotações do app, sem o botão "Voltar", com três itens de "A casa de agosto". A pergunta da página 81 é a mesma da frase grande.
+- **Telefone:** sessão de "Orgulho e preconceito", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("altivo", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
+- **Anotações:** composição com os nomes da tela do app e três itens de "Orgulho e preconceito". A pergunta da página 81 é a mesma da frase grande.
 - **Metas:** a frase "Quero ler 20 páginas por dia e 12 livros no ano." muda com as opções. Os valores são sugestões do app.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
-- **Avaliação:** estrelas para escolher e uma resenha fictícia de "A casa de agosto".
+- **Avaliação:** estrelas para escolher e uma resenha fictícia de "Orgulho e preconceito".
 - **Stories:** começa na sessão (25 min 10 s, página 96 de 240, 40%) e troca para a resenha, com as estrelas escolhidas na seção anterior. Aceita os fundos Creme, Noite e Areia.
-- **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 8. O comentário aparece ao tocar em "Terminei o capítulo 8".
-- **Biblioteca:** começa em Lidos, com "A casa de agosto" recém-concluído, "O rádio da vizinha", "Nove pedras pequenas" e "Quintal sem muro", os 4 de 12 livros da meta. "O rádio da vizinha" tem uma releitura e "Quintal sem muro" está emprestado para Lia, pessoa fictícia. Lendo tem "O mapa das marés" (27 de 180, 15%).
+- **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 34, o do pedido de casamento. O comentário aparece ao tocar em "Terminei o capítulo 34".
+- **Biblioteca:** começa em Lidos, com "Orgulho e preconceito" recém-concluído, "Drácula", "Alice no País das Maravilhas" e "Frankenstein", os 4 de 12 livros da meta. "Drácula" tem uma releitura e "Frankenstein" está emprestado para Lia, pessoa fictícia. Lendo tem "Um estudo em vermelho" (27 de 180, 15%).
 
 Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
@@ -73,7 +86,7 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
 | Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
 | Filtros da Biblioteca | Lendo, Lidos, Favoritos | Nunca "Concluídos" |
-| Anotação | Texto com página opcional | Mostrar "Se ele nunca entrou na casa, como sabia da gaveta?" com "Página 81", como na tela do app |
+| Anotação | Texto com página opcional | Mostrar "Será que eu julguei o Darcy cedo demais?" com "Página 81", como na tela do app |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
 | Avaliação | De 1 a 5 estrelas, com meia estrela no segundo toque. A resenha é opcional | Chamar de "resenha", não de "análise" |

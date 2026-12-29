@@ -21,6 +21,7 @@
 | S-13 | O site tem identidade própria: fundo claro, lilás e tons pastel, com exemplos para clicar. Não copia as cores nem o layout do app | 28/12/2026 |
 | S-14 | O site segue o [taste-skill](https://github.com/Leonxlnx/taste-skill) e as regras de toque, movimento e acessibilidade da coleção Mobile App Design, já aplicadas no app. O pedido do dono vale quando uma skill diverge | 28/12/2026 |
 | S-15 | Sem fundo amarelo nas seções. Anotações usa lilás bem claro e Avaliação, branco | 29/12/2026 |
+| S-16 | Os livros de exemplo são clássicos famosos no mundo todo e em domínio público, com capas próprias | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
@@ -28,18 +29,17 @@
 |---|---|---|
 | P-04 | Um script sem dependências (`build.mjs`) monta a página | Mantém os links em `site.config.json` e gera os dois estados de loja sem depender de JavaScript no navegador |
 | P-06 | Título "Como foi essa leitura?" e texto "Você também pode escolher reações na ficha do livro." | Apresentam as reações separadas da anotação |
-| P-07 | Capas próprias em SVG para cinco livros fictícios | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
+| P-07 | Capas próprias em SVG para os cinco livros | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
 | P-08 | Reações de exemplo: Chorei, Surtei, Me apaixonei e Obra-prima | Dizem como foi a leitura inteira e são fáceis de reconhecer |
 | P-09 | Paleta e componentes de [`design.md`](design.md) | Seguem as referências do dono, com o lilás mais escuro nos botões para o texto branco ficar legível |
 | P-10 | Título "Abra o livro e continue de onde parou." e a história de um livro só: página 84, anotação feita na 81, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
-| P-11 | Tela Anotações do app na seção de anotações, em recorte e sem retoque | Mostra citação, spoiler escondido e marcadores, com o mesmo livro e a mesma frase do site |
 | P-12 | Telefone da abertura no formato da sessão do app, com Dicionário, Tradutor e Som ambiente para abrir | O dono pediu as três ferramentas, e elas ficam nesse lugar no app |
 | P-13 | Textos da página reescritos: título com o que a pessoa consegue fazer e apoio com o como | O dono pediu a revisão de todos os textos |
 
 ## Em aberto
 
 - Arquivo vetorial do logo. Até lá, o ícone atual do app aparece só na aba do navegador e no atalho do celular
-- Capturas atuais das outras telas. Só Anotações usa uma captura; o resto continua com composições de exemplo
+- Capturas atuais do app. Até lá, o site usa composições de exemplo
 - Texto sobre preço e sobre a visibilidade das anotações
 - Lista de espera com e-mail: depende de onde guardar os endereços, do consentimento e da política de privacidade
 - Hospedagem e domínio

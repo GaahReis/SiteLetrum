@@ -69,8 +69,8 @@ O movimento só responde a uma escolha: cor, opacidade e deslocamento de até 26
 
 ## Imagens
 
-- As capas fictícias são SVG, com o título convertido em traço. Fotos e capturas usam WebP; captura de tela, sem perda.
+- As capas são desenhos próprios em SVG, com o título convertido em traço. Fotos e capturas usam WebP; captura de tela, sem perda.
 - Tamanhos responsivos e dimensões reservadas.
 - A primeira imagem carrega sem atraso; as demais, sob demanda.
-- Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro A casa de agosto".
+- Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro Orgulho e preconceito".
 - Capas de livros reais só com autorização.

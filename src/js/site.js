@@ -104,8 +104,8 @@ const setFinished = (finished) => {
   $('[data-hidden]').hidden = finished;
   $('[data-comment]').hidden = !finished;
   $('[data-path]').classList.toggle('is-finished', finished);
-  $('[data-chapter]').textContent = `terminou o capítulo\u00a0${finished ? 8 : 7}`;
-  finishButton.textContent = finished ? 'Voltar ao capítulo 7' : 'Terminei o capítulo 8';
+  $('[data-chapter]').textContent = `terminou o capítulo\u00a0${finished ? 34 : 33}`;
+  finishButton.textContent = finished ? 'Voltar ao capítulo 33' : 'Terminei o capítulo 34';
 };
 finishButton.hidden = false;
 setFinished(false);

@@ -36,6 +36,8 @@
     <symbol id="i-dictionary" viewBox="0 0 24 24"><path d="M5 18.5v-13A2.5 2.5 0 0 1 7.5 3H19v13H7.5a2.5 2.5 0 0 0 0 5H19" fill="none"/><path d="M18 16v5" fill="none"/><path d="M9.5 12.5 12 6.5l2.5 6M10.5 10.5h3" fill="none"/></symbol>
     <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3 5.5h11M8.5 3v2.5M12 5.5C11 10 8 14 3.5 16" fill="none"/><path d="M5.5 9c1.2 2.3 3 4.1 5 5.2" fill="none"/><path d="M12 21l4.5-11L21 21M13.5 17.5h6" fill="none"/></symbol>
     <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5" fill="none"/><path d="M9 9.5l10-2" fill="none"/><circle cx="6.5" cy="17.5" r="2.5" fill="none"/><circle cx="16.5" cy="15.5" r="2.5" fill="none"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><rect x="4" y="6.5" width="6" height="5.5" rx="1.5" fill="none"/><path d="M10 9.5v2.7c0 3-1.6 5-4.5 5.6" fill="none"/><rect x="14" y="6.5" width="6" height="5.5" rx="1.5" fill="none"/><path d="M20 9.5v2.7c0 3-1.6 5-4.5 5.6" fill="none"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M17 10V5.5A2.5 2.5 0 0 0 14.5 3h-8A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21H10" fill="none"/><path d="M8 8h5" fill="none"/><path d="M8 12h4" fill="none"/><path d="M12 21l.6-2.9 5.6-5.6a1.5 1.5 0 0 1 2.1 2.1l-5.6 5.6z" fill="none"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.3v13.4a1.2 1.2 0 0 0 1.8 1l10.6-6.7a1.2 1.2 0 0 0 0-2L8.8 4.3A1.2 1.2 0 0 0 7 5.3z" fill="none"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="none"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none"/></symbol>
@@ -91,9 +93,9 @@
                 <div class="session__tools js-only"><button type="button" data-tool="dictionary" aria-expanded="false" aria-controls="ferramenta-dictionary" aria-label="Dicionário"><svg class="icon" aria-hidden="true"><use href="#i-dictionary"/></svg></button><button type="button" data-tool="translator" aria-expanded="false" aria-controls="ferramenta-translator" aria-label="Tradutor"><svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg></button><button type="button" data-tool="sound" aria-expanded="false" aria-controls="ferramenta-sound" aria-label="Som ambiente"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></button></div>
               </div>
               <div class="session__book">
-                <img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="Capa do livro A casa de agosto" fetchpriority="high">
+                <img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="Capa do livro Orgulho e preconceito" fetchpriority="high">
                 <div>
-                  <p class="reading__title">A casa de agosto</p>
+                  <p class="reading__title">Orgulho e preconceito</p>
                   <p class="reading__page">Página&nbsp;84 de 240</p>
                 </div>
               </div>
@@ -110,13 +112,13 @@
                 </div>
                 <div class="tool" id="ferramenta-dictionary" data-tool-panel="dictionary" hidden>
                   <p class="tool__name">Dicionário</p>
-                  <p class="tool__word">fresta</p>
-                  <p>Abertura estreita por onde passa luz ou ar.</p>
+                  <p class="tool__word">altivo</p>
+                  <p>Que mostra orgulho e se acha superior aos outros.</p>
                 </div>
                 <div class="tool" id="ferramenta-translator" data-tool-panel="translator" hidden>
                   <p class="tool__name">Tradutor</p>
-                  <p lang="en">Someone left a light on.</p>
-                  <p class="tool__word">Alguém deixou uma luz acesa.</p>
+                  <p lang="en">Till this moment I never knew myself.</p>
+                  <p class="tool__word">Até este momento, eu não me conhecia.</p>
                 </div>
                 <div class="tool" id="ferramenta-sound" data-tool-panel="sound" hidden>
                   <p class="tool__name">Som ambiente</p>
@@ -199,15 +201,26 @@
     <section class="note" id="anotacoes" aria-labelledby="titulo-anotacoes">
       <div class="wrap note__grid">
         <div>
-          <p class="note__text">Se ele nunca entrou na casa, como sabia da gaveta?</p>
+          <p class="note__text">Será que eu julguei o Darcy cedo demais?</p>
           <div class="note__about">
             <h2 id="titulo-anotacoes">Guarde o que você pensou enquanto lia.</h2>
             <p>Anote uma teoria, salve uma citação e use cores para encontrar tudo depois. O que tem spoiler pode ficar escondido.</p>
           </div>
         </div>
-        <figure class="capture">
-          <figcaption>Tela do app com anotações de exemplo</figcaption>
-          <img src="images/app-anotacoes.webp" width="824" height="1364" loading="lazy" alt="Tela Anotações do livro A casa de agosto, com três itens e marcadores coloridos: uma citação da página 46, uma anotação da página 65 escondida por conter spoilers e a pergunta sobre a gaveta, da página 81, marcada como favorita.">
+        <figure class="notes">
+          <figcaption>Exemplo de anotações</figcaption>
+          <div class="notes__phone">
+            <p class="notes__title">Anotações</p>
+            <div class="notes__book">
+              <img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy">
+              <div><p><b>Orgulho e preconceito</b></p><p>Jane Austen</p></div>
+            </div>
+            <ul>
+              <li class="notes__item notes__item--lilac"><p class="notes__kind"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>Citação · Página&nbsp;14</p><p class="notes__text">“Ela é tolerável, mas não bonita o bastante para me tentar.”</p></li>
+              <li class="notes__item notes__item--pink"><p class="notes__kind"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Anotação · Página&nbsp;65</p><p class="notes__spoiler"><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg>Esta anotação contém spoilers.</p></li>
+              <li class="notes__item notes__item--blue"><p class="notes__kind"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Anotação · Página&nbsp;81</p><p class="notes__text">Será que eu julguei o Darcy cedo demais?</p><p class="notes__tag">Etiquetas: teorias</p></li>
+            </ul>
+          </div>
         </figure>
       </div>
     </section>
@@ -274,15 +287,15 @@
         </div>
         <figure class="duo__demo">
           <div class="path is-finished" data-path>
-            <p class="path__who path__who--nina"><b>Nina</b> <span>terminou o capítulo&nbsp;8</span></p>
-            <ol class="path__chapters" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li></ol>
-            <p class="path__who path__who--you"><b>Você</b> <span data-chapter>terminou o capítulo&nbsp;8</span></p>
+            <p class="path__who path__who--nina"><b>Nina</b> <span>terminou o capítulo&nbsp;34</span></p>
+            <ol class="path__chapters" aria-hidden="true"><li>28</li><li>29</li><li>30</li><li>31</li><li>32</li><li>33</li><li>34</li><li>35</li><li>36</li><li>37</li><li>38</li><li>39</li></ol>
+            <p class="path__who path__who--you"><b>Você</b> <span data-chapter>terminou o capítulo&nbsp;34</span></p>
           </div>
           <div class="duo__comment" role="status">
-            <p class="duo__hidden" data-hidden hidden><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg> 1 comentário no capítulo 8</p>
-            <blockquote data-comment><p>A gaveta estava vazia desde o começo!</p><footer>Nina, no capítulo&nbsp;8</footer></blockquote>
+            <p class="duo__hidden" data-hidden hidden><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg> 1 comentário no capítulo 34</p>
+            <blockquote data-comment><p>Eu não esperava esse pedido!</p><footer>Nina, no capítulo&nbsp;34</footer></blockquote>
           </div>
-          <button class="button button--light" type="button" data-finish hidden>Terminei o capítulo 8</button>
+          <button class="button button--light" type="button" data-finish hidden>Terminei o capítulo 34</button>
           <figcaption>Exemplo de leitura em dupla</figcaption>
         </figure>
       </div>
@@ -299,7 +312,7 @@
             <legend>Sua avaliação</legend>
             <div><label><input type="radio" name="rating" value="1" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">1 de 5 estrelas</span></label><label><input type="radio" name="rating" value="2" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">2 de 5 estrelas</span></label><label><input type="radio" name="rating" value="3" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">3 de 5 estrelas</span></label><label><input type="radio" name="rating" value="4" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">4 de 5 estrelas</span></label><label><input type="radio" name="rating" value="5" autocomplete="off" checked><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">5 de 5 estrelas</span></label></div>
           </fieldset>
-          <blockquote class="review__text"><p>Desconfiei da gaveta na página&nbsp;81. Mesmo assim, o final me surpreendeu.</p></blockquote>
+          <blockquote class="review__text"><p>Comecei detestando o Darcy e terminei torcendo por ele.</p></blockquote>
           <figcaption>Exemplo de resenha</figcaption>
         </figure>
         <div class="review__reactions">
@@ -320,8 +333,9 @@
         <figure class="story">
           <div class="story__art">
             <p class="story__brand" translate="no">Letrum</p>
-            <img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy">
-            <p class="story__title">A casa de agosto</p>
+            <img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy">
+            <p class="story__title">Orgulho e preconceito</p>
+            <p class="story__author">Jane Austen</p>
             <div class="story__session">
               <p class="story__time">Li 25&nbsp;min 10&nbsp;s nesta sessão</p>
               <div class="story__card">
@@ -332,7 +346,7 @@
             </div>
             <div class="story__review">
               <p class="stars" role="img" data-stars aria-label="5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
-              <p class="story__text">Desconfiei da gaveta na página&nbsp;81. Mesmo assim, o final me surpreendeu.</p>
+              <p class="story__text">Comecei detestando o Darcy e terminei torcendo por ele.</p>
             </div>
           </div>
           <figcaption>Exemplo de imagem para compartilhar</figcaption>
@@ -372,23 +386,23 @@
             <div class="panel" data-panel="reading">
               <h3>Lendo</h3>
               <ul class="shelf">
-                <li><img class="cover" src="images/cover-o-mapa-das-mares.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">O mapa das marés</p><p>Página&nbsp;27 de 180 ·&nbsp;15%</p></div></li>
+                <li><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Um estudo em vermelho</p><p>Página&nbsp;27 de 180 ·&nbsp;15%</p></div></li>
               </ul>
             </div>
             <div class="panel is-active" data-panel="read">
               <h3>Lidos</h3>
               <ul class="shelf">
-                <li><img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">A casa de agosto</p><p>Concluído hoje</p></div></li>
-                <li><img class="cover" src="images/cover-o-radio-da-vizinha.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">O rádio da vizinha</p><p>1&nbsp;releitura concluída</p></div></li>
-                <li><img class="cover" src="images/cover-nove-pedras-pequenas.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Nove pedras pequenas</p></div></li>
-                <li><img class="cover" src="images/cover-quintal-sem-muro.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Quintal sem muro</p><p>Emprestado para Lia</p></div></li>
+                <li><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Orgulho e preconceito</p><p>Concluído hoje</p></div></li>
+                <li><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Drácula</p><p>1&nbsp;releitura concluída</p></div></li>
+                <li><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Alice no País das Maravilhas</p></div></li>
+                <li><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Frankenstein</p><p>Emprestado para Lia</p></div></li>
               </ul>
             </div>
             <div class="panel" data-panel="favorites">
               <h3>Favoritos</h3>
               <ul class="shelf">
-                <li><img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">A casa de agosto</p><p>Concluído hoje</p></div></li>
-                <li><img class="cover" src="images/cover-o-radio-da-vizinha.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">O rádio da vizinha</p><p>1&nbsp;releitura concluída</p></div></li>
+                <li><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Orgulho e preconceito</p><p>Concluído hoje</p></div></li>
+                <li><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Drácula</p><p>1&nbsp;releitura concluída</p></div></li>
               </ul>
             </div>
           </div>
@@ -448,7 +462,7 @@
           <a class="button" href="{{storeUrl}}">Ver na Google Play</a>
           <!-- endif:store -->
         </div>
-        <div class="closing__books" aria-hidden="true"><img class="cover" src="images/cover-o-mapa-das-mares.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-quintal-sem-muro.svg" width="320" height="480" alt="" loading="lazy"></div>
+        <div class="closing__books" aria-hidden="true"><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"></div>
       </div>
     </section>
   </main>

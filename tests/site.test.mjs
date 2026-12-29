@@ -192,11 +192,11 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   await button('Dicionário').click();
   const [ground, ink] = await button('Dicionário').evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
   assert.deepEqual([ground, ink], ['rgb(77, 43, 163)', 'rgb(255, 255, 255)'], 'ícone aberto legível com o mouse em cima');
-  assert.equal(await page.getByText('Abertura estreita por onde passa luz ou ar.').isVisible(), true);
+  assert.equal(await page.getByText('Que mostra orgulho e se acha superior aos outros.').isVisible(), true);
   assert.equal(await page.locator('[data-clock]').isVisible(), false);
   await button('Tradutor').click();
-  assert.equal(await page.getByText('Alguém deixou uma luz acesa.').isVisible(), true);
-  assert.equal(await page.getByText('Abertura estreita por onde passa luz ou ar.').isVisible(), false);
+  assert.equal(await page.getByText('Até este momento, eu não me conhecia.').isVisible(), true);
+  assert.equal(await page.getByText('Que mostra orgulho e se acha superior aos outros.').isVisible(), false);
   await button('Som ambiente').click();
   assert.equal(await page.getByText('O som pausa junto com o cronômetro.').isVisible(), true);
   await button('Som ambiente').click();
@@ -224,13 +224,13 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   assert.equal(await page.getByRole('img', { name: '3 de 5 estrelas' }).count(), 1);
   assert.equal(await page.locator('.stars .is-off').count(), 2);
 
-  const comment = page.getByText('A gaveta estava vazia desde o começo!');
+  const comment = page.getByText('Eu não esperava esse pedido!');
   assert.equal(await comment.isVisible(), false);
-  await button('Terminei o capítulo 8').click();
+  await button('Terminei o capítulo 34').click();
   assert.equal(await comment.isVisible(), true);
 
   await page.getByRole('radio', { name: 'Lendo' }).check();
-  await page.locator('.shelf__title', { hasText: 'O mapa das marés' }).waitFor({ state: 'visible' });
+  await page.locator('.shelf__title', { hasText: 'Um estudo em vermelho' }).waitFor({ state: 'visible' });
   assert.deepEqual(page.problems, []);
   await page.context().close();
 });
