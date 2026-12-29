@@ -65,7 +65,7 @@ recordButton.hidden = false;
 recordButton.addEventListener('click', () => {
   const read = today.classList.toggle('day--read');
   today.classList.toggle('day--today', !read);
-  today.querySelector('.visually-hidden').textContent = `Dom, hoje, ${read ? 'leitura registrada' : 'sem registro'}`;
+  today.querySelector('.visually-hidden').textContent = `Domingo, hoje, ${read ? 'leitura registrada' : 'sem registro'}`;
   $('[data-streak]').textContent = read ? '15' : '14';
   recordButton.textContent = read ? 'Desfazer' : 'Registrar leitura de hoje';
 });
@@ -75,9 +75,9 @@ const finishButton = $('[data-finish]');
 const setFinished = (finished) => {
   $('[data-hidden]').hidden = finished;
   $('[data-comment]').hidden = !finished;
-  $('[data-chapter]').textContent = `Terminou o capítulo ${finished ? 8 : 7}`;
+  $('[data-path]').classList.toggle('is-finished', finished);
+  $('[data-chapter]').textContent = `terminou o capítulo\u00a0${finished ? 8 : 7}`;
   finishButton.textContent = finished ? 'Voltar ao capítulo 7' : 'Terminei o capítulo 8';
-  finishButton.classList.toggle('button--quiet', finished);
 };
 finishButton.hidden = false;
 setFinished(false);

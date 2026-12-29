@@ -197,6 +197,7 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   const background = () => page.locator('.story__art').evaluate((el) => getComputedStyle(el).backgroundColor);
   const cream = await background();
   await page.getByRole('radio', { name: 'Noite' }).check();
+  await page.waitForTimeout(300);
   assert.notEqual(await background(), cream);
 
   const comment = page.getByText('A gaveta estava vazia desde o começo!');
@@ -204,8 +205,8 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   await button('Terminei o capítulo 8').click();
   assert.equal(await comment.isVisible(), true);
 
-  await page.getByRole('radio', { name: 'Lidos' }).check();
-  await page.locator('.shelf__title', { hasText: 'Quintal sem muro' }).waitFor({ state: 'visible' });
+  await page.getByRole('radio', { name: 'Lendo' }).check();
+  await page.locator('.shelf__title', { hasText: 'O mapa das marés' }).waitFor({ state: 'visible' });
   assert.deepEqual(page.problems, []);
   await page.context().close();
 });
