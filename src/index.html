@@ -42,6 +42,7 @@
     <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="none"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none"/></symbol>
     <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9h11v7.5a3.5 3.5 0 0 1-3.5 3.5h-4A3.5 3.5 0 0 1 5 16.5z" fill="none"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16" fill="none"/><path d="M9 3.5v2M12.5 3.5v2" fill="none"/></symbol>
+    <symbol id="i-star-half" viewBox="0 0 24 24"><path d="M12 3.3L9.53 9.1L3.25 9.66L8.01 13.8L6.59 19.94L12 16.7z" stroke="none" fill="currentColor"/><path d="M12 3.3L14.47 9.1L20.75 9.66L15.99 13.8L17.41 19.94L12 16.7L6.59 19.94L8.01 13.8L3.25 9.66L9.53 9.1z" fill="none"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.3L14.47 9.1L20.75 9.66L15.99 13.8L17.41 19.94L12 16.7L6.59 19.94L8.01 13.8L3.25 9.66L9.53 9.1z" stroke="none" fill="currentColor"/><path d="M12 3.3L14.47 9.1L20.75 9.66L15.99 13.8L17.41 19.94L12 16.7L6.59 19.94L8.01 13.8L3.25 9.66L9.53 9.1z" fill="none"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15" fill="none"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none"/></symbol>
@@ -301,26 +302,35 @@
 
     <section class="section" id="avaliacao" aria-labelledby="titulo-avaliacao">
       <div class="wrap review">
-        <div>
+        <div class="review__text">
           <h2 id="titulo-avaliacao">Avalie o livro e escreva sua resenha.</h2>
-          <p>Dê até 5&nbsp;estrelas, com meia estrela se quiser, e conte o que achou.</p>
+          <p>Dê até 5&nbsp;estrelas, conte o que achou e escolha as reações que combinam com a leitura.</p>
         </div>
-        <figure aria-label="Resenha">
-          <fieldset class="rating" data-rating>
+        <img class="cover review__cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="Capa do livro Frankenstein" loading="lazy">
+        <div class="review__form">
+          <fieldset class="rating" data-rating="4.5">
             <legend>Sua avaliação</legend>
             <div><label><input type="radio" name="rating" value="1" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">1 de 5 estrelas</span></label><label><input type="radio" name="rating" value="2" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">2 de 5 estrelas</span></label><label><input type="radio" name="rating" value="3" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">3 de 5 estrelas</span></label><label><input type="radio" name="rating" value="4" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">4 de 5 estrelas</span></label><label><input type="radio" name="rating" value="5" autocomplete="off" checked><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">5 de 5 estrelas</span></label></div>
+            <p class="rating__value js-only"><output data-rating-value></output> <span data-rating-hint>Toque de novo para meia&nbsp;estrela.</span></p>
           </fieldset>
-          <blockquote class="review__text"><p>Comecei com medo da criatura e terminei com pena dela.</p></blockquote>
-        </figure>
-        <div class="review__reactions">
-          <h3>Como foi essa leitura?</h3>
-          <p>Você também pode escolher reações na ficha do livro.</p>
-          <ul class="reactions" aria-label="Reações">
-            <li><span aria-hidden="true">😭</span> Chorei</li>
-            <li><span aria-hidden="true">🤯</span> Surtei</li>
-            <li><span aria-hidden="true">💘</span> Me apaixonei</li>
-            <li><span aria-hidden="true">🤌</span> Obra-prima</li>
-          </ul>
+          <blockquote class="review__quote"><p>Comecei com medo da criatura e terminei com pena dela.</p></blockquote>
+          <fieldset class="reactions">
+            <legend>Como foi a leitura?</legend>
+            <div>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off" checked><span><i aria-hidden="true">😭</i> Chorei</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">🤯</i> Surtei</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">💘</i> Me apaixonei</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off" checked><span><i aria-hidden="true">🤌</i> Obra-prima</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">😬</i> Suei frio</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">💔</i> Me destruiu</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">💭</i> Refleti</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">😂</i> Ri demais</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">💡</i> Genial</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">😤</i> Que raiva</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">🤡</i> Fui trouxa</span></label>
+              <label class="pill reaction"><input type="checkbox" name="reaction" autocomplete="off"><span><i aria-hidden="true">🥱</i> Que tédio</span></label>
+            </div>
+          </fieldset>
         </div>
       </div>
     </section>
@@ -586,7 +596,7 @@
                 </div>
                 <div class="app__step" data-step="rate" hidden>
                   <h4 tabindex="-1">Que nota você dá a <span data-rate-title>Dom Quixote</span> até aqui?</h4>
-                  <fieldset class="rating rating--phone"><legend class="visually-hidden">Sua avaliação</legend><div><label><input type="radio" name="book-rating" value="1" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">1 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="2" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">2 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="3" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">3 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="4" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">4 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="5" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">5 de 5 estrelas</span></label></div></fieldset>
+                  <fieldset class="rating rating--phone" data-rating><legend class="visually-hidden">Sua avaliação</legend><div><label><input type="radio" name="book-rating" value="1" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">1 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="2" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">2 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="3" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">3 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="4" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">4 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="5" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">5 de 5 estrelas</span></label></div><p class="rating__value"><output data-rating-value></output> <span data-rating-hint>Toque de novo para meia&nbsp;estrela.</span></p></fieldset>
                   <p class="app__error" role="alert" data-rate-error></p>
                   <button class="button" type="button" data-save-rating>Salvar avaliação</button>
                 </div>

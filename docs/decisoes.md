@@ -30,15 +30,14 @@
 | S-22 | Clicar na lombada abre um trecho ao lado do telefone, para experimentar a anotação e a avaliação. O fluxo está em prévia, à espera do dono | 29/12/2026 |
 | S-23 | Botões de download em várias seções, desabilitados e com "Em breve" enquanto não houver link das lojas | 29/12/2026 |
 | S-24 | Sem legendas "Exemplo de…" na página: davam cara de trabalho de faculdade | 29/12/2026 |
+| S-25 | A avaliação mostra a capa do livro, aceita meia estrela no segundo toque e deixa escolher as reações | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
 | # | Proposta | Motivo |
 |---|---|---|
 | P-04 | Um script sem dependências (`build.mjs`) monta a página | Mantém os links em `site.config.json` e gera os dois estados de loja sem depender de JavaScript no navegador |
-| P-06 | Título "Como foi essa leitura?" e texto "Você também pode escolher reações na ficha do livro." | Apresentam as reações separadas da anotação |
 | P-07 | Capas próprias em SVG para os cinco livros | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
-| P-08 | Reações de exemplo: Chorei, Surtei, Me apaixonei e Obra-prima | Dizem como foi a leitura inteira e são fáceis de reconhecer |
 | P-09 | Paleta e componentes de [`design.md`](design.md) | Seguem as referências do dono, com o lilás mais escuro nos botões para o texto branco ficar legível |
 | P-10 | Título "Abra o livro e continue de onde parou." e a história de um livro só: página 84, anotação feita na 81, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
 | P-12 | Telefone da abertura no formato da sessão do app, com Dicionário, Tradutor e Som ambiente para abrir | O dono pediu as três ferramentas, e elas ficam nesse lugar no app |

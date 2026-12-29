@@ -33,7 +33,7 @@ O livro de exemplo é **"Frankenstein"**, de Mary Shelley. Os livros da página 
 | Metas | `#metas` | Defina uma meta para o dia e outra para o ano. | A meta do dia soma todas as suas leituras e também pode ser em páginas. Mude quando quiser ou leia sem meta. |
 | Sequência | `#sequencia` | Todo leitor merece uma pausa. | Você pode ficar até 3 dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem. Ao registrar uma nova leitura, você recupera suas 3 pausas. No quarto dia seguido sem ler, sua sequência é encerrada. |
 | Ler junto | `#ler-junto` | Leia com alguém, sem receber spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina. |
-| Avaliação | `#avaliacao` | Avalie o livro e escreva sua resenha. | Dê até 5 estrelas, com meia estrela se quiser, e conte o que achou. |
+| Avaliação | `#avaliacao` | Avalie o livro e escreva sua resenha. | Dê até 5 estrelas, conte o que achou e escolha as reações que combinam com a leitura. |
 | Stories | `#stories` | Compartilhe sua leitura nas redes sociais. | O Letrum cria a imagem com a capa do livro. Você escolhe o que mostrar, publica nos stories ou salva na galeria. |
 | Biblioteca | `#biblioteca` | Encontre todos os seus livros na Biblioteca. | Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano. |
 | Outros recursos | sem âncora | O que mais você pode fazer | Releituras, empréstimos, Goodreads, código de barras, dicionário, tradutor, sons e retrospectiva |
@@ -54,7 +54,7 @@ Grupo de opções nativas com a legenda "Experimente os modos de leitura". Come�
 
 ### Reações
 
-Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e texto "Você também pode escolher reações na ficha do livro.". Exemplos com os nomes do app: Chorei, Surtei, Me apaixonei e Obra-prima. As reações de exemplo dizem como foi a leitura inteira.
+Junto da avaliação, com a pergunta do app: "Como foi a leitura?". Doze opções para marcar, com os nomes do app: Chorei, Surtei, Me apaixonei, Obra-prima, Suei frio, Me destruiu, Refleti, Ri demais, Genial, Que raiva, Fui trouxa e Que tédio. Dizem como foi a leitura inteira.
 
 ### Exemplos
 
@@ -62,7 +62,7 @@ Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e
 - **Anotações:** três cartões de "Alice no País das Maravilhas". O primeiro tem spoiler, e o texto só aparece ao tocar em "Ver conteúdo com spoiler", como no app. O bebê vira um porco no mesmo capítulo 6 da citação. A pergunta da página 81 é a mesma da frase grande.
 - **Metas:** a diária aparece em minutos, num anel que soma as leituras da manhã, do almoço e da noite ("23 de 30 min hoje"). Não repete os modos, que tratam de uma sessão só. A anual aparece numa estante, com um lugar por livro ("4 de 12 livros no ano") e os mesmos quatro livros lidos da Biblioteca. Os valores das opções são sugestões do app.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
-- **Avaliação:** estrelas para escolher e uma resenha fictícia de "Frankenstein".
+- **Avaliação:** capa de "Frankenstein" ao lado das estrelas, que começam em 4,5. Tocar de novo na estrela escolhida tira metade dela, e o terceiro toque devolve, como no app. A menor nota é 1. A resenha é fictícia.
 - **Stories:** começa na sessão (25 min 10 s, "Drácula", página 168 de 420, 40%) e troca para a resenha, com 5 estrelas. A nota escolhida na seção anterior é de outro livro e não muda esta. Aceita os fundos Creme, Noite e Areia.
 - **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 5, em que a criatura ganha vida. O comentário aparece ao tocar em "Terminei o capítulo 5".
 - **Biblioteca:** começa em Lidos, com "Frankenstein" recém-concluído, "Drácula", "Alice no País das Maravilhas" e "Orgulho e preconceito", os 4 de 12 livros da meta. "Drácula" tem uma releitura e "Orgulho e preconceito" está emprestado para Lia, pessoa fictícia. Lendo tem "Um estudo em vermelho" (27 de 180, 15%).

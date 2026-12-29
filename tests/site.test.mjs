@@ -231,7 +231,21 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   await page.getByRole('radio', { name: '6 livros' }).check();
   assert.equal(await page.locator('.case li').count(), 6);
 
-  await page.getByRole('radio', { name: '3 de 5 estrelas' }).check();
+  const review = page.locator('#avaliacao');
+  const rating = review.locator('[data-rating-value]');
+  assert.equal(await rating.textContent(), '4,5 de 5 estrelas');
+  for (const [star, value] of [[5, '5'], [5, '4,5'], [3, '3'], [3, '2,5'], [3, '3'], [1, '1'], [1, '1']]) {
+    await review.locator(`input[value="${star}"]`).click();
+    assert.equal(await rating.textContent(), `${value} de 5 estrelas`);
+    assert.equal(await review.getByRole('radio', { name: `${value} de 5 estrelas`, exact: true }).isChecked(), true);
+  }
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Space');
+  assert.equal(await rating.textContent(), '1,5 de 5 estrelas');
+  await review.getByRole('checkbox', { name: 'Surtei' }).check();
+  await review.getByRole('checkbox', { name: 'Chorei' }).uncheck();
+  assert.equal(await review.getByRole('checkbox', { checked: true }).count(), 2);
+
   assert.equal(await page.getByText('Onde parei').isVisible(), true);
   await page.getByRole('radio', { name: 'Resenha' }).check();
   assert.equal(await page.getByText('Onde parei').isVisible(), false);
@@ -277,8 +291,9 @@ test('estante: a lombada abre o livro, a frase vira anotação e o livro recebe 
     await reader.getByRole('button', { name: 'Salvar avaliação' }).click();
     assert.match(await reader.getByRole('alert').textContent(), /Escolha de 1 a 5/);
     await reader.getByRole('radio', { name: '4 de 5 estrelas' }).check();
+    await reader.getByRole('radio', { name: '4 de 5 estrelas' }).click();
     await reader.getByRole('button', { name: 'Salvar avaliação' }).click();
-    assert.match(await reader.locator('[data-rated]').textContent(), /4 de 5/);
+    assert.match(await reader.locator('[data-rated]').textContent(), /: 3,5 de 5/);
     assert.equal(await overflow(page), 0);
     await reader.getByRole('button', { name: 'Escolher outro livro' }).click();
     assert.equal(await reader.isVisible(), false);

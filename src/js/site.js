@@ -140,6 +140,31 @@ finishButton.hidden = false;
 setFinished(false);
 finishButton.addEventListener('click', () => setFinished($('[data-comment]').hidden));
 
+// Rating: the second tap on the chosen star takes half of it away, and the third gives it back.
+const starsLabel = (value) => `${String(value).replace('.', ',')} de 5 estrelas`;
+const setRating = (rating, value) => {
+  const inputs = [...rating.querySelectorAll('input')];
+  rating.dataset.rating = value || '';
+  inputs.forEach((input, index) => {
+    const star = index + 1;
+    const half = value === star - 0.5;
+    input.checked = star === Math.ceil(value);
+    input.parentElement.querySelector('use').setAttribute('href', half ? '#i-star-half' : '#i-star');
+    input.parentElement.querySelector('.visually-hidden').textContent = starsLabel(half ? value : star);
+  });
+  rating.querySelector('[data-rating-value]').textContent = value ? starsLabel(value) : '';
+  // One star is the lowest rating, so it has no half.
+  rating.querySelector('[data-rating-hint]').hidden = value < 2 || !Number.isInteger(value);
+};
+for (const rating of document.querySelectorAll('[data-rating]')) {
+  setRating(rating, Number(rating.dataset.rating));
+  rating.addEventListener('click', ({ target }) => {
+    if (!target.matches('input')) return;
+    const star = Number(target.value);
+    setRating(rating, Number(rating.dataset.rating) === star && star > 1 ? star - 0.5 : star);
+  });
+}
+
 // Closing shelf: a spine opens the book, a sentence becomes a note, and the note leads to the rating.
 const reader = $('[data-reader]');
 const spines = document.querySelectorAll('[data-open]');
@@ -171,7 +196,8 @@ const openBook = (slug) => {
   $('[data-app-title]').textContent = book.dataset.title;
   $('[data-rate-title]').textContent = book.dataset.title;
   $('[data-app-chapter]').textContent = book.dataset.chapter;
-  for (const input of reader.querySelectorAll('.phrases input, .rating input')) input.checked = false;
+  for (const input of reader.querySelectorAll('.phrases input')) input.checked = false;
+  setRating(reader.querySelector('[data-rating]'), 0);
   commentField.value = '';
   $('[data-rate-error]').textContent = '';
   $('[data-reader-stores]').hidden = true;
@@ -205,13 +231,13 @@ $('[data-save-note]').addEventListener('click', () => {
 });
 $('[data-rate]').addEventListener('click', () => setStep('rate'));
 $('[data-save-rating]').addEventListener('click', () => {
-  const stars = Number(reader.querySelector('[name="book-rating"]:checked')?.value);
+  const stars = Number(reader.querySelector('[data-rating]').dataset.rating);
   if (!stars) {
     $('[data-rate-error]').textContent = 'Escolha de 1 a 5 estrelas para salvar a avaliação.';
     return;
   }
-  $('[data-stars]').innerHTML = [1, 2, 3, 4, 5].map((star) => `<svg class="icon${star <= stars ? ' is-on' : ''}"><use href="#i-star"/></svg>`).join('');
-  $('[data-rated]').textContent = `Nota até aqui: ${stars} de 5\u00a0estrelas`;
+  $('[data-stars]').innerHTML = [1, 2, 3, 4, 5].map((star) => `<svg class="icon${star < stars + 1 ? ' is-on' : ''}"><use href="#i-star${star === stars + 0.5 ? '-half' : ''}"/></svg>`).join('');
+  $('[data-rated]').textContent = `Nota até aqui: ${starsLabel(stars)}`;
   $('[data-reader-stores]').hidden = false;
   setStep('rated');
 });
