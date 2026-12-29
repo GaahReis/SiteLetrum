@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-  A["Abertura<br/>página 84"] --> B["Modos<br/>até a página 96"] --> C["Anotação<br/>página 91"] --> D["Sequência<br/>14 dias"]
+  A["Abertura<br/>página 84"] --> B["Modos<br/>até a página 96"] --> C["Anotação<br/>página 81"] --> D["Sequência<br/>14 dias"]
   D --> E["Ler junto<br/>capítulo 8"] --> F["Stories<br/>resenha"] --> G["Biblioteca<br/>em Lidos"] --> H["Recursos e dúvidas"] --> I["Fechamento"]
 ```
 
@@ -16,7 +16,7 @@ O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria
 |---|---|---|---|
 | Abertura | `#inicio` | Volte para o livro que ficou pela metade. | O Letrum é um app que guarda sua página, conta seu tempo de leitura e mostra quantos dias seguidos você leu. |
 | Modos | `#como-funciona` | Hoje dá tempo de ler quanto? | Leia por alguns minutos, por um número de páginas ou até a hora que você escolher. Também dá para começar sem marcar nada. |
-| Anotações | `#anotacoes` | Eu já desconfiava dele na página 91. | Anote uma teoria enquanto lê. Quando chegar ao fim do livro, volte às suas anotações para ver se acertou. |
+| Anotações | `#anotacoes` | Eu já desconfiava dele na página 81. | Anote uma teoria enquanto lê. Quando chegar ao fim do livro, volte às suas anotações para ver se acertou. |
 | Sequência | `#sequencia` | Ficou um dia sem ler? A sequência continua. | Você pode pausar por até 3 dias seguidos. Quando volta a ler, recupera as pausas. |
 | Ler junto | `#ler-junto` | Leia em dupla, sem levar spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário dela só aparece quando você termina o capítulo. |
 | Stories | `#stories` | Terminou o livro? Conte nos stories. | O Letrum transforma sua resenha em uma imagem pronta para compartilhar. |
@@ -44,6 +44,7 @@ Junto de Stories, depois do fim do livro. Título "E a leitura, como foi?" e tex
 ### Exemplos
 
 - **Telefone:** "A casa de agosto", página 84 de 240. O cronômetro conta de verdade.
+- **Anotações:** recorte da tela Anotações do app, com três itens de "A casa de agosto". A pergunta da página 81 é a mesma da frase grande.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
 - **Stories:** resenha fictícia de "A casa de agosto", com os fundos Creme, Noite e Areia.
 - **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 8. O comentário aparece ao tocar em "Terminei o capítulo 8".
@@ -68,7 +69,7 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
 | Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
 | Filtros da Biblioteca | Lendo, Lidos, Favoritos | Nunca "Concluídos" |
-| Anotação | Texto com página opcional | Mostrar "Se ele nunca entrou na casa, como sabia da gaveta?" com "Pág. 91" |
+| Anotação | Texto com página opcional | Mostrar "Se ele nunca entrou na casa, como sabia da gaveta?" com "Página 81", como na tela do app |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
 | Despertador | Toca no horário escolhido e a sessão continua até a pessoa concluir | Não dizer que a leitura termina sozinha |

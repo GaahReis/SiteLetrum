@@ -42,7 +42,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 ## Layout
 
 - **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
-- **Cada seção tem uma forma própria:** telefone, número gigante, frase, semana, linha de capítulos, imagem do story e estante. Não repita texto e cartão lado a lado em sequência.
+- **Cada seção tem uma forma própria:** telefone, número gigante, frase com a tela do app, semana, linha de capítulos, imagem do story e estante. Não repita texto e cartão lado a lado em sequência.
 - **Um elemento domina cada seção.** O controle fica junto do resultado que ele muda.
 - **No celular:** título, texto e ação vêm antes do telefone. As opções do story ficam logo acima da imagem.
 - **Entre seções:** 72 a 136 px.
@@ -59,6 +59,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Menu estreito:** botão "Menu" com estado expandido. Fecha ao escolher um link. Esc fecha e devolve o foco ao botão.
 - **Ícones:** só os desenhos próprios do Letrum.
 - **Telefone:** reto, sombra neutra e nada encostado nele. É uma composição marcada como "Exemplo de leitura", e o botão de iniciar funciona.
+- **Captura do app:** na moldura do telefone, cortada pelo fim da seção e com legenda. Pode ser recortada, nunca retocada. Use uma só por seção, para o site não virar cópia do app.
 - **Rótulo de seção:** não use etiqueta acima do título. O título já apresenta a seção.
 
 ## Movimento
@@ -67,7 +68,7 @@ O movimento só responde a uma escolha: cor, opacidade e deslocamento de até 26
 
 ## Imagens
 
-- As capas fictícias são SVG, com o título convertido em traço. Fotos e capturas usam WebP ou AVIF com alternativa compatível.
+- As capas fictícias são SVG, com o título convertido em traço. Fotos e capturas usam WebP; captura de tela, sem perda.
 - Tamanhos responsivos e dimensões reservadas.
 - A primeira imagem carrega sem atraso; as demais, sob demanda.
 - Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro A casa de agosto".

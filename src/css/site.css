@@ -356,12 +356,22 @@ html:not(.js) .js-only { display: none; }
 }
 
 /* Note: the reader's words, at the size of the thought */
-.note { padding-block: clamp(4rem, 2rem + 8vw, 9rem); background: var(--butter); }
-.note__text { max-width: 15em; font: 520 clamp(2.75rem, 1.2rem + 6.6vw, 7.25rem) / 1.02 var(--serif); letter-spacing: -0.03em; text-wrap: balance; }
-.note figcaption { margin-top: 1.75rem; color: #4b3f12; }
-.note__about { max-width: 34rem; margin-top: clamp(3rem, 6vw, 6rem); margin-left: auto; }
+.note { padding-block-start: clamp(4rem, 2rem + 8vw, 9rem); background: var(--butter); }
+.note__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+.note__text { max-width: none; font: 520 clamp(2.75rem, 1.4rem + 5vw, 5.5rem) / 1.02 var(--serif); letter-spacing: -0.03em; text-wrap: balance; }
+.note__about { max-width: 34rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .note__about h2 { font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem); }
 .note__about h2 + p { margin-top: 0.875rem; color: #4b3f12; }
+
+/* A real screen, cropped by the end of the section */
+.capture { align-self: end; width: 100%; max-width: 23rem; margin-inline: auto; }
+.capture figcaption { margin: 0 0 1rem; color: #4b3f12; text-align: center; }
+.capture img { width: 100%; height: auto; border: 7px solid #1c1727; border-bottom: 0; border-radius: 3.25rem 3.25rem 0 0; background: #f8f0ec; }
+
+@media (min-width: 900px) {
+  .note__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); gap: clamp(2.5rem, 6vw, 6rem); }
+  .note__grid > div { padding-bottom: clamp(4rem, 8vw, 8rem); }
+}
 
 /* Streak: the week across the page */
 .streak { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }

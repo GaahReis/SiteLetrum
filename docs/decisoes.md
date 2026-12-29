@@ -30,12 +30,13 @@
 | P-07 | Capas próprias em SVG para cinco livros fictícios | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
 | P-08 | Reações de exemplo: Chorei, Surtei, Me apaixonei e Obra-prima | Dizem como foi a leitura inteira e são fáceis de reconhecer |
 | P-09 | Paleta e componentes de [`design.md`](design.md) | Seguem as referências do dono, com o lilás mais escuro nos botões para o texto branco ficar legível |
-| P-10 | Título "Volte para o livro que ficou pela metade." e a história de um livro só: página 84, anotação na 91, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
+| P-10 | Título "Volte para o livro que ficou pela metade." e a história de um livro só: página 84, anotação feita na 81, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
+| P-11 | Tela Anotações do app na seção de anotações, em recorte e sem retoque | Mostra citação, spoiler escondido e marcadores, com o mesmo livro e a mesma frase do site |
 
 ## Em aberto
 
 - Arquivo vetorial do logo. Até lá, o ícone atual do app aparece só na aba do navegador e no atalho do celular
-- Capturas atuais do app. Até lá, o site usa composições de exemplo
+- Capturas atuais das outras telas. Só Anotações usa uma captura; o resto continua com composições de exemplo
 - Texto sobre preço e sobre a visibilidade das anotações
 - Lista de espera com e-mail: depende de onde guardar os endereços, do consentimento e da política de privacidade
 - Hospedagem e domínio
