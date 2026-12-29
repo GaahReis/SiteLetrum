@@ -18,7 +18,7 @@ O livro de exemplo é **"Orgulho e preconceito"**, de Jane Austen. Os livros da 
 | Frankenstein | Mary Shelley | 1851 |
 | Um estudo em vermelho | Arthur Conan Doyle | 1930 |
 
-- **Capas:** desenhos próprios. A capa de uma edição atual e a imagem dos filmes podem ter direitos.
+- **Capas:** desenhos próprios. A capa de uma edição atual e a imagem dos filmes podem ter direitos. A criatura de Frankenstein segue a descrição do livro (pele amarelada, cabelo preto e comprido), não a maquiagem do cinema, com cabeça reta e parafusos.
 - **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "She is tolerable, but not handsome enough to tempt me" é do [capítulo 3](https://www.gutenberg.org/cache/epub/1342/pg1342.html). "Till this moment I never knew myself." é do [capítulo 36](https://americanliterature.com/author/jane-austen/book/pride-and-prejudice/chapter-36).
 - **Páginas:** de uma edição de exemplo com 240 páginas.
 - **Leitores:** as anotações, a resenha e o comentário são fictícios.
