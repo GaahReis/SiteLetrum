@@ -1,12 +1,12 @@
 # Conteúdo
 
-> **Resumo:** a pessoa escolhe um livro na estante, e ele atravessa a página: tempo do dia, sessão, anotação, Ler junto, avaliação e Biblioteca. Na abertura, Marina avisa que deixou um comentário no capítulo 8. Ele só abre quando a história chega lá.
+> **Resumo:** a pessoa escolhe um livro na estante, e ele atravessa a página: tempo do dia, sessão, anotação, Ler junto, avaliação e Biblioteca. Na abertura, Thata avisa que deixou um comentário no capítulo 8. Ele só abre quando a história chega lá.
 
 ```mermaid
 flowchart LR
   A["Estante<br/>escolher o livro"] --> B["Tempo<br/>minutos do dia"] --> C["Sessão<br/>meta a anotação"]
-  C --> D["Ler junto<br/>capítulo 8"] --> E["Memória<br/>avaliar e compartilhar"] --> F["Biblioteca"] --> G["Recursos e dúvidas"] --> H["Recomeçar"]
-  A -. "comentário da Marina" .-> D
+  C --> D["Ler junto<br/>capítulo 8"] --> E["Memória<br/>avaliar e compartilhar"] --> I["Conquistas"] --> F["Biblioteca"] --> G["Recursos e dúvidas"] --> H["Recomeçar"]
+  A -. "comentário da Thata" .-> D
 ```
 
 Começa com **"Frankenstein"**, de Mary Shelley, 20 minutos e modo Tempo. Os livros são famosos no mundo todo e estão em domínio público no Brasil: o prazo é de 70 anos a partir de 1º de janeiro do ano seguinte à morte do autor ([Lei 9.610, art. 41](https://legis.senado.leg.br/norma/551486/publicacao/15716667)).
@@ -24,7 +24,7 @@ Começa com **"Frankenstein"**, de Mary Shelley, 20 minutos e modo Tempo. Os liv
 - **Capas:** desenhos próprios. A capa de uma edição atual e a imagem dos filmes podem ter direitos. A criatura de Frankenstein segue a descrição do livro (pele amarelada, cabelo preto e comprido), não a maquiagem do cinema, com cabeça reta e parafusos.
 - **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "We're all mad here. I'm mad. You're mad." é do [capítulo 6 de Alice](https://etc.usf.edu/lit2go/1/alices-adventures-in-wonderland/16/chapter-vi-pig-and-pepper). "Beware, for I am fearless and therefore powerful." é do [capítulo 20 de Frankenstein](https://etc.usf.edu/lit2go/128/frankenstein-or-the-modern-prometheus/2310/chapter-20).
 - **Páginas:** de edições de exemplo, definidas em `src/js/site.js`.
-- **Leitores:** Marina, os comentários, a resenha e os números são fictícios, e o rodapé diz isso.
+- **Leitores:** Thata, os comentários, a resenha e os números são fictícios, e o rodapé diz isso.
 
 ## Seções
 
@@ -44,6 +44,7 @@ A ordem é a da leitura: ler junto vem antes de terminar e avaliar o livro.
 | Ler junto | `#ler-junto` | O mesmo livro, dois ritmos. · Já quis comentar uma cena sem dar spoiler? · Capítulo 8. Agora você pode ler. |
 | Avaliação | `#memoria` | Um dia, chega a última página. E aí, o que achou? |
 | Compartilhar | sem âncora | Quem ia gostar desse livro? |
+| Conquistas | `#conquistas` | Suas leituras viram conquistas. |
 | Biblioteca | `#biblioteca` | Organize o que você já leu e o que ainda quer ler. |
 | Outros recursos | sem âncora | O que mais você pode fazer |
 | Dúvidas | `#duvidas` | Dúvidas frequentes |
@@ -66,8 +67,8 @@ Junto da avaliação, com a pergunta do app: "Como foi a leitura?". Doze opçõe
 - **Um estado só:** livro, minutos, modo, meta do ano, som, frase anotada, comentário, marcador, nota, reações e fundo do story valem na página inteira, inclusive ao voltar. "Experimentar novamente" recomeça.
 - **Ano de leitura:** um quadrado por dia, todo preenchido. O total é minutos por dia vezes 365, arredondado em horas ("cerca de 122 horas" com 20 minutos). O texto diz "pode chegar a".
 - **Sons:** os seis do app. Só tocam depois do toque em "Ouvir", e a página carrega o arquivo nesse momento.
-- **Ler junto:** a pessoa lê até o capítulo 8, Marina já passou dele. O comentário fica fechado até "Terminei o capítulo 8".
-- **Anotações pessoais** nunca aparecem no telefone da Marina nem na imagem de compartilhar.
+- **Ler junto:** a pessoa lê até o capítulo 8, Thata já passou dele. O comentário fica fechado até "Terminei o capítulo 8".
+- **Anotações pessoais** nunca aparecem no telefone da Thata nem na imagem de compartilhar.
 - **Trechos dos livros:** traduções próprias, feitas do texto original em domínio público. "[…]" marca o corte.
 - **O que a pessoa escreve** não sai da página nem fica guardado.
 
@@ -127,3 +128,7 @@ Quem lê decide baixar o app porque entendeu a utilidade dele, não por pressão
 - O título diz o que a pessoa consegue fazer, em ordem natural e sem trocadilho. O texto abaixo explica como, sem repetir o título.
 - Prefira verbo de ação e a palavra que se usa na conversa. Leia em voz alta: se soar estranho, reescreva.
 - Repita "Biblioteca" quando for a Biblioteca. Não troque por sinônimo.
+
+## Conquistas
+
+A seção mostra uma conquista de cada raridade, com nome, raridade e critério iguais aos do app: Primeira anotação (Comum), Primeira semana (Incomum), 1.000 páginas (Rara), 25 livros concluídos (Épica), Um ano de leituras (Lendária) e Primeira Travessia (Cósmica). As imagens são as do app, sem a margem transparente. Conquista ligada ao beta fica fora.

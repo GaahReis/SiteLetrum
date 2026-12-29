@@ -4,21 +4,22 @@
 
 ```mermaid
 flowchart LR
-  A["Lilás<br/>estante"] --> B["Lilás claro<br/>tempo e meta"] --> C["Noite<br/>sessão"] --> D["Roxo profundo<br/>Ler junto"] --> E["Violeta<br/>comentário abre"] --> F["Branco<br/>avaliação e Biblioteca"] --> G["Lilás<br/>fechamento"]
+  A["Lilás<br/>estante"] --> B["Lilás claro<br/>tempo e meta"] --> C["Noite<br/>sessão"] --> D["Roxo profundo<br/>Ler junto"] --> E["Violeta<br/>comentário abre"] --> F["Lilás claro<br/>avaliação"] --> H["Noite<br/>conquistas"] --> I["Lilás claro<br/>Biblioteca"] --> G["Lilás<br/>fechamento"]
 ```
 
 ## Cores
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--paper`, `--soft` | `#FFFFFF`, `#F6F4FA` | Fundos neutros |
+| `--paper`, `--soft` | `#DFD4F6`, `#E6DDF8` | Fundo claro da página e cartões. Branco puro não é fundo de seção |
+| `--screen` | `#F5F1FC` | Tela do telefone |
 | `--lilac` | `#D8CBF6` | Abertura e fechamento |
-| `--mist` | `#EFEAFB` | Tempo, meta e modos |
+| `--mist` | `#D3C6F1` | Tempo, meta, modos e dúvidas |
 | `--night`, `--deep` | `#2A2140`, `#38236B` | Sessão e Ler junto. A sala muda de tom com o som escolhido |
-| `--ink`, `--ink-soft` | `#26222E`, `#5B5666` | Texto e texto de apoio |
-| `--violet`, `--violet-deep` | `#6741C4`, `#4D2BA3` | Botões, progresso, links e foco |
+| `--ink`, `--ink-soft` | `#26222E`, `#4A4456` | Texto e texto de apoio |
+| `--violet`, `--violet-deep` | `#5A35B5`, `#4D2BA3` | Botões, progresso, links e foco |
 | `--violet-tint` | `#E4DBF8` | Trilho, descanso e botão secundário |
-| `--line-strong` | `#8B8598` | Contorno de controles |
+| `--line-strong` | `#736B85` | Contorno de controles |
 
 Texto branco no botão tem mais de 4,5:1. Os três fundos do story repetem os do app: Creme, Noite e Areia. Sem gradiente, brilho ou sombra colorida. Cor nova precisa de medição de contraste e de aprovação.
 
@@ -43,7 +44,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
 - **Telas largas** (900 por 560 px ou mais): o texto rola, e o telefone fica parado e troca de tela. No Ler junto, dois telefones ficam lado a lado a partir de 1100 px.
 - **Telas estreitas:** texto, controle e telefone em sequência. No Ler junto, um telefone por vez, que troca de pessoa.
-- **O comentário da Marina** é o envelope na linha de leitura do cabeçalho. Fica na posição exata em que o comentário abre.
+- **O comentário da Thata** é o envelope na linha de leitura do cabeçalho. Fica na posição exata em que o comentário abre.
 - **Um elemento domina cada cena.** O controle fica junto do resultado que ele muda.
 - **Entre seções:** 72 a 136 px.
 
@@ -51,6 +52,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 
 - **Botão de loja:** fundo `--night`, texto branco e altura mínima de 60 px. Só existe com link.
 - **Botão:** pílula com altura mínima de 54 px (48 px dentro do telefone).
+- **Conquistas:** a escolhida aparece grande, e as seis ficam em uma prateleira, como os livros da abertura. É um grupo de opções nativas. Sem JavaScript, as seis aparecem com nome e critério.
 - **Opções em pílula:** grupo de opções nativas. A ativa fica escura, com texto branco. As de fundo mostram uma amostra da cor.
 - **Resposta ao toque:** todo controle muda ao ser pressionado.
 - **Aviso falado:** contagem, comentário e exemplo que mudam sozinhos são anunciados ao leitor de tela.

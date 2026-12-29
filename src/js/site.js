@@ -80,7 +80,7 @@ const MARKERS = { pink: 'Rosa', lilac: 'Lilás', blue: 'Azul', green: 'Verde' };
 // One state for every scene.
 const state = {
   book: 'frankenstein', minutes: 20, mode: 'time', yearGoal: 12, sound: 'rain', tool: 'dictionary',
-  phrase: 0, marker: 'lilac', comment: '', stars: 4.5, reactions: ['Chorei', 'Obra-prima'], share: 'session', ground: 'cream',
+  phrase: 0, marker: 'lilac', comment: '', stars: 4.5, reactions: ['Chorei', 'Obra-prima'], share: 'session', ground: 'cream', trophy: 'first-week',
 };
 const initial = structuredClone(state);
 const coverOf = (slug) => `images/${BOOKS[slug].cover}-${slug}.svg`;
@@ -133,6 +133,7 @@ const paint = () => {
   for (const name of Object.keys(MARKERS)) session.classList.toggle(`marked--${name}`, name === state.marker);
   session.dataset.room = state.sound;
   for (const panel of $$('[data-tool]')) panel.classList.toggle('is-gone', panel.dataset.tool !== state.tool);
+  for (const item of $$('[data-trophy]')) item.classList.toggle('is-gone', item.dataset.trophy !== state.trophy);
   for (const panel of $$('[data-share]')) panel.classList.toggle('is-gone', panel.dataset.share !== state.share);
   $('.phone--story').dataset.ground = state.ground;
 
@@ -363,6 +364,7 @@ document.addEventListener('change', ({ target }) => {
   }
   if (name === 'marker') set({ marker: value });
   if (name === 'reaction') set({ reactions: $$('[name="reaction"]:checked').map((input) => input.value) });
+  if (name === 'trophy') set({ trophy: value });
   if (name === 'share' || name === 'story') {
     set(name === 'share' ? { share: value } : { ground: value });
     emit('share_preview', { [name]: value });

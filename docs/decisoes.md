@@ -38,6 +38,9 @@
 | S-30 | O Ler junto não mostra o recado para um capítulo futuro | 29/12/2026 |
 | S-31 | O Impeccable é a skill de revisão visual do site, sem o hook automático | 29/12/2026 |
 | S-32 | Os quadrados do ano ficam preenchidos por inteiro, e não na proporção dos minutos | 29/12/2026 |
+| S-33 | A página mostra as conquistas com as imagens novas do app | 29/12/2026 |
+| S-34 | Nenhuma seção usa fundo branco ou quase branco: os fundos claros são lilases | 29/12/2026 |
+| S-35 | A pessoa do Ler junto se chama Thata | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
@@ -50,7 +53,7 @@
 | P-12 | Telefone da abertura no formato da sessão do app, com Dicionário, Tradutor e Som ambiente para abrir | O dono pediu as três ferramentas, e elas ficam nesse lugar no app |
 | P-13 | Textos da página reescritos: título com o que a pessoa consegue fazer e apoio com o como | O dono pediu a revisão de todos os textos |
 | P-14 | Ler junto antes de terminar o livro, diferente do roteiro, que voltava no tempo | A ordem fica a da leitura, sem explicar uma volta ao passado |
-| P-15 | O comentário da Marina aparece fechado na abertura e só abre no capítulo 8 | Dá um motivo para seguir a rolagem e mostra a proteção contra spoiler |
+| P-15 | O comentário da Thata aparece fechado na abertura e só abre no capítulo 8 | Dá um motivo para seguir a rolagem e mostra a proteção contra spoiler |
 | P-16 | Meta do dia em um mostrador de 60 traços | O roteiro pede um círculo, e o anel anterior foi recusado |
 | P-18 | Revisão com o Impeccable: saem a cena de Estatísticas, que repetia o fim da sessão, e o item Metas do menu; o menu marca a seção atual e as reações ficam em colunas | Menos repetição, e cada escolha muda algo visível |
 | P-17 | O site só emite eventos no próprio navegador, sem enviar nada ([`eventos.md`](eventos.md)) | Deixa a medição pronta sem coletar dados antes de uma decisão |

@@ -324,7 +324,7 @@ test('o ano fica com os 365 quadrados preenchidos', async () => {
   await scrollTo(page, '[data-year]');
   const filled = await page.locator('[data-days] .is-on').evaluateAll(async (items) => {
     await Promise.all(document.getAnimations().map((item) => item.finished.catch(() => {})));
-    return items.filter((item) => getComputedStyle(item).backgroundColor === 'rgb(103, 65, 196)').length;
+    return items.filter((item) => getComputedStyle(item).backgroundColor === 'rgb(90, 53, 181)').length;
   });
   assert.equal(filled, 365);
   await page.context().close();
@@ -379,6 +379,46 @@ test('selecionar o texto não cobre as linhas vizinhas', async () => {
   for (const selector of ['h1', '[data-step=timer] .step__text :is(h2, h3)', '[data-step=duo-pace] .step__text :is(h2, h3)']) {
     const color = await page.locator(selector).first().evaluate((el) => getComputedStyle(el, '::selection').backgroundColor);
     assert.match(color, /^rgba\(.+, 0\.\d+\)$/, selector);
+  }
+  await page.context().close();
+});
+
+test('conquistas: escolher mostra nome, raridade e critério, em qualquer largura', async () => {
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    const page = await open('preview', { width });
+    await scrollTo(page, '#conquistas');
+    assert.equal(await page.locator('.trophy:visible').count(), 1);
+    await page.locator('[name=trophy]:checked').focus();
+    const seen = new Set();
+    for (let i = 0; i < 6; i += 1) {
+      await page.keyboard.press('ArrowRight');
+      await settle(page);
+      assert.equal(await page.locator('.trophy:visible').count(), 1);
+      const text = await page.locator('.trophy:visible figcaption').innerText();
+      assert.match(text, /(Comum|Incomum|Rara|Épica|Lendária|Cósmica)\. .+/);
+      seen.add(text);
+      assert.equal(await overflow(page), 0);
+    }
+    assert.equal(seen.size, 6);
+    const small = await page.locator('.trophies__shelf label').evaluateAll((all) => all.map((el) => el.getBoundingClientRect()).filter((box) => box.width < 44 || box.height < 44).length);
+    assert.equal(small, 0, `${width}px`);
+    await page.context().close();
+  }
+});
+
+test('conquistas: sem JavaScript, as seis aparecem com o critério', async () => {
+  const page = await open('preview', { width: 390, javaScriptEnabled: false });
+  assert.equal(await page.locator('.trophy:visible').count(), 6);
+  assert.equal(await page.locator('.trophies__shelf:visible').count(), 0);
+  await page.context().close();
+});
+
+test('nenhum fundo de seção é branco ou quase branco', async () => {
+  const page = await open('preview', { width: 1440 });
+  const colors = await page.locator('body, header, section, .journey, footer').evaluateAll((all) => all.map((el) => getComputedStyle(el).backgroundColor));
+  for (const color of colors) {
+    const [r, g, b, a = 1] = color.match(/[\d.]+/g).map(Number);
+    assert.ok(a === 0 || Math.min(r, g, b) <= 225, color);
   }
   await page.context().close();
 });
