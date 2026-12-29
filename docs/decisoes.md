@@ -10,21 +10,40 @@
 | S-02 | A primeira entrega é uma prévia sem loja e com `noindex` | 28/12/2026 |
 | S-03 | A Biblioteca usa "Lidos", como no app | 28/12/2026 |
 | S-04 | A anotação de exemplo não leva reação. Reações aparecem separadas, como no app | 28/12/2026 |
-| S-05 | O visual usa componentes, cores e ícones originais do Letrum | 28/12/2026 |
+| S-05 | Substituída pela S-13. Os ícones originais continuam | 28/12/2026 |
 | S-06 | Sem mascotes por enquanto, inclusive na seção Metas | 28/12/2026 |
+| S-07 | Substituída pela S-13 | 28/12/2026 |
+| S-08 | O exemplo da meta anual tem 3 capas e "3 de 12 livros concluídos", porque o cartão do app mostra até 3 | 28/12/2026 |
+| S-09 | Quatro fontes de skills, descritas em [`skills.md`](skills.md) | 28/12/2026 |
+| S-10 | O topo e o rodapé mostram só o nome "Letrum" escrito, sem o ícone | 28/12/2026 |
+| S-11 | Os modos de leitura incluem Pomodoro e Despertador | 28/12/2026 |
+| S-12 | As reações de exemplo deixam de ser Suspeito, Que virada, Eu sabia e Só mais um | 28/12/2026 |
+| S-13 | O site tem identidade própria: fundo claro, lilás e tons pastel, com exemplos para clicar. Não copia as cores nem o layout do app | 28/12/2026 |
+| S-14 | O site segue o [taste-skill](https://github.com/Leonxlnx/taste-skill) e as regras de toque, movimento e acessibilidade da coleção Mobile App Design, já aplicadas no app. O pedido do dono vale quando uma skill diverge | 28/12/2026 |
+| S-15 | Sem fundo amarelo nas seções. Anotações usa lilás bem claro e Avaliação, branco | 29/12/2026 |
+| S-16 | Os livros de exemplo são clássicos famosos no mundo todo e em domínio público, com capas próprias | 29/12/2026 |
+| S-17 | O redesenho a partir das necessidades de quem lê (commit `04d3a19`) foi descartado. Dele ficam só os cartões de anotação com o spoiler que aparece ao tocar | 29/12/2026 |
+| S-18 | O site fala do app para Android e iOS, com um botão por loja quando houver link | 29/12/2026 |
+| S-19 | A meta do dia aparece em minutos, somando as leituras. O exemplo em páginas repetia os modos | 29/12/2026 |
+| S-20 | O site fica no GitHub Pages deste repositório, com `noindex` até as pendências de [`qualidade.md`](qualidade.md#antes-de-divulgar) saírem | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
 | # | Proposta | Motivo |
 |---|---|---|
-| P-01 | Tema Ameixa como base das cores | É o tema claro principal do app |
-| P-02 | Exemplo da meta anual com 3 capas e "3 de 12 livros" | O cartão do app mostra até 3 capas |
-| P-03 | As quatro skills de [`skills.md`](skills.md) | Cobrem criação e revisão com pouca repetição |
+| P-04 | Um script sem dependências (`build.mjs`) monta a página | Mantém os links em `site.config.json` e gera os dois estados de loja sem depender de JavaScript no navegador |
+| P-06 | Título "Como foi essa leitura?" e texto "Você também pode escolher reações na ficha do livro." | Apresentam as reações separadas da anotação |
+| P-07 | Capas próprias em SVG para os cinco livros | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
+| P-08 | Reações de exemplo: Chorei, Surtei, Me apaixonei e Obra-prima | Dizem como foi a leitura inteira e são fáceis de reconhecer |
+| P-09 | Paleta e componentes de [`design.md`](design.md) | Seguem as referências do dono, com o lilás mais escuro nos botões para o texto branco ficar legível |
+| P-10 | Título "Abra o livro e continue de onde parou." e a história de um livro só: página 84, anotação feita na 81, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
+| P-12 | Telefone da abertura no formato da sessão do app, com Dicionário, Tradutor e Som ambiente para abrir | O dono pediu as três ferramentas, e elas ficam nesse lugar no app |
+| P-13 | Textos da página reescritos: título com o que a pessoa consegue fazer e apoio com o como | O dono pediu a revisão de todos os textos |
 
 ## Em aberto
 
-- Arquivo oficial do logo
-- Capturas atuais do app ou composições de exemplo
+- Arquivo vetorial do logo. Até lá, o ícone atual do app aparece só na aba do navegador e no atalho do celular
+- Capturas atuais do app. Até lá, o site usa composições de exemplo
 - Texto sobre preço e sobre a visibilidade das anotações
-- Texto e lugar da apresentação das reações
-- Hospedagem e domínio
+- Lista de espera com e-mail: depende de onde guardar os endereços, do consentimento e da política de privacidade
+- Domínio próprio

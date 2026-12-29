@@ -1,8 +1,8 @@
 # AGENTS.md
 
-Guia para agentes de IA e pessoas que trabalham no **site do Letrum**, a página pública do app Android de acompanhamento de leitura.
+Guia para agentes de IA e pessoas que trabalham no **site do Letrum**, a página pública do app de acompanhamento de leitura.
 
-**Estado:** só documentação. A construção da página ainda não começou e depende do aval do dono do produto.
+**Estado:** prévia construída, sem loja e com `noindex`. Todo merge na `main` atualiza o GitHub Pages, por isso depende do aval do dono do produto.
 
 Este arquivo traz o essencial. Abra os outros documentos só quando a tarefa pedir.
 
@@ -38,11 +38,20 @@ flowchart LR
 
 ## Tecnologia
 
-HTML semântico e CSS responsivo, com JavaScript só na interação que precisar dele. Não adicione framework ou etapa de build sem uma necessidade concreta.
+HTML semântico e CSS responsivo, com JavaScript só na interação que precisar dele. Não adicione framework nem dependência de produção sem uma necessidade concreta.
+
+| Caminho | O que é |
+|---|---|
+| `src/` | Página, estilos, script, fontes e imagens |
+| `site.config.json` | Links externos, endereço do site e indexação |
+| `build.mjs` | Junta os dois e grava `dist/` |
+| `tests/` | Testes no navegador |
+
+`npm start` abre a prévia em `http://localhost:4173`. `npm test` roda os testes.
 
 - **Código** (arquivos, classes, funções): inglês.
 - **Textos da página e documentação:** português do Brasil.
-- **Links externos** (loja, suporte e páginas legais) ficam em uma configuração única. Link ausente é omitido, nunca vira `#`.
+- **Links externos** (loja, suporte e páginas legais) ficam em `site.config.json`. Link ausente é omitido, nunca vira `#`.
 
 ## Git
 

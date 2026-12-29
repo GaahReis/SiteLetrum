@@ -1,30 +1,28 @@
 # Design
 
-> **Resumo:** o site usa a identidade do app: cores, fontes, ícones e componentes do Letrum. A composição lembra a edição de um livro contemporâneo, com título grande, espaço e a mesma capa atravessando as seções. Sem mascotes por enquanto.
+> **Resumo:** uma cor chapada por momento, números e frases grandes no lugar de cartões e um livro que atravessa a página. O lilás é a cor da marca no site. Os ícones e as fontes são os do app. Sem mascotes por enquanto.
+
+```mermaid
+flowchart LR
+  A["Lilás<br/>telefone"] --> B["Branco<br/>modos"] --> C["Lilás claro<br/>anotação"] --> M["Lilás<br/>metas"] --> D["Branco<br/>sequência"]
+  D --> E["Noite<br/>dupla"] --> R["Branco<br/>avaliação"] --> F["Lilás<br/>stories"] --> G["Branco<br/>estante"] --> H["Cinza claro<br/>recursos e dúvidas"] --> I["Lilás<br/>fechamento"]
+```
 
 ## Cores
 
-Base no **Ameixa**, o tema claro principal do app.
-
 | Token | Valor | Uso |
 |---|---|---|
-| `--bg-app` | `#F8F0EC` | Fundo da página |
-| `--bg-surface` | `#FDF8F5` | Cartões e painéis |
-| `--bg-selected` | `#F3E3EE` | Opção ativa e área de demonstração |
-| `--text-body` | `#2E1A2B` | Títulos e texto |
-| `--text-secondary` | `#6E5A69` | Texto de apoio |
-| `--action-primary` | `#6B2A5F` | Botões, links e foco |
-| `--action-primary-text` | `#FFFFFF` | Texto do botão |
-| `--border-subtle` | `#EADCD5` | Divisões decorativas |
-| `--border-strong` | `#8E7F88` | Contorno de controles |
-| `--bg-hero` | `#4A1D42` | Faixa escura da marca |
-| `--text-on-hero` | `#EBD9E6` | Texto na faixa |
-| `--text-on-hero-strong` | `#FBF5EA` | Título na faixa |
-| `--accent-on-hero` | `#F2C46B` | Detalhe dourado, só na faixa escura |
+| `--paper`, `--soft` | `#FFFFFF`, `#F6F4FA` | Fundos neutros |
+| `--lilac` | `#D8CBF6` | Abertura, stories e fechamento |
+| `--mist` | `#EFEAFB` | Fundo de Anotações |
+| `--butter` | `#F9DC6B` | Só o marcador da dupla. Nunca fundo de seção: o dono não gostou |
+| `--night` | `#2A2140` | Leitura em dupla |
+| `--ink`, `--ink-soft` | `#26222E`, `#5B5666` | Texto e texto de apoio |
+| `--violet`, `--violet-deep` | `#6741C4`, `#4D2BA3` | Botões, progresso, links e foco |
+| `--violet-tint` | `#E4DBF8` | Trilho, descanso e botão secundário |
+| `--line-strong` | `#8B8598` | Contorno de controles |
 
-Contraste calculado: texto no fundo 14,4:1, texto de apoio 5,6:1 (5,1:1 na área de demonstração), botão 9,9:1, contorno 3,4:1, dourado na faixa 8,3:1. **O dourado no fundo claro dá 1,4:1 e é proibido ali.**
-
-Sem gradientes nos elementos do site. Cor nova precisa de medição de contraste e de aprovação.
+Texto branco no botão tem mais de 4,5:1. Os três fundos do story repetem os do app: Creme, Noite e Areia. Sem gradiente, brilho ou sombra colorida. Cor nova precisa de medição de contraste e de aprovação.
 
 ## Tipografia
 
@@ -34,44 +32,46 @@ Sem gradientes nos elementos do site. Cor nova precisa de medição de contraste
 
 | Papel | Tamanho | Entrelinha |
 |---|---|---|
-| H1 | 38 a 68 px | 1,08 |
-| H2 | 28 a 44 px | 1,15 |
+| H1 | 42 a 84 px | 1,03 |
+| Frase da anotação | 44 a 116 px | 1,02 |
+| Número do modo | 80 a 208 px | 1 |
+| H2 | 32 a 52 px | 1,1 |
 | Corpo | 17 a 19 px | 1,55 |
 
 Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres por linha, em média.
 
 ## Layout
 
-| Largura | Colunas | Margem | Intervalo |
-|---|---|---|---|
-| 1024 px ou mais | 12, em até 1160 px | 48 px ou mais | 24 px |
-| 768 a 1023 px | 8 | 32 px | 20 px |
-| 360 a 767 px | 4 | 20 px | 12 px |
-| até 359 px | 4 | 16 px | 12 px |
-
-- **Abertura larga:** texto nas colunas 1 a 6 e tela do app nas 8 a 12. No celular, a ordem é título, texto, ação e tela.
-- **Anotações:** a nota ocupa mais espaço que a moldura.
-- **Dúvidas:** coluna de até 720 px.
-- **Entre seções:** 56 a 96 px. Entre título e texto, 12 a 16 px. Até a ação, 24 px.
+- **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
+- **Cada seção tem uma forma própria:** telefone, número gigante, frase com os cartões de anotação, anel do dia e estante do ano nas metas, semana, linha de capítulos, estrelas grandes, imagem do story e estante. Não repita texto e cartão lado a lado em sequência.
+- **Um elemento domina cada seção.** O controle fica junto do resultado que ele muda.
+- **No celular:** título, texto e ação vêm antes do telefone. As opções do story ficam logo acima da imagem.
+- **Entre seções:** 72 a 136 px.
 
 ## Componentes
 
-- **Botão:** altura mínima de 48 px e raio de 12 px.
+- **Botão:** pílula com altura mínima de 54 px (48 px dentro do telefone).
+- **Opções em pílula:** grupo de opções nativas. A ativa fica escura, com texto branco. As de fundo mostram uma amostra da cor.
+- **Resposta ao toque:** todo controle muda ao ser pressionado.
+- **Aviso falado:** contagem, comentário e exemplo que mudam sozinhos são anunciados ao leitor de tela.
 - **Alvo de toque:** 44 por 44 px ou mais.
 - **Foco:** contorno de 3 px com afastamento de 3 px, visível nos dois fundos.
-- **Opção ativa:** contorno e marca de seleção, nunca só a cor.
 - **Dúvidas:** `details` e `summary` independentes.
 - **Menu estreito:** botão "Menu" com estado expandido. Fecha ao escolher um link. Esc fecha e devolve o foco ao botão.
 - **Ícones:** só os desenhos próprios do Letrum.
-- **Tela do app:** reta, sem telefone inclinado nem botão falso que pareça clicável.
+- **Telefone:** reto, sombra neutra e nada encostado nele. É uma composição marcada como "Exemplo de leitura", e o botão de iniciar e as três ferramentas do topo funcionam. A ferramenta aberta cobre o anel sem mudar a altura do telefone.
+- **Cartão de anotação:** fundo branco, faixa colorida à esquerda e leve inclinação a partir de 640 px. O spoiler começa escondido.
+- **Captura do app:** na moldura do telefone, cortada pelo fim da seção e com legenda. Pode ser recortada, nunca retocada. Use uma só por seção, para o site não virar cópia do app.
+- **Rótulo de seção:** não use etiqueta acima do título. O título já apresenta a seção.
 
 ## Movimento
 
-Só transição de opacidade de até 160 ms, desligada com `prefers-reduced-motion`. Sem rolagem controlada por script, avanço automático ou animação obrigatória na abertura.
+O movimento só responde a uma escolha: cor, opacidade e deslocamento de até 260 ms, sem mola. Tudo é desligado com `prefers-reduced-motion`. Sem rolagem controlada por script, avanço automático ou animação na abertura.
 
 ## Imagens
 
-- WebP ou AVIF com alternativa compatível, tamanhos responsivos e dimensões reservadas.
+- As capas são desenhos próprios em SVG, com o título convertido em traço. Fotos e capturas usam WebP; captura de tela, sem perda.
+- Tamanhos responsivos e dimensões reservadas.
 - A primeira imagem carrega sem atraso; as demais, sob demanda.
-- Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "A casa de agosto em leitura, página 84".
+- Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro Frankenstein".
 - Capas de livros reais só com autorização.
