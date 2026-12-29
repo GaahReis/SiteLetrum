@@ -12,6 +12,7 @@ Este arquivo traz o essencial. Abra os outros documentos só quando a tarefa ped
 | [`docs/design.md`](docs/design.md) | Mexer em cor, fonte, layout, componente ou movimento |
 | [`docs/qualidade.md`](docs/qualidade.md) | Testar, revisar ou preparar a publicação |
 | [`docs/skills.md`](docs/skills.md) | Instalar ou usar uma skill de design ou acessibilidade |
+| [`docs/eventos.md`](docs/eventos.md) | Mexer nos eventos da demonstração |
 | [`docs/decisoes.md`](docs/decisoes.md) | Saber o que já foi decidido e o que está em aberto |
 
 ```mermaid
@@ -20,6 +21,7 @@ flowchart LR
   A --> D[design.md]
   A --> Q[qualidade.md]
   A --> S[skills.md]
+  A --> E[eventos.md]
   A --> DE[decisoes.md]
   C & D --> P[Página]
   P --> Q
@@ -42,7 +44,7 @@ HTML semântico e CSS responsivo, com JavaScript só na interação que precisar
 
 | Caminho | O que é |
 |---|---|
-| `src/` | Página, estilos, script, fontes e imagens |
+| `src/` | Página, estilos, script, fontes, imagens e sons |
 | `site.config.json` | Links externos, endereço do site e indexação |
 | `build.mjs` | Junta os dois e grava `dist/` |
 | `tests/` | Testes no navegador |

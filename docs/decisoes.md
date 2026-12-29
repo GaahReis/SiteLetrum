@@ -11,7 +11,7 @@
 | S-03 | A Biblioteca usa "Lidos", como no app | 28/12/2026 |
 | S-04 | A anotação de exemplo não leva reação. Reações aparecem separadas, como no app | 28/12/2026 |
 | S-05 | Substituída pela S-13. Os ícones originais continuam | 28/12/2026 |
-| S-06 | Sem mascotes por enquanto, inclusive na seção Metas | 28/12/2026 |
+| S-06 | Substituída pela S-28 | 28/12/2026 |
 | S-07 | Substituída pela S-13 | 28/12/2026 |
 | S-08 | O exemplo da meta anual tem 3 capas e "3 de 12 livros concluídos", porque o cartão do app mostra até 3 | 28/12/2026 |
 | S-09 | Quatro fontes de skills, descritas em [`skills.md`](skills.md) | 28/12/2026 |
@@ -28,11 +28,13 @@
 | S-20 | O site fica no GitHub Pages deste repositório, com `noindex` até as pendências de [`qualidade.md`](qualidade.md#antes-de-divulgar) saírem | 29/12/2026 |
 | S-21 | O fechamento mostra seis lombadas de clássicos em domínio público, da maior para a menor, com "Letrum" no pé como se fosse a editora | 29/12/2026 |
 | S-22 | Clicar na lombada abre um trecho ao lado do telefone, para experimentar a anotação e a avaliação. O fluxo está em prévia, à espera do dono | 29/12/2026 |
-| S-23 | Botões de download em várias seções, desabilitados e com "Em breve" enquanto não houver link das lojas | 29/12/2026 |
+| S-23 | Substituída pela S-29 | 29/12/2026 |
 | S-24 | Sem legendas "Exemplo de…" na página: davam cara de trabalho de faculdade | 29/12/2026 |
 | S-25 | A avaliação mostra a capa do livro, aceita meia estrela no segundo toque e deixa escolher as reações | 29/12/2026 |
 | S-26 | A meta do dia deixa o anel com manhã, almoço e noite, que ficou estranho, e passa a ter um traço por minuto | 29/12/2026 |
 | S-27 | A Biblioteca deixa mudar o status do livro e registrar releituras na própria página | 29/12/2026 |
+| S-28 | A página vira uma história guiada pela rolagem, com um livro escolhido pela pessoa, e volta a usar os mascotes do app | 29/12/2026 |
+| S-29 | Ações: "Escolher um livro", "Conhecer o Letrum" e "Experimentar novamente". "Em breve" é texto, sem beta, data nem botão desabilitado. A estrutura aceita os links do beta e das lojas | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
@@ -44,6 +46,10 @@
 | P-10 | Título "Abra o livro e continue de onde parou." e a história de um livro só: página 84, anotação feita na 81, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
 | P-12 | Telefone da abertura no formato da sessão do app, com Dicionário, Tradutor e Som ambiente para abrir | O dono pediu as três ferramentas, e elas ficam nesse lugar no app |
 | P-13 | Textos da página reescritos: título com o que a pessoa consegue fazer e apoio com o como | O dono pediu a revisão de todos os textos |
+| P-14 | Ler junto antes de terminar o livro, diferente do roteiro, que voltava no tempo | A ordem fica a da leitura, sem explicar uma volta ao passado |
+| P-15 | O comentário da Marina aparece fechado na abertura e só abre no capítulo 8 | Dá um motivo para seguir a rolagem e mostra a proteção contra spoiler |
+| P-16 | Meta do dia em um mostrador de 60 traços | O roteiro pede um círculo, e o anel anterior foi recusado |
+| P-17 | O site só emite eventos no próprio navegador, sem enviar nada ([`eventos.md`](eventos.md)) | Deixa a medição pronta sem coletar dados antes de uma decisão |
 
 ## Em aberto
 
