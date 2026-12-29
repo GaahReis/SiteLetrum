@@ -25,6 +25,7 @@
 | S-17 | O redesenho a partir das necessidades de quem lê (commit `04d3a19`) foi descartado. Dele ficam só os cartões de anotação com o spoiler que aparece ao tocar | 29/12/2026 |
 | S-18 | O site fala do app para Android e iOS, com um botão por loja quando houver link | 29/12/2026 |
 | S-19 | A meta do dia aparece em minutos, somando as leituras. O exemplo em páginas repetia os modos | 29/12/2026 |
+| S-20 | O site fica no GitHub Pages deste repositório, com `noindex` até as pendências de [`qualidade.md`](qualidade.md#antes-de-divulgar) saírem | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
@@ -45,4 +46,4 @@
 - Capturas atuais do app. Até lá, o site usa composições de exemplo
 - Texto sobre preço e sobre a visibilidade das anotações
 - Lista de espera com e-mail: depende de onde guardar os endereços, do consentimento e da política de privacidade
-- Hospedagem e domínio
+- Domínio próprio

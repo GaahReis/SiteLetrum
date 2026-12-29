@@ -2,7 +2,7 @@
 
 Guia para agentes de IA e pessoas que trabalham no **site do Letrum**, a página pública do app de acompanhamento de leitura.
 
-**Estado:** prévia construída, sem loja e com `noindex`. A publicação depende do aval do dono do produto.
+**Estado:** prévia construída, sem loja e com `noindex`. Todo merge na `main` atualiza o GitHub Pages, por isso depende do aval do dono do produto.
 
 Este arquivo traz o essencial. Abra os outros documentos só quando a tarefa pedir.
 

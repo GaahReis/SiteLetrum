@@ -57,7 +57,24 @@ LCP, INP e CLS reais dependem de visitas. Antes da publicação, o Lighthouse d�
 - A prévia usa `noindex`. A produção usa URL canônica e imagem de compartilhamento aprovadas.
 - Dados estruturados não trazem preço nem avaliação sem confirmação.
 
-## Antes de publicar
+## Hospedagem
+
+O site fica no GitHub Pages, em `https://gaahreis.github.io/SiteLetrum/`. O arquivo `.github/workflows/site.yml` testa cada pull request e, na `main`, coloca a página no ar se os testes passarem.
+
+```mermaid
+sequenceDiagram
+  actor D as Dono
+  participant M as main
+  participant A as GitHub Actions
+  participant P as GitHub Pages
+  D->>M: Aprova o merge do pull request
+  M->>A: Testa e monta dist
+  A->>P: Envia a página
+```
+
+Em Settings, Pages, a opção Source precisa ser "GitHub Actions".
+
+## Antes de divulgar
 
 - [ ] O dono aprovou a prévia
 - [ ] A URL da loja abre a ficha pública correta
