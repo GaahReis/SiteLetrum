@@ -21,16 +21,22 @@ document.addEventListener('keydown', (event) => {
   menuButton.focus();
 });
 
-// Reading modes and shelf: the options show one example at a time.
-for (const group of document.querySelectorAll('[data-switch]')) {
-  const panels = group.querySelector('[data-panels]');
-  const show = (name) => {
-    for (const panel of panels.children) panel.classList.toggle('is-active', panel.dataset.panel === name);
-  };
-  show(group.querySelector('input:checked').value);
-  panels.setAttribute('aria-live', 'polite');
-  group.addEventListener('change', (event) => show(event.target.value));
-}
+// Habit: the minutes of the day fill the shelf of the year.
+const slider = $('[data-slider]');
+const spines = $('[data-spines]');
+const MINUTES_PER_PAGE = 2;
+const PAGES_PER_BOOK = 240;
+const booksIn = (minutes) => Math.round((minutes * 365) / MINUTES_PER_PAGE / PAGES_PER_BOOK);
+while (spines.children.length < booksIn(Number(slider.max))) spines.append(document.createElement('i'));
+const setHabit = () => {
+  const books = booksIn(slider.value);
+  $('[data-minutes]').textContent = `${slider.value}\u00a0minutos`;
+  $('[data-books]').textContent = `${books}\u00a0livros`;
+  slider.setAttribute('aria-valuetext', `${slider.value} minutos por dia, cerca de ${books} livros em um ano`);
+  [...spines.children].forEach((spine, index) => spine.classList.toggle('is-off', index >= books));
+};
+setHabit();
+slider.addEventListener('input', setHabit);
 
 // The clock of the example runs for real.
 const timerButton = $('[data-timer]');
@@ -85,9 +91,26 @@ recordButton.addEventListener('click', () => {
   recordButton.textContent = read ? 'Desfazer' : 'Registrar leitura de hoje';
 });
 
-// Goals: the sentence follows the choices.
-$('[data-goals]').addEventListener('change', (event) => {
-  $(`[data-${event.target.name}]`).textContent = event.target.value.replace(' ', '\u00a0');
+// Spoiler: hidden until the reader asks for it.
+const spoilerText = $('[data-spoiler-text]');
+const spoilerButton = $('[data-spoiler]');
+const setSpoiler = (visible) => {
+  spoilerText.hidden = !visible;
+  spoilerButton.hidden = visible;
+  $('[data-spoiler-hidden]').hidden = visible;
+};
+setSpoiler(false);
+spoilerButton.addEventListener('click', () => {
+  setSpoiler(true);
+  spoilerText.focus();
+});
+
+// Review: the stars chosen here are the ones in the image.
+$('[data-rating]').addEventListener('change', (event) => {
+  const rating = Number(event.target.value);
+  const stars = $('[data-stars]');
+  stars.setAttribute('aria-label', `${rating} de 5 estrelas`);
+  [...stars.children].forEach((star, index) => star.classList.toggle('is-off', index >= rating));
 });
 
 // Reading together: the comment waits for the end of the chapter.
@@ -96,8 +119,8 @@ const setFinished = (finished) => {
   $('[data-hidden]').hidden = finished;
   $('[data-comment]').hidden = !finished;
   $('[data-path]').classList.toggle('is-finished', finished);
-  $('[data-chapter]').textContent = `terminou o capítulo\u00a0${finished ? 5 : 4}`;
-  finishButton.textContent = finished ? 'Voltar ao capítulo 4' : 'Terminei o capítulo 5';
+  $('[data-chapter]').textContent = `terminou o capítulo\u00a0${finished ? 34 : 33}`;
+  finishButton.textContent = finished ? 'Voltar ao capítulo 33' : 'Terminei o capítulo 34';
 };
 finishButton.hidden = false;
 setFinished(false);
