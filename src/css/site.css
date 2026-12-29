@@ -88,7 +88,6 @@ h3 { font-size: 1.1875rem; line-height: 1.35; }
 p { max-width: 34rem; text-wrap: pretty; }
 h2 + p { margin-top: 1.25rem; color: var(--ink-soft); }
 
-::selection { background: var(--violet); color: #fff; }
 
 :focus-visible {
   outline: 3px solid var(--violet-deep);
@@ -671,7 +670,7 @@ html:not(.js) .phrases input { display: none; }
 .marked--green { --mark: #cdebdc; --marker: #2b8a63; }
 .app__quote { padding-left: 0.75em; border-left: 0.25em solid var(--marker, #8e66ee); font: 450 1.1875em / 1.4 var(--serif); }
 .app__comment:empty { display: none; }
-.app__comment { overflow-wrap: anywhere; }
+.app__comment { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
 .tag .marker { display: inline-block; width: 0.875em; height: 0.875em; margin-right: 0.5em; background: var(--marker, #8e66ee); vertical-align: -0.1em; }
 .private { margin-top: auto; }
 
@@ -774,9 +773,7 @@ html:not(.js) .phrases input { display: none; }
   .js .step { display: contents; }
   .js .step__text { grid-area: var(--i) / 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 86svh; padding-block: 3rem; }
   .js .step__stage { position: sticky; z-index: 0; top: calc(4.75rem + (100svh - 4.75rem - var(--ph)) / 2); display: grid; grid-area: 1 / 2 / span var(--n) / auto; align-self: start; visibility: hidden; height: var(--ph); margin-block: calc((86svh - var(--ph)) / 2); --pw: calc(var(--ph) / 1.78); }
-  /* The next screen fades over the last one, so the phone never blinks. */
   .js .step.is-on .step__stage { z-index: 2; visibility: visible; }
-  .js .step.was-on .step__stage { z-index: 1; visibility: visible; }
   .js .step__stage > .phone { height: 100%; }
   .js .step__text .rating, .js .step__text .reactions, .js .paper, .js .note-form { width: 100%; }
 }
@@ -787,7 +784,6 @@ html:not(.js) .phrases input { display: none; }
   .js .story--duo .pair { grid-template-columns: var(--pw) var(--pw); justify-content: space-between; gap: clamp(1rem, 3vw, 3rem); }
   .js .story--duo { --ph: min(44rem, 100svh - 6.5rem); }
   /* Both phones are already in place: only what is inside them changes. */
-  .js .story--duo .step.was-on .step__stage { visibility: hidden; }
   .js .story--duo .step.is-on .step__stage { animation: none; }
   .js .story--duo .step__stage { display: block; width: calc(var(--pw) * 2 + clamp(1rem, 5vw, 5rem)); margin-inline: auto; }
   .js .story--duo .phone { flex: none; height: calc(var(--pw) * 1.5); }
@@ -844,7 +840,7 @@ html:not(.js) .phrases input { display: none; }
   .button, .menu-button, .pill > span, .menu a { transition: background-color var(--press), transform var(--press); }
   .shelf .cover { transition: filter 200ms ease-out; }
   .phrases label span { transition: background-color 200ms ease-out; }
-  .journey, .journey :is(h2, h3, p, legend) { transition: background-color 800ms ease-out, color 500ms ease-out; }
+  .journey, .journey :is(h2, h3, p, legend) { transition: background-color 320ms ease-out; }
   .book { transition: transform 620ms cubic-bezier(0.3, 0.7, 0.2, 1); }
   .spine { transition: width 620ms cubic-bezier(0.3, 0.7, 0.2, 1); }
   .dial li::before { transition: background-color 260ms ease-out; }
@@ -853,16 +849,15 @@ html:not(.js) .phrases input { display: none; }
   .track span { transition: width 500ms ease-out; }
   .js [data-at], .js [data-until], .js [data-tool], .js [data-share] { transition: opacity 320ms ease-out, transform 320ms ease-out, visibility 320ms; }
   .js .pair__one { transition: opacity 380ms ease-out, transform 380ms ease-out, visibility 380ms; }
-  .js .step.is-on .step__stage { animation: next-screen 380ms ease-out; }
   .js .card--out { transition: opacity 260ms ease-out, transform 620ms cubic-bezier(0.16, 1, 0.3, 1), visibility 260ms; }
   .js .card--out:not(.is-shown) { transform: scale(0.6) rotate(4deg); }
-  .walker { animation: none; }
+  /* What leaves goes at once and only what arrives moves: two texts never share the same place. */
+  .js [data-at]:not(.is-shown), .js .is-gone, .js .pair:not(.is-second) .pair__second, .js .pair.is-second .pair__first { transition: none; }
   .marina__says { animation: say 600ms 500ms ease-out both; }
   @keyframes say { from { opacity: 0; transform: translateY(0.75rem) scale(0.94); } }
-  .js .step.is-on .app { animation: next-app 480ms ease-out; }
+  .js .step.is-on .app { animation: next-app 340ms ease-out; }
   .js .step.is-on .companion--app { animation: hop 700ms 260ms ease-out; }
-  @keyframes next-screen { from { opacity: 0; } }
-  @keyframes next-app { from { transform: translateY(1.25em); } }
+  @keyframes next-app { from { opacity: 0; transform: translateY(0.75em); } }
   @keyframes hop { 30% { transform: translateY(-14%) rotate(-3deg); } 55% { transform: none; } 75% { transform: translateY(-6%) rotate(2deg); } }
 }
 
@@ -888,11 +883,19 @@ html:not(.js) .phrases input { display: none; }
 .menu a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 .extras dd, .step__text p { text-wrap: pretty; }
 .big-count b { font-size: 7.5em; }
-.mode__value b { font-size: 4.5em; }
+.mode__value { white-space: nowrap; }
+.mode__value b { font-size: 4.25em; }
+/* A clock is wider than a number of minutes. */
+.mode__value.is-clock b { font-size: 3.25em; }
 .mode, .calendar { margin-block: auto; }
-.mode { border: 0; }
+.mode { padding-block: 0; border: 0; }
 /* The marker heading sits on the same line as the comment heading. */
 .note-form .markers { margin-top: 0; padding-top: 0; }
+/* See-through, because the tight lines of a title overlap: a solid colour would cover the line above. */
+::selection { background: rgb(103 65 196 / 0.28); color: inherit; }
+.is-night ::selection { background: rgb(190 168 250 / 0.38); color: inherit; }
+.is-night .phone:not(.phone--night) ::selection, .is-night .paper ::selection, .is-night textarea::selection { background: rgb(103 65 196 / 0.28); }
+.card:has(.app__comment:not(:empty)) .app__quote { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 5; }
 textarea { caret-color: var(--violet); }
 @media (min-width: 1024px) {
   .manage { align-items: start; }

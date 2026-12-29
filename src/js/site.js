@@ -121,6 +121,7 @@ const paint = () => {
   const before = READ_BEFORE.filter((slug) => slug !== state.book).slice(0, 3);
   readCovers.forEach((image, index) => { if (!image.src.endsWith(coverOf(before[index]))) image.src = coverOf(before[index]); });
   for (const bar of $$('[data-progress-bar]')) bar.style.setProperty('--fill', `${values.percent}%`);
+  for (const value of $$('.mode__value')) value.classList.toggle('is-clock', String(modeValue).includes(':'));
   $('[data-days]').style.setProperty('--hour', `${Math.round((state.minutes / 60) * 100)}%`);
 
   for (const page of $$('[data-page]')) page.hidden = page.dataset.page !== state.book;
@@ -149,6 +150,7 @@ const paint = () => {
     item.textContent = input.nextElementSibling.textContent.trim();
     return item;
   });
+  if (reactions.length > 5) reactions.splice(4, Infinity, `e mais ${reactions.length - 4}`);
   $('[data-reactions]').replaceChildren(...(reactions.length ? reactions : ['Nenhuma reação escolhida']));
 
   const bookcase = $('[data-case]');
@@ -501,7 +503,6 @@ const activate = (item) => {
   const last = active.get(item.story);
   if (last === item) return;
   last?.step.classList.remove('is-on');
-  for (const { step, story } of steps) if (story === item.story) step.classList.toggle('was-on', last?.step === step);
   item.step.classList.add('is-on');
   active.set(item.story, item);
 };

@@ -70,6 +70,8 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - A rolagem é a do navegador, sem prender nem acelerar. O script só lê a posição e escreve `--p` (0 a 1) em cada cena.
 - Tudo anda para a frente e para trás. `data-at` e `data-until` marcam o ponto em que um elemento aparece ou some.
 - Escreva variáveis no elemento que as usa, nunca no `body`: lá, cada quadro recalcula a página inteira.
+- O que sai some na hora e só o que entra se move. Dois textos nunca dividem o mesmo lugar, nem durante a troca.
+- A cor da seleção é transparente: as linhas dos títulos se encostam, e uma cor sólida cobriria a de cima.
 - Com `prefers-reduced-motion`, cada cena aparece no estado final, sem transição.
 
 ## Imagens

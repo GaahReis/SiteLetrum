@@ -326,3 +326,56 @@ test('o ano enche conforme os minutos escolhidos', async () => {
   assert.equal(await hour(), '100%');
   await page.context().close();
 });
+
+test('modos: o número fica em uma linha e o botão cabe no telefone', async () => {
+  for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1280, 640], [1440, 900], [1920, 1080]]) {
+    const page = await open('preview', { width, height });
+    await scrollTo(page, '[data-step=mode] .step__stage');
+    for (const minutes of [5, 60]) {
+      await page.locator(`[name=minutes][value="${minutes}"]`).check();
+      for (const mode of await page.locator('[name=mode]').evaluateAll((items) => items.map((item) => item.value))) {
+        await page.locator(`[name=mode][value=${mode}]`).check();
+        const problem = await page.locator('[data-step=mode] .phone').evaluate(async (phone) => {
+          await Promise.all(document.getAnimations().map((item) => item.finished.catch(() => {})));
+          const app = phone.querySelector('.app').getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(phone.querySelector('.mode__value'));
+          const lines = new Set([...range.getClientRects()].map((box) => Math.round(box.bottom / 40)));
+          const value = range.getBoundingClientRect();
+          const button = phone.querySelector('.button').getBoundingClientRect();
+          const inside = phone.getBoundingClientRect();
+          if (value.left < app.left + 8 || value.right > app.right - 8) return 'número largo demais';
+          if (button.bottom > inside.bottom - 12) return 'botão cortado';
+          return lines.size > 2 ? 'número em mais de uma linha' : '';
+        });
+        assert.equal(problem, '', `${width}px, ${mode}, ${minutes} min`);
+      }
+    }
+    await page.context().close();
+  }
+});
+
+test('troca de cena: nunca há duas telas visíveis no mesmo telefone', async () => {
+  const page = await open('preview');
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 900; y < height; y += 150) {
+    const screens = await page.evaluate((top) => {
+      scrollTo({ top, behavior: 'instant' });
+      return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => {
+        done([...document.querySelectorAll('.story')].map((story) => [...story.querySelectorAll('.step__stage')]
+          .filter((stage) => getComputedStyle(stage).visibility === 'visible').length));
+      })));
+    }, y);
+    for (const count of screens) assert.ok(count <= 1, `${count} telas em ${y}px`);
+  }
+  await page.context().close();
+});
+
+test('selecionar o texto não cobre as linhas vizinhas', async () => {
+  const page = await open('preview');
+  for (const selector of ['h1', '[data-step=timer] .step__text :is(h2, h3)', '[data-step=duo-pace] .step__text :is(h2, h3)']) {
+    const color = await page.locator(selector).first().evaluate((el) => getComputedStyle(el, '::selection').backgroundColor);
+    assert.match(color, /^rgba\(.+, 0\.\d+\)$/, selector);
+  }
+  await page.context().close();
+});
