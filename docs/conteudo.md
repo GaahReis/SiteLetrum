@@ -19,9 +19,9 @@ O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria
 | Anotações | `#anotacoes` | Guarde o que você pensou enquanto lia. | Anote uma teoria, salve uma citação e use cores para encontrar tudo depois. O que tem spoiler pode ficar escondido. |
 | Sequência | `#sequencia` | Todo leitor merece uma pausa. | Você pode ficar até 3 dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem. Ao registrar uma nova leitura, você recupera suas 3 pausas. No quarto dia seguido sem ler, sua sequência é encerrada. |
 | Ler junto | `#ler-junto` | Leia com alguém, sem receber spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina. |
-| Stories | `#stories` | Mostre nos stories o que achou do livro. | O Letrum cria uma imagem com a capa, suas estrelas e um trecho da sua resenha. |
+| Stories | `#stories` | Avalie o livro e escreva sua resenha. | Dê até 5 estrelas, com meia estrela se quiser, e conte o que achou. Depois, crie uma imagem para os stories. |
 | Biblioteca | `#biblioteca` | Encontre todos os seus livros na Biblioteca. | Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano. |
-| Outros recursos | sem âncora | O que mais você pode fazer | Goodreads, código de barras, dicionário, tradutor, sons e retrospectiva |
+| Outros recursos | sem âncora | O que mais você pode fazer | Releituras, empréstimos, Goodreads, código de barras, dicionário, tradutor, sons e retrospectiva |
 | Dúvidas | `#duvidas` | Dúvidas frequentes | Perguntas abaixo |
 | Fechamento | sem âncora | Qual livro você vai abrir hoje? | Muda com o estado de publicação |
 
@@ -46,9 +46,9 @@ Junto de Stories, depois do fim do livro. Título "Como foi essa leitura?" e tex
 - **Telefone:** sessão de "A casa de agosto", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("fresta", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
 - **Anotações:** recorte da tela Anotações do app, sem o botão "Voltar", com três itens de "A casa de agosto". A pergunta da página 81 é a mesma da frase grande.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
-- **Stories:** resenha fictícia de "A casa de agosto", com os fundos Creme, Noite e Areia.
+- **Stories:** resenha fictícia de "A casa de agosto". As estrelas escolhidas ao lado aparecem na imagem, com os fundos Creme, Noite e Areia.
 - **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 8. O comentário aparece ao tocar em "Terminei o capítulo 8".
-- **Biblioteca:** começa em Lidos, com "A casa de agosto" recém-concluído, "O rádio da vizinha", "Nove pedras pequenas" e "Quintal sem muro", os 4 de 12 livros da meta. Lendo tem "O mapa das marés" (27 de 180, 15%).
+- **Biblioteca:** começa em Lidos, com "A casa de agosto" recém-concluído, "O rádio da vizinha", "Nove pedras pequenas" e "Quintal sem muro", os 4 de 12 livros da meta. "O rádio da vizinha" tem uma releitura e "Quintal sem muro" está emprestado para Lia, pessoa fictícia. Lendo tem "O mapa das marés" (27 de 180, 15%).
 
 Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
@@ -72,6 +72,9 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Anotação | Texto com página opcional | Mostrar "Se ele nunca entrou na casa, como sabia da gaveta?" com "Página 81", como na tela do app |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
+| Avaliação | De 1 a 5 estrelas, com meia estrela no segundo toque. A resenha é opcional | Chamar de "resenha", não de "análise" |
+| Releitura | Cada leitura guarda as próprias sessões e a própria avaliação | Dizer que nada se perde ao ler de novo |
+| Empréstimo | Livro físico, emprestado ou pego, com nome e devolução opcional | Não prometer aviso ao outro leitor |
 | Formatos | Livro de papel, e-book e audiolivro, com posição em página, porcentagem ou minuto | Citar os três |
 | Cronômetro | É opcional. Dá para atualizar só o progresso | Não dizer que o modo Livre dispensa o cronômetro |
 | Dicionário | Abre no topo da sessão. Busca uma palavra em português e precisa de internet | Dizer que usa internet |

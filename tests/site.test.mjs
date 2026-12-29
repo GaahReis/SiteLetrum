@@ -213,6 +213,10 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   await page.waitForTimeout(300);
   assert.notEqual(await background(), cream);
 
+  await page.getByRole('radio', { name: '3 de 5 estrelas' }).check();
+  assert.equal(await page.getByRole('img', { name: '3 de 5 estrelas' }).count(), 1);
+  assert.equal(await page.locator('.stars .is-off').count(), 2);
+
   const comment = page.getByText('A gaveta estava vazia desde o começo!');
   assert.equal(await comment.isVisible(), false);
   await button('Terminei o capítulo 8').click();

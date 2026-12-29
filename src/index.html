@@ -265,15 +265,19 @@
           <div class="story__art">
             <img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy">
             <p class="story__title">A casa de agosto</p>
-            <p class="stars" role="img" aria-label="5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
+            <p class="stars" role="img" data-stars aria-label="5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
             <p class="story__text">Desconfiei da gaveta na página&nbsp;81. Mesmo assim, o final me surpreendeu.</p>
             <p class="story__brand" translate="no">Letrum</p>
           </div>
           <figcaption>Exemplo de resenha</figcaption>
         </figure>
         <div class="stories__text">
-          <h2 id="titulo-stories">Mostre nos stories o que achou do livro.</h2>
-          <p>O Letrum cria uma imagem com a capa, suas estrelas e um trecho da sua resenha.</p>
+          <h2 id="titulo-stories">Avalie o livro e escreva sua resenha.</h2>
+          <p>Dê até 5&nbsp;estrelas, com meia estrela se quiser, e conte o que achou. Depois, crie uma imagem para os stories.</p>
+          <fieldset class="rating js-only" data-rating>
+            <legend>Sua avaliação</legend>
+            <div><label><input type="radio" name="rating" value="1" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">1 de 5 estrelas</span></label><label><input type="radio" name="rating" value="2" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">2 de 5 estrelas</span></label><label><input type="radio" name="rating" value="3" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">3 de 5 estrelas</span></label><label><input type="radio" name="rating" value="4" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">4 de 5 estrelas</span></label><label><input type="radio" name="rating" value="5" autocomplete="off" checked><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">5 de 5 estrelas</span></label></div>
+          </fieldset>
           <fieldset class="pills ">
             <legend>Escolha o fundo</legend>
             <label class="pill"><input type="radio" name="story" value="cream" autocomplete="off" checked><span><i class="swatch swatch--cream"></i>Creme</span></label>
@@ -316,16 +320,16 @@
               <h3>Lidos</h3>
               <ul class="shelf">
                 <li><img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">A casa de agosto</p><p>Concluído hoje</p></div></li>
-                <li><img class="cover" src="images/cover-o-radio-da-vizinha.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">O rádio da vizinha</p></div></li>
+                <li><img class="cover" src="images/cover-o-radio-da-vizinha.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">O rádio da vizinha</p><p>1&nbsp;releitura concluída</p></div></li>
                 <li><img class="cover" src="images/cover-nove-pedras-pequenas.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Nove pedras pequenas</p></div></li>
-                <li><img class="cover" src="images/cover-quintal-sem-muro.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Quintal sem muro</p></div></li>
+                <li><img class="cover" src="images/cover-quintal-sem-muro.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Quintal sem muro</p><p>Emprestado para Lia</p></div></li>
               </ul>
             </div>
             <div class="panel" data-panel="favorites">
               <h3>Favoritos</h3>
               <ul class="shelf">
                 <li><img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">A casa de agosto</p><p>Concluído hoje</p></div></li>
-                <li><img class="cover" src="images/cover-o-radio-da-vizinha.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">O rádio da vizinha</p></div></li>
+                <li><img class="cover" src="images/cover-o-radio-da-vizinha.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">O rádio da vizinha</p><p>1&nbsp;releitura concluída</p></div></li>
               </ul>
             </div>
           </div>
@@ -339,6 +343,8 @@
       <div class="wrap extras">
         <h2 id="titulo-mais">O que mais você pode fazer</h2>
         <dl>
+          <div><dt>Registre suas releituras</dt><dd>Leia de novo sem perder as sessões e a avaliação da primeira vez.</dd></div>
+          <div><dt>Controle os empréstimos</dt><dd>Anote com quem está seu livro, ou de quem você pegou, e a data de devolução.</dd></div>
           <div><dt>Traga seus livros do Goodreads</dt><dd>Importe sua estante com as notas e as resenhas.</dd></div>
           <div><dt>Adicione pelo código de barras</dt><dd>Aponte a câmera para o código e encontre o livro sem digitar.</dd></div>
           <div><dt>Consulte o dicionário</dt><dd>Procure uma palavra sem sair da leitura. Precisa de internet.</dd></div>

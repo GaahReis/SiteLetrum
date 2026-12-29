@@ -85,6 +85,14 @@ recordButton.addEventListener('click', () => {
   recordButton.textContent = read ? 'Desfazer' : 'Registrar leitura de hoje';
 });
 
+// Review: the stars chosen here are the ones in the image.
+$('[data-rating]').addEventListener('change', (event) => {
+  const rating = Number(event.target.value);
+  const stars = $('[data-stars]');
+  stars.setAttribute('aria-label', `${rating} de 5 estrelas`);
+  [...stars.children].forEach((star, index) => star.classList.toggle('is-off', index >= rating));
+});
+
 // Reading together: the comment waits for the end of the chapter.
 const finishButton = $('[data-finish]');
 const setFinished = (finished) => {

@@ -193,7 +193,7 @@ figcaption { margin-top: 1rem; font-size: var(--text-small); color: var(--ink-so
 
 /* Options as pills */
 .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.pills legend { margin-bottom: 0.875rem; font-weight: 600; }
+.pills legend, .rating legend { margin-bottom: 0.875rem; font-weight: 600; }
 .pill { position: relative; display: inline-flex; border-radius: 2rem; cursor: pointer; }
 .pill input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
@@ -445,6 +445,16 @@ html:not(.js) .js-only { display: none; }
 .stories .pills { margin-top: 2rem; }
 .stories h3 { margin-top: 3rem; }
 .stories h3 + p { margin-top: 0.375rem; }
+.rating { margin-top: 2rem; }
+.rating legend { margin-bottom: 0.25rem; }
+.rating div { display: flex; flex-wrap: wrap; margin-left: -0.5rem; }
+.rating label { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; cursor: pointer; }
+.rating input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rating .icon { width: 2rem; height: 2rem; color: var(--violet-deep); stroke: var(--violet-deep); stroke-width: 1.5; }
+.rating label:has(:checked) ~ label .icon { color: transparent; }
+.rating label:hover { background: rgb(255 255 255 / 0.4); }
+.rating label:active { background: rgb(255 255 255 / 0.7); }
+.rating label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: -1px; }
 .swatch { width: 1.25rem; height: 1.25rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(38 34 46 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.5); }
 .swatch--cream { background: #f6ebd6; }
 .swatch--night { background: #1e2633; }
@@ -467,13 +477,14 @@ html:not(.js) .js-only { display: none; }
 
 .story__art .cover { width: 13rem; margin-bottom: 0.75rem; }
 .story__title { font: 600 1.75rem / 1.2 var(--serif); }
-.stars { display: flex; gap: 0.25rem; color: #8a4b0f; }
+.stars { display: flex; gap: 0.25rem; --star: #8a4b0f; color: var(--star); }
+.stars .is-off { color: transparent; stroke: var(--star); stroke-width: 1.5; }
 .story__text { font: 450 1.25rem / 1.45 var(--serif); }
 .story__brand { margin-top: auto; padding-top: 1.5rem; font: 650 1.25rem / 1 var(--serif); }
 .stories:has([value='night']:checked) .story__art { background: #1e2633; color: #f4f1ea; }
-.stories:has([value='night']:checked) .stars { color: #f2c46b; }
+.stories:has([value='night']:checked) .stars { --star: #f2c46b; }
 .stories:has([value='sand']:checked) .story__art { background: #d9b57a; color: #2b1a0c; }
-.stories:has([value='sand']:checked) .stars { color: #5b2150; }
+.stories:has([value='sand']:checked) .stars { --star: #5b2150; }
 .reactions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 1rem; }
 .reactions li { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; font-weight: 550; }
 .reactions span { font-size: 1.75rem; line-height: 1; }
@@ -484,7 +495,7 @@ html:not(.js) .js-only { display: none; }
   .stories__text > * { margin-top: 0; }
   .stories { gap: 1.5rem; }
   .stories h3, .stories h3 + p, .reactions { order: 2; }
-  .stories h2 + p, .stories .pills, .reactions { margin-top: 0; }
+  .stories h2 + p, .stories .pills, .stories .rating, .reactions { margin-top: 0; }
   .stories h3 { margin-top: 1.5rem; }
   .stories h3 + p { margin-top: -1rem; }
 }
