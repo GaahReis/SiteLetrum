@@ -17,7 +17,7 @@ O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria
 | Abertura | `#inicio` | Abra o livro e continue de onde parou. | O Letrum é um app que guarda sua página, marca seu tempo de leitura e reúne suas anotações sobre cada livro. |
 | Modos | `#como-funciona` | Leia do jeito que couber no seu dia. | Escolha um tempo, um número de páginas ou uma hora para parar. Se preferir, só comece a ler. |
 | Anotações | `#anotacoes` | Guarde o que você pensou enquanto lia. | Anote uma teoria, salve uma citação e use cores para encontrar tudo depois. O que tem spoiler pode ficar escondido. |
-| Sequência | `#sequencia` | Um dia sem ler não apaga sua sequência. | Você pode ficar até 3 dias seguidos sem ler. Quando volta ao livro, recupera as 3 pausas. |
+| Sequência | `#sequencia` | Todo leitor merece uma pausa. | Você pode ficar até 3 dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem. Ao registrar uma nova leitura, você recupera suas 3 pausas. No quarto dia seguido sem ler, sua sequência é encerrada. |
 | Ler junto | `#ler-junto` | Leia com alguém, sem receber spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina. |
 | Stories | `#stories` | Mostre nos stories o que achou do livro. | O Letrum cria uma imagem com a capa, suas estrelas e um trecho da sua resenha. |
 | Biblioteca | `#biblioteca` | Encontre todos os seus livros na Biblioteca. | Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano. |
@@ -65,7 +65,7 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
 | Assunto | Como o app faz | No site |
 |---|---|---|
-| Sequência | Aceita até 3 dias seguidos sem leitura. A pausa não aumenta a contagem | Não chamar de "ofensiva" |
+| Sequência | Aceita até 3 dias seguidos sem leitura. A pausa não aumenta a contagem | Usar o texto da tela Proteção da sequência, sem mudar. Não chamar de "ofensiva" |
 | Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
 | Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
 | Filtros da Biblioteca | Lendo, Lidos, Favoritos | Nunca "Concluídos" |
