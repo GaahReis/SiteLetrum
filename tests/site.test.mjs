@@ -190,6 +190,8 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   assert.equal(await button('Retomar').count(), 1);
 
   await button('Dicionário').click();
+  const [ground, ink] = await button('Dicionário').evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
+  assert.deepEqual([ground, ink], ['rgb(77, 43, 163)', 'rgb(255, 255, 255)'], 'ícone aberto legível com o mouse em cima');
   assert.equal(await page.getByText('Abertura estreita por onde passa luz ou ar.').isVisible(), true);
   assert.equal(await page.locator('[data-clock]').isVisible(), false);
   await button('Tradutor').click();

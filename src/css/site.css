@@ -323,7 +323,9 @@ html:not(.js) .js-only { display: none; }
 .session__tools button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
 .session__tools button:hover { background: var(--soft); }
 .session__tools button:active { background: var(--violet-tint); }
-.session__tools [aria-expanded="true"] { background: var(--violet); color: #fff; }
+.session__tools button[aria-expanded="true"] { background: var(--violet); color: #fff; }
+.session__tools button[aria-expanded="true"]:hover,
+.session__tools button[aria-expanded="true"]:active { background: var(--violet-deep); }
 .session__book { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 0.5rem; text-align: left; }
 .session__book div { flex: 1 1 8rem; min-width: 0; }
 .session__book .cover { flex: none; width: 4.25rem; }
