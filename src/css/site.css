@@ -191,11 +191,10 @@ figcaption { font-size: var(--text-small); color: var(--text-secondary); }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
   min-height: 2.75rem;
   margin-right: auto;
   color: inherit;
-  font: 600 1.375rem / 1 var(--serif);
+  font: 600 1.625rem / 1 var(--serif);
   text-decoration: none;
 }
 
