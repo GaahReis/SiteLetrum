@@ -4,8 +4,8 @@
 
 ```mermaid
 flowchart LR
-  A["Lilás<br/>telefone"] --> B["Branco<br/>modos"] --> C["Amarelo<br/>anotação"] --> D["Branco<br/>sequência"]
-  D --> E["Noite<br/>dupla"] --> F["Lilás<br/>stories"] --> G["Branco<br/>estante"] --> H["Cinza claro<br/>recursos e dúvidas"] --> I["Lilás<br/>fechamento"]
+  A["Lilás<br/>telefone"] --> B["Branco<br/>modos"] --> C["Lilás claro<br/>anotação"] --> M["Lilás<br/>metas"] --> D["Branco<br/>sequência"]
+  D --> E["Noite<br/>dupla"] --> R["Branco<br/>avaliação"] --> F["Lilás<br/>stories"] --> G["Branco<br/>estante"] --> H["Cinza claro<br/>recursos e dúvidas"] --> I["Lilás<br/>fechamento"]
 ```
 
 ## Cores
