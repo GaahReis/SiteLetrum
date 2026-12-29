@@ -423,7 +423,7 @@ html:not(.js) .js-only { display: none; }
   .note__grid > * { margin-bottom: clamp(4rem, 8vw, 8rem); }
 }
 
-/* Goals: the day fills an open book, the year fills a bookcase */
+/* Goals: the readings of the day close a ring, the year fills a bookcase */
 .goals__text { max-width: 44rem; }
 .goals { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
 .goals figcaption { margin: 0; }
@@ -431,13 +431,20 @@ html:not(.js) .js-only { display: none; }
 .goals__count { margin-top: 1.5rem; font-size: 1.1875rem; }
 .goals__count b { margin-right: 0.25rem; font: 560 clamp(2.5rem, 1.9rem + 2vw, 3.75rem) / 1.1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
 
-.spread { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 34rem; aspect-ratio: 3 / 2; margin-top: 2rem; padding: 0 0.625rem 0.625rem; border-radius: 0.5rem 0.5rem 0.75rem 0.75rem; background: var(--violet-deep); box-shadow: 0 2rem 3rem -1.75rem rgb(20 14 34 / 0.6); }
-.spread div { display: flex; flex-direction: column; justify-content: space-evenly; padding: 6% 12%; background: #fffdf9; }
-.spread div:first-child { border-radius: 0.375rem 0 0 0.5rem; box-shadow: inset -1.75rem 0 1.5rem -1.5rem rgb(20 14 34 / 0.28); }
-.spread div:last-child { border-radius: 0 0.375rem 0.5rem 0; box-shadow: inset 1.75rem 0 1.5rem -1.5rem rgb(20 14 34 / 0.28); }
-.spread i { height: clamp(4px, 0.55vw, 7px); border-radius: 1rem; background: #ddd7e8; }
-.spread i:nth-child(5n) { width: 58%; }
-.spread .is-read { background: var(--violet); }
+.day-goal { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem clamp(1.5rem, 3vw, 2.5rem); margin-top: 2rem; }
+.goal-ring { position: relative; flex: none; width: min(100%, 19rem); aspect-ratio: 1; }
+.goal-ring svg { display: block; width: 100%; transform: rotate(-90deg); }
+.goal-ring circle { fill: none; stroke: #fff; stroke-width: 20; }
+.goal-ring circle + circle { stroke: var(--violet-deep); }
+.goal-ring circle:nth-child(3) { stroke: var(--violet); }
+.goal-ring circle:nth-child(4) { stroke: var(--night); }
+.goal-ring p { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; text-align: center; }
+.goal-ring b { font: 560 clamp(4rem, 3.4rem + 2vw, 5.5rem) / 1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.readings { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); flex: 1 1 9rem; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.readings li { display: grid; padding-left: 1rem; border-left: 0.375rem solid var(--violet-deep); }
+.readings li:nth-child(2) { border-color: var(--violet); }
+.readings li:nth-child(3) { border-color: var(--night); }
+.readings b { font: 560 1.5rem / 1.2 var(--serif); font-variant-numeric: lining-nums; }
 
 .case { --columns: 6; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); row-gap: 1.25rem; width: 100%; max-width: 36rem; margin-top: 2rem; }
 .case li { display: grid; padding: 0 6%; border-bottom: 0.625rem solid var(--ink); }
@@ -449,7 +456,9 @@ html:not(.js) .js-only { display: none; }
 
 @media (min-width: 900px) {
   .goals { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(3rem, 7vw, 7rem); }
-  .spread, .case { margin-block: auto 0; }
+  .case { margin-block: auto 0; }
+  .day-goal { margin-block: auto; }
+  .readings { grid-template-columns: minmax(0, 1fr); }
   .goals__day, .goals__year { min-height: 36.5rem; }
   .goals .pills { margin-bottom: 2rem; }
   .goals__text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; gap: clamp(3rem, 7vw, 7rem); max-width: none; }
@@ -676,12 +685,13 @@ html:not(.js) .js-only { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .js .panel, .js .header-store { transition: opacity 180ms ease-out; }
   .button, .menu-button, .pill > span, .menu a { transition: background-color var(--press), transform var(--press); }
-  .spread i, .day i, .story__art, .path__chapters li { transition: background-color 220ms ease-out, color 220ms ease-out; }
+  .goal-ring circle { transition: stroke-dasharray 320ms ease-out, stroke-dashoffset 320ms ease-out; }
+  .day i, .story__art, .path__chapters li { transition: background-color 220ms ease-out, color 220ms ease-out; }
   .path__who::before { transition: transform 260ms ease-out; }
 }
 
 @media (forced-colors: active) {
   .pill :checked + span { outline: 2px solid Highlight; }
-  .spread .is-read, .track span, .steps i, .cycle i, .path__who::before { background: CanvasText; }
+  .track span, .steps i, .cycle i, .path__who::before { background: CanvasText; }
   .button, .menu-button { border: 1px solid ButtonText; }
 }

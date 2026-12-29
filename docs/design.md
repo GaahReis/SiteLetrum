@@ -43,7 +43,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 ## Layout
 
 - **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
-- **Cada seção tem uma forma própria:** telefone, número gigante, frase com os cartões de anotação, livro aberto e estante que se preenchem com as metas, semana, linha de capítulos, estrelas grandes, imagem do story e estante. Não repita texto e cartão lado a lado em sequência.
+- **Cada seção tem uma forma própria:** telefone, número gigante, frase com os cartões de anotação, anel do dia e estante do ano nas metas, semana, linha de capítulos, estrelas grandes, imagem do story e estante. Não repita texto e cartão lado a lado em sequência.
 - **Um elemento domina cada seção.** O controle fica junto do resultado que ele muda.
 - **No celular:** título, texto e ação vêm antes do telefone. As opções do story ficam logo acima da imagem.
 - **Entre seções:** 72 a 136 px.

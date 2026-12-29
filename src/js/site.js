@@ -99,22 +99,21 @@ spoilerButton.addEventListener('click', () => {
   spoilerText.focus();
 });
 
-// Goals: each line of the open book is a page or a minute, each slot of the bookcase is a book.
+// Goals: each reading of the day is an arc of the ring, each slot of the bookcase is a book.
+const READINGS = { 5: [2, 1, 1], 15: [4, 3, 5], 30: [10, 5, 8] };
 const setDayGoal = (value) => {
-  const [total, unit] = value.split(' ');
-  const read = Math.floor(total * 0.7);
-  const half = Math.ceil(total / 2);
-  [...$('[data-spread]').children].forEach((page, side) => {
-    const first = side ? half : 0;
-    const lines = side ? total - half : half;
-    page.replaceChildren(...Array.from({ length: lines }, (_, index) => {
-      const line = document.createElement('i');
-      line.classList.toggle('is-read', first + index < read);
-      return line;
-    }));
+  const arcs = [...$('[data-goal-ring]').children].slice(1);
+  const items = $('[data-readings]').children;
+  let start = 0;
+  READINGS[value].forEach((minutes, index) => {
+    // The 2 points left out of each arc keep the readings apart.
+    arcs[index].setAttribute('stroke-dasharray', `${(minutes / value) * 100 - 2} 100`);
+    arcs[index].setAttribute('stroke-dashoffset', `${(-start / value) * 100}`);
+    items[index].querySelector('b').textContent = `${minutes} min`;
+    start += minutes;
   });
-  $('[data-goal-day] b').textContent = `${read} de ${total}`;
-  $('[data-goal-day]').lastChild.textContent = ` ${unit} hoje`;
+  $('[data-goal-day] b').textContent = start;
+  $('[data-goal-day]').lastChild.textContent = ` de ${value} min hoje`;
 };
 const setYearGoal = (value) => {
   const total = parseInt(value, 10);

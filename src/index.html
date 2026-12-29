@@ -222,19 +222,27 @@
       <div class="wrap">
         <div class="goals__text">
           <h2 id="titulo-metas">Defina uma meta para o dia e outra para o ano.</h2>
-          <p>Escolha páginas ou minutos por dia e quantos livros quer ler no ano. Você pode mudar a meta quando quiser ou ler sem meta.</p>
+          <p>A meta do dia soma todas as suas leituras e também pode ser em páginas. Mude quando quiser ou leia sem meta.</p>
         </div>
         <figure class="goals" data-goals>
           <div class="goals__day">
             <fieldset class="pills js-only">
               <legend>Meta diária</legend>
-              <label class="pill"><input type="radio" name="goal-day" value="10 páginas" autocomplete="off"><span>10&nbsp;páginas</span></label>
-              <label class="pill"><input type="radio" name="goal-day" value="20 páginas" autocomplete="off" checked><span>20&nbsp;páginas</span></label>
-              <label class="pill"><input type="radio" name="goal-day" value="15 minutos" autocomplete="off"><span>15&nbsp;minutos</span></label>
-              <label class="pill"><input type="radio" name="goal-day" value="30 minutos" autocomplete="off"><span>30&nbsp;minutos</span></label>
+              <label class="pill"><input type="radio" name="goal-day" value="5" autocomplete="off"><span>5&nbsp;minutos</span></label>
+              <label class="pill"><input type="radio" name="goal-day" value="15" autocomplete="off"><span>15&nbsp;minutos</span></label>
+              <label class="pill"><input type="radio" name="goal-day" value="30" autocomplete="off" checked><span>30&nbsp;minutos</span></label>
             </fieldset>
-            <div class="spread" aria-hidden="true" data-spread><div><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i></div><div><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-            <p class="goals__count" role="status" data-goal-day><b>14 de 20</b> páginas hoje</p>
+            <div class="day-goal">
+              <div class="goal-ring">
+                <svg viewBox="0 0 200 200" aria-hidden="true" data-goal-ring><circle cx="100" cy="100" r="86" pathLength="100"/><circle cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="31.33 100" stroke-dashoffset="0"/><circle cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="14.67 100" stroke-dashoffset="-33.33"/><circle cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="24.67 100" stroke-dashoffset="-50"/></svg>
+                <p role="status" data-goal-day><b>23</b> de 30 min hoje</p>
+              </div>
+              <ul class="readings" data-readings>
+                <li>Manhã <b>10 min</b></li>
+                <li>Almoço <b>5 min</b></li>
+                <li>Noite <b>8 min</b></li>
+              </ul>
+            </div>
           </div>
           <div class="goals__year">
             <fieldset class="pills js-only">

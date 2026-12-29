@@ -30,7 +30,7 @@ O livro de exemplo é **"Frankenstein"**, de Mary Shelley. Os livros da página 
 | Abertura | `#inicio` | Abra o livro e continue de onde parou. | O Letrum é um app que guarda sua página, marca seu tempo de leitura e reúne suas anotações sobre cada livro. |
 | Modos | `#como-funciona` | Leia do jeito que couber no seu dia. | Escolha um tempo, um número de páginas ou uma hora para parar. Se preferir, só comece a ler. |
 | Anotações | `#anotacoes` | Guarde o que você pensou enquanto lia. | Anote uma teoria, salve uma citação e use cores para encontrar tudo depois. O que tem spoiler pode ficar escondido. |
-| Metas | `#metas` | Defina uma meta para o dia e outra para o ano. | Escolha páginas ou minutos por dia e quantos livros quer ler no ano. Você pode mudar a meta quando quiser ou ler sem meta. |
+| Metas | `#metas` | Defina uma meta para o dia e outra para o ano. | A meta do dia soma todas as suas leituras e também pode ser em páginas. Mude quando quiser ou leia sem meta. |
 | Sequência | `#sequencia` | Todo leitor merece uma pausa. | Você pode ficar até 3 dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem. Ao registrar uma nova leitura, você recupera suas 3 pausas. No quarto dia seguido sem ler, sua sequência é encerrada. |
 | Ler junto | `#ler-junto` | Leia com alguém, sem receber spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina. |
 | Avaliação | `#avaliacao` | Avalie o livro e escreva sua resenha. | Dê até 5 estrelas, com meia estrela se quiser, e conte o que achou. |
@@ -60,7 +60,7 @@ Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e
 
 - **Telefone:** sessão de "Frankenstein", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("lúgubre", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
 - **Anotações:** três cartões de "Alice no País das Maravilhas". O primeiro tem spoiler, e o texto só aparece ao tocar em "Ver conteúdo com spoiler", como no app. O bebê vira um porco no mesmo capítulo 6 da citação. A pergunta da página 81 é a mesma da frase grande.
-- **Metas:** a diária aparece num livro aberto, com uma linha por página ou minuto ("14 de 20 páginas hoje"). A anual aparece numa estante, com um lugar por livro ("4 de 12 livros no ano") e os mesmos quatro livros lidos da Biblioteca. Os valores das opções são sugestões do app.
+- **Metas:** a diária aparece em minutos, num anel que soma as leituras da manhã, do almoço e da noite ("23 de 30 min hoje"). Não repete os modos, que tratam de uma sessão só. A anual aparece numa estante, com um lugar por livro ("4 de 12 livros no ano") e os mesmos quatro livros lidos da Biblioteca. Os valores das opções são sugestões do app.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
 - **Avaliação:** estrelas para escolher e uma resenha fictícia de "Frankenstein".
 - **Stories:** começa na sessão (25 min 10 s, "Drácula", página 168 de 420, 40%) e troca para a resenha, com 5 estrelas. A nota escolhida na seção anterior é de outro livro e não muda esta. Aceita os fundos Creme, Noite e Areia.
