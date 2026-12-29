@@ -66,6 +66,8 @@ Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e
 - **Stories:** começa na sessão (25 min 10 s, "Drácula", página 168 de 420, 40%) e troca para a resenha, com 5 estrelas. A nota escolhida na seção anterior é de outro livro e não muda esta. Aceita os fundos Creme, Noite e Areia.
 - **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 5, em que a criatura ganha vida. O comentário aparece ao tocar em "Terminei o capítulo 5".
 - **Biblioteca:** começa em Lidos, com "Frankenstein" recém-concluído, "Drácula", "Alice no País das Maravilhas" e "Orgulho e preconceito", os 4 de 12 livros da meta. "Drácula" tem uma releitura e "Orgulho e preconceito" está emprestado para Lia, pessoa fictícia. Lendo tem "Um estudo em vermelho" (27 de 180, 15%).
+- **Fechamento:** estante com seis lombadas de colecionador, da maior para a menor, cada uma com título, autor, um símbolo da história e "Letrum" no pé, como o nome da editora: "Dom Quixote", "Moby Dick", "Drácula", "Orgulho e preconceito", "Frankenstein" e "Alice no País das Maravilhas". A lombada abre o livro em papel, fora do telefone, porque o Letrum não é leitor de e-book. A pessoa toca numa frase, anota, escolhe o marcador, salva e avalia, com os rótulos do app. O que ela escreve não sai da página nem fica guardado.
+- **Trechos do fechamento:** traduções próprias, feitas do texto original em domínio público. Não copie tradução publicada: ela tem direitos próprios. "[…]" marca o corte. Capítulos: 1 de "Dom Quixote", "Moby Dick", "Orgulho e preconceito" e "Alice", 2 de "Drácula" e 5 de "Frankenstein".
 
 Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
@@ -103,10 +105,14 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
 ## Ações por estado de publicação
 
-| Estado | Abertura | Fim da página |
-|---|---|---|
-| **Prévia** (atual) | "Ver como funciona" | "O app para Android e iOS está em preparação." |
-| **Publicado** | "Ver na Google Play", "Ver na App Store" (só as lojas com link) e, como link secundário, "Ver como funciona" | "Baixe o Letrum e marque a página em que parou." com as mesmas lojas |
+Os dois botões de loja aparecem na abertura, em Como funciona, Sequência, Biblioteca, no fechamento e depois de avaliar o livro da estante. No computador, "Baixar o app" surge no cabeçalho depois da abertura e leva ao fechamento. No celular, ele fica no menu.
+
+| Loja | Botão |
+|---|---|
+| **Sem link** (atual) | "Em breve na Google Play" e "Em breve na App Store", desabilitados |
+| **Com link** | "Baixar na Google Play" e "Baixar na App Store" |
+
+O fechamento ganha "Baixe o Letrum e marque a página em que parou." quando houver uma loja com link.
 
 A URL da loja só vale se abrir a ficha pública, sem convite. Na prévia não há lista de espera, formulário, contagem regressiva nem promessa de data.
 

@@ -43,13 +43,14 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 ## Layout
 
 - **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
-- **Cada seção tem uma forma própria:** telefone, número gigante, frase com os cartões de anotação, anel do dia e estante do ano nas metas, semana, linha de capítulos, estrelas grandes, imagem do story e estante. Não repita texto e cartão lado a lado em sequência.
+- **Cada seção tem uma forma própria:** telefone, número gigante, frase com os cartões de anotação, anel do dia e estante do ano nas metas, semana, linha de capítulos, estrelas grandes, imagem do story, estante e lombadas que abrem um livro ao lado do telefone no fechamento. Não repita texto e cartão lado a lado em sequência.
 - **Um elemento domina cada seção.** O controle fica junto do resultado que ele muda.
 - **No celular:** título, texto e ação vêm antes do telefone. As opções do story ficam logo acima da imagem.
 - **Entre seções:** 72 a 136 px.
 
 ## Componentes
 
+- **Botão de loja:** fundo `--night`, texto branco, altura mínima de 60 px e ícone próprio de download, sem o logo das lojas. Desabilitado, continua sólido e diz "Em breve".
 - **Botão:** pílula com altura mínima de 54 px (48 px dentro do telefone).
 - **Opções em pílula:** grupo de opções nativas. A ativa fica escura, com texto branco. As de fundo mostram uma amostra da cor.
 - **Resposta ao toque:** todo controle muda ao ser pressionado.
@@ -59,9 +60,10 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Dúvidas:** `details` e `summary` independentes.
 - **Menu estreito:** botão "Menu" com estado expandido. Fecha ao escolher um link. Esc fecha e devolve o foco ao botão.
 - **Ícones:** só os desenhos próprios do Letrum.
-- **Telefone:** reto, sombra neutra e nada encostado nele. É uma composição marcada como "Exemplo de leitura", e o botão de iniciar e as três ferramentas do topo funcionam. A ferramenta aberta cobre o anel sem mudar a altura do telefone.
+- **Telefone:** reto, sombra neutra e nada encostado nele. É uma composição, sem legenda, e o botão de iniciar e as três ferramentas do topo funcionam. A ferramenta aberta cobre o anel sem mudar a altura do telefone.
 - **Cartão de anotação:** fundo branco, faixa colorida à esquerda e leve inclinação a partir de 640 px. O spoiler começa escondido.
-- **Captura do app:** na moldura do telefone, cortada pelo fim da seção e com legenda. Pode ser recortada, nunca retocada. Use uma só por seção, para o site não virar cópia do app.
+- **Captura do app:** na moldura do telefone, cortada pelo fim da seção. Pode ser recortada, nunca retocada. Use uma só por seção, para o site não virar cópia do app.
+- **Sem legenda de exemplo:** nenhuma imagem ou demonstração leva "Exemplo de…" na página. O nome de cada figura fica em `aria-label`, para o leitor de tela.
 - **Rótulo de seção:** não use etiqueta acima do título. O título já apresenta a seção.
 
 ## Movimento
@@ -70,7 +72,7 @@ O movimento só responde a uma escolha: cor, opacidade e deslocamento de até 26
 
 ## Imagens
 
-- As capas são desenhos próprios em SVG, com o título convertido em traço. Fotos e capturas usam WebP; captura de tela, sem perda.
+- As capas e as lombadas são desenhos próprios em SVG, com o título convertido em traço. As lombadas seguem as encadernações clássicas: nervuras, tecido estampado, filetes dourados e o nome da editora no pé. Fotos e capturas usam WebP; captura de tela, sem perda.
 - Tamanhos responsivos e dimensões reservadas.
 - A primeira imagem carrega sem atraso; as demais, sob demanda.
 - Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro Frankenstein".

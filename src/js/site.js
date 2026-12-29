@@ -140,11 +140,91 @@ finishButton.hidden = false;
 setFinished(false);
 finishButton.addEventListener('click', () => setFinished($('[data-comment]').hidden));
 
-// Store action in the header, only after the one in the opening leaves by the top.
-const headerStore = $('.header-store');
-if (headerStore) {
-  new IntersectionObserver(([entry]) => {
-    const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-    headerStore.classList.toggle('is-visible', passed);
-  }).observe($('.hero .actions'));
+// Closing shelf: a spine opens the book, a sentence becomes a note, and the note leads to the rating.
+const reader = $('[data-reader]');
+const spines = document.querySelectorAll('[data-open]');
+const books = document.querySelectorAll('[data-book]');
+const commentField = $('[data-comment-field]');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let book;
+const setStep = (name, focus = true) => {
+  for (const step of document.querySelectorAll('[data-step]')) step.hidden = step.dataset.step !== name;
+  if (focus) $(`[data-step="${name}"] h4`)?.focus({ preventScroll: true });
+};
+const setMarker = () => {
+  reader.className = `reader marked--${$('[name="marker"]:checked').value}`;
+};
+const setQuote = () => {
+  const phrase = book.querySelector(':checked + span').textContent;
+  for (const quote of document.querySelectorAll('[data-quote]')) quote.textContent = phrase;
+  setStep('note', false);
+  // On narrow screens the phone is under the book.
+  const phone = reader.querySelector('.phone');
+  if (phone.getBoundingClientRect().top > innerHeight * 0.6) phone.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+};
+const openBook = (slug) => {
+  for (const item of books) item.hidden = item.dataset.book !== slug;
+  for (const spine of spines) spine.setAttribute('aria-expanded', String(spine.dataset.open === slug));
+  book = $(`[data-book="${slug}"]`);
+  book.style.setProperty('--cloth', book.dataset.cloth);
+  for (const cover of document.querySelectorAll('[data-app-cover]')) cover.hidden = cover.dataset.appCover !== slug;
+  $('[data-app-title]').textContent = book.dataset.title;
+  $('[data-rate-title]').textContent = book.dataset.title;
+  $('[data-app-chapter]').textContent = book.dataset.chapter;
+  for (const input of reader.querySelectorAll('.phrases input, .rating input')) input.checked = false;
+  commentField.value = '';
+  $('[data-rate-error]').textContent = '';
+  $('[data-reader-stores]').hidden = true;
+  setMarker();
+  setStep('read', false);
+  reader.hidden = false;
+  book.querySelector('h3').focus({ preventScroll: true });
+  reader.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+};
+for (const spine of spines) {
+  spine.disabled = false;
+  spine.addEventListener('click', () => openBook(spine.dataset.open));
 }
+reader.addEventListener('change', ({ target }) => {
+  if (target.name.startsWith('phrase-')) setQuote();
+  if (target.name === 'marker') setMarker();
+  if (target.name === 'book-rating') $('[data-rate-error]').textContent = '';
+});
+$('[data-annotate]').addEventListener('click', () => {
+  book.querySelector('input').checked = true;
+  setQuote();
+  setStep('note');
+});
+$('[data-save-note]').addEventListener('click', () => {
+  const comment = commentField.value.trim();
+  for (const text of document.querySelectorAll('[data-saved-comment]')) {
+    text.textContent = comment;
+    text.hidden = !comment;
+  }
+  setStep('saved');
+});
+$('[data-rate]').addEventListener('click', () => setStep('rate'));
+$('[data-save-rating]').addEventListener('click', () => {
+  const stars = Number(reader.querySelector('[name="book-rating"]:checked')?.value);
+  if (!stars) {
+    $('[data-rate-error]').textContent = 'Escolha de 1 a 5 estrelas para salvar a avaliação.';
+    return;
+  }
+  $('[data-stars]').innerHTML = [1, 2, 3, 4, 5].map((star) => `<svg class="icon${star <= stars ? ' is-on' : ''}"><use href="#i-star"/></svg>`).join('');
+  $('[data-rated]').textContent = `Nota até aqui: ${stars} de 5\u00a0estrelas`;
+  $('[data-reader-stores]').hidden = false;
+  setStep('rated');
+});
+$('[data-close-book]').addEventListener('click', () => {
+  const spine = $('[data-open][aria-expanded="true"]');
+  spine.setAttribute('aria-expanded', 'false');
+  reader.hidden = true;
+  spine.focus({ preventScroll: true });
+  $('.closing').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+});
+
+// Store action in the header, only after the one in the opening leaves by the top.
+new IntersectionObserver(([entry]) => {
+  const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+  $('.header-store').classList.toggle('is-visible', passed);
+}).observe($('.hero .stores'));

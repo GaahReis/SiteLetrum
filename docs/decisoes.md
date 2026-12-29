@@ -26,6 +26,10 @@
 | S-18 | O site fala do app para Android e iOS, com um botão por loja quando houver link | 29/12/2026 |
 | S-19 | A meta do dia aparece em minutos, somando as leituras. O exemplo em páginas repetia os modos | 29/12/2026 |
 | S-20 | O site fica no GitHub Pages deste repositório, com `noindex` até as pendências de [`qualidade.md`](qualidade.md#antes-de-divulgar) saírem | 29/12/2026 |
+| S-21 | O fechamento mostra seis lombadas de clássicos em domínio público, da maior para a menor, com "Letrum" no pé como se fosse a editora | 29/12/2026 |
+| S-22 | Clicar na lombada abre um trecho ao lado do telefone, para experimentar a anotação e a avaliação. O fluxo está em prévia, à espera do dono | 29/12/2026 |
+| S-23 | Botões de download em várias seções, desabilitados e com "Em breve" enquanto não houver link das lojas | 29/12/2026 |
+| S-24 | Sem legendas "Exemplo de…" na página: davam cara de trabalho de faculdade | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 

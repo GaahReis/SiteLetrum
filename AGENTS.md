@@ -30,7 +30,7 @@ flowchart LR
 1. **O app manda.** Rótulos, modos e telas citados no site existem no app com o mesmo nome. Se o recurso não existe, a menção sai.
 2. **O repositório é público.** Nunca comite segredos, dados pessoais, dados de leitores, conteúdo interno do repositório do app ou pendências jurídicas.
 3. **Nada inventado:** sem depoimento, avaliação, ranking, número de leitores, preço ou data de lançamento sem confirmação do dono.
-4. **Composição não é captura.** Sem captura atual do app, use uma composição marcada como "Exemplo de leitura".
+4. **Composição não é captura.** Sem captura atual do app, use uma composição e nunca a apresente como captura. Não escreva "Exemplo de…" na página.
 5. **Acessibilidade é requisito:** WCAG 2.2 AA, teclado, leitor de tela, zoom de 200% e movimento reduzido.
 6. **Funciona sem JavaScript.** Todo o conteúdo e todos os links continuam disponíveis.
 7. **Privacidade:** sem analytics, cookies, fontes ou scripts de terceiros sem decisão registrada em [`docs/decisoes.md`](docs/decisoes.md).

@@ -15,6 +15,15 @@ const isStoreUrl = (value) =>
 const isAppStoreUrl = (value) =>
   /^https:\/\/apps\.apple\.com\/(?:[\w-]+\/)*id\d+/.test(value);
 
+// A store without a public link shows a disabled button.
+const storeButton = (name, url) => {
+  const label = (text) =>
+    `<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span><small>${text}</small> ${name}</span>`;
+  return url
+    ? `<a class="store" href="${escapeHtml(url)}">${label('Baixar na')}</a>`
+    : `<button class="store" type="button" disabled>${label('Em breve na')}</button>`;
+};
+
 export function render(template, config) {
   const { storeUrl = '', appStoreUrl = '', siteUrl = '', shareImage = '', supportUrl = '' } = config;
   if (storeUrl && !isStoreUrl(storeUrl)) {
@@ -41,9 +50,6 @@ export function render(template, config) {
   };
   const flags = {
     store: Boolean(storeUrl || appStoreUrl),
-    googlePlay: Boolean(storeUrl),
-    appStore: Boolean(appStoreUrl),
-    preview: !storeUrl && !appStoreUrl,
     support: Boolean(supportUrl),
     privacy: Boolean(config.privacyUrl),
     terms: Boolean(config.termsUrl),
@@ -52,7 +58,10 @@ export function render(template, config) {
     noindex: !config.indexable,
   };
 
+  const stores = `<div class="stores">${storeButton('Google Play', storeUrl)}${storeButton('App Store', appStoreUrl)}</div>`;
+
   return template
+    .replaceAll('<!-- stores -->', stores)
     .replace(/[ \t]*<!-- if:(\w+) -->\n([\s\S]*?)[ \t]*<!-- endif:\1 -->\n/g, (_, flag, body) => {
       if (!(flag in flags)) throw new Error(`Condição desconhecida: ${flag}`);
       return flags[flag] ? body : '';
