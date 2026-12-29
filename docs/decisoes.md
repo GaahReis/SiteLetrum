@@ -26,6 +26,7 @@
 | S-18 | O site fala do app para Android e iOS, com um botão por loja quando houver link | 29/12/2026 |
 | S-19 | A meta do dia aparece em minutos, somando as leituras. O exemplo em páginas repetia os modos | 29/12/2026 |
 | S-20 | O site fica no GitHub Pages deste repositório, com `noindex` até as pendências de [`qualidade.md`](qualidade.md#antes-de-divulgar) saírem | 29/12/2026 |
+| S-21 | O fechamento mostra lombadas de clássicos em domínio público, com "Letrum" no pé como se fosse a editora | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 

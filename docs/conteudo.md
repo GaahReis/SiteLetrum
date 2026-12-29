@@ -66,6 +66,7 @@ Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e
 - **Stories:** começa na sessão (25 min 10 s, "Drácula", página 168 de 420, 40%) e troca para a resenha, com 5 estrelas. A nota escolhida na seção anterior é de outro livro e não muda esta. Aceita os fundos Creme, Noite e Areia.
 - **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 5, em que a criatura ganha vida. O comentário aparece ao tocar em "Terminei o capítulo 5".
 - **Biblioteca:** começa em Lidos, com "Frankenstein" recém-concluído, "Drácula", "Alice no País das Maravilhas" e "Orgulho e preconceito", os 4 de 12 livros da meta. "Drácula" tem uma releitura e "Orgulho e preconceito" está emprestado para Lia, pessoa fictícia. Lendo tem "Um estudo em vermelho" (27 de 180, 15%).
+- **Fechamento:** estante com 16 lombadas de colecionador, cada uma com título, autor, um símbolo da história e "Letrum" no pé, como o nome da editora. São clássicos de autores mortos há mais de 70 anos: Bram Stoker, Lewis Carroll, Jane Austen, Mary Shelley, Herman Melville, Oscar Wilde, Emily Brontë, Miguel de Cervantes, Júlio Verne, Arthur Conan Doyle, Victor Hugo, Franz Kafka, Fiódor Dostoiévski, Robert Louis Stevenson, L. Frank Baum e Charlotte Brontë.
 
 Sem JavaScript, os exemplos aparecem completos e os botões somem.
 

@@ -43,7 +43,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 ## Layout
 
 - **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
-- **Cada seção tem uma forma própria:** telefone, número gigante, frase com os cartões de anotação, anel do dia e estante do ano nas metas, semana, linha de capítulos, estrelas grandes, imagem do story e estante. Não repita texto e cartão lado a lado em sequência.
+- **Cada seção tem uma forma própria:** telefone, número gigante, frase com os cartões de anotação, anel do dia e estante do ano nas metas, semana, linha de capítulos, estrelas grandes, imagem do story, estante e lombadas de colecionador no fechamento. Não repita texto e cartão lado a lado em sequência.
 - **Um elemento domina cada seção.** O controle fica junto do resultado que ele muda.
 - **No celular:** título, texto e ação vêm antes do telefone. As opções do story ficam logo acima da imagem.
 - **Entre seções:** 72 a 136 px.
@@ -70,7 +70,7 @@ O movimento só responde a uma escolha: cor, opacidade e deslocamento de até 26
 
 ## Imagens
 
-- As capas são desenhos próprios em SVG, com o título convertido em traço. Fotos e capturas usam WebP; captura de tela, sem perda.
+- As capas e as lombadas são desenhos próprios em SVG, com o título convertido em traço. As lombadas seguem as encadernações clássicas: nervuras, tecido estampado, filetes dourados e o nome da editora no pé. Fotos e capturas usam WebP; captura de tela, sem perda.
 - Tamanhos responsivos e dimensões reservadas.
 - A primeira imagem carrega sem atraso; as demais, sob demanda.
 - Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro Frankenstein".

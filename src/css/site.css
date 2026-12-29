@@ -660,21 +660,15 @@ html:not(.js) .js-only { display: none; }
 }
 
 /* Closing */
-.closing { overflow: hidden; background: var(--lilac); }
-.closing__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: var(--section); }
+.closing { overflow: hidden; border-bottom: 0.75rem solid var(--ink); background: var(--lilac); }
+.closing__row { padding-top: var(--section); }
 .closing h2 { font-size: clamp(2.375rem, 1.5rem + 3.6vw, 4.75rem); line-height: 1.04; }
 .closing h2 + p { color: #423a55; }
 .closing .actions:not(:has(*)) { display: none; }
 .closing .actions { margin-top: 1.75rem; }
-.closing__books { display: flex; align-items: flex-end; justify-content: center; gap: 1rem; height: clamp(8.5rem, 17vw, 15rem); }
-.closing__books .cover { flex: 0 1 12.5rem; width: 30%; min-width: 0; align-self: flex-start; box-shadow: none; }
-.closing__books .cover:nth-child(2) { margin-top: 2.5rem; }
-.closing__books .cover:nth-child(3) { margin-top: 1rem; }
-
-@media (min-width: 900px) {
-  .closing__row { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
-  .closing__row > :first-child { padding-bottom: var(--section); }
-}
+/* The shelf keeps its height on small screens and runs off the right edge. */
+.closing__shelf { overflow: hidden; margin-top: clamp(3rem, 6vw, 5rem); padding-right: 0; }
+.closing__shelf img { display: block; width: auto; max-width: none; height: clamp(23rem, 35vw, 28rem); }
 
 /* Footer */
 .site-footer__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; padding-block: 1.75rem max(1.75rem, env(safe-area-inset-bottom)); }

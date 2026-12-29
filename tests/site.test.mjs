@@ -114,6 +114,7 @@ test('prévia: noindex, sem loja e sem links ausentes', async () => {
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
   assert.equal(await page.getByText(/Google Play|App Store/).count(), 0);
   assert.equal(await page.locator('.closing').getByText('Android e iOS').count(), 1);
+  assert.equal(await page.getByRole('img', { name: /Letrum no pé de cada lombada/ }).count(), 1);
   assert.equal(await page.getByText('Privacidade').count(), 0);
   assert.equal(await page.locator('.hero .actions a').textContent(), 'Ver como funciona');
   await page.context().close();
