@@ -12,11 +12,13 @@ const { chromium } = require('playwright');
 const axeSource = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
 
 const STORE = 'https://play.google.com/store/apps/details?id=exemplo.teste';
+const APP_STORE = 'https://apps.apple.com/br/app/exemplo/id1234567890';
 const WIDTHS = [320, 360, 390, 768, 1024, 1440];
 const states = {
   preview: {},
   published: {
     storeUrl: STORE,
+    appStoreUrl: APP_STORE,
     supportUrl: 'mailto:suporte@example.com',
     privacyUrl: 'https://example.com/privacidade',
     termsUrl: 'https://example.com/termos',
@@ -110,7 +112,8 @@ for (const state of Object.keys(states)) {
 test('prévia: noindex, sem loja e sem links ausentes', async () => {
   const page = await open('preview');
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
-  assert.equal(await page.getByText('Google Play').count(), 0);
+  assert.equal(await page.getByText(/Google Play|App Store/).count(), 0);
+  assert.equal(await page.locator('.closing').getByText('Android e iOS').count(), 1);
   assert.equal(await page.getByText('Privacidade').count(), 0);
   assert.equal(await page.locator('.hero .actions a').textContent(), 'Ver como funciona');
   await page.context().close();
@@ -120,6 +123,7 @@ test('publicado: indexável, com loja, rodapé e metadados', async () => {
   const page = await open('published');
   assert.equal(await page.locator('meta[name=robots]').count(), 0);
   assert.equal(await page.locator(`main a[href="${STORE}"]`).count(), 2);
+  assert.equal(await page.locator(`main a[href="${APP_STORE}"]`).count(), 2);
   assert.equal(await page.getByRole('link', { name: 'Enviar e-mail ao suporte' }).count(), 1);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://example.com/');
   await page.context().close();
@@ -303,6 +307,7 @@ test('movimento reduzido desliga as transições', async () => {
 
 test('configuração: recusa loja inválida e indexação incompleta', () => {
   assert.throws(() => render('', { storeUrl: 'https://play.google.com/apps/testing/exemplo' }));
+  assert.throws(() => render('', { appStoreUrl: 'https://testflight.apple.com/join/exemplo' }));
   assert.throws(() => render('', { storeUrl: STORE, indexable: true }));
   assert.throws(() => render('', { privacyUrl: '#' }));
 });

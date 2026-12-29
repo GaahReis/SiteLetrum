@@ -23,6 +23,8 @@
 | S-15 | Sem fundo amarelo nas seções. Anotações usa lilás bem claro e Avaliação, branco | 29/12/2026 |
 | S-16 | Os livros de exemplo são clássicos famosos no mundo todo e em domínio público, com capas próprias | 29/12/2026 |
 | S-17 | O redesenho a partir das necessidades de quem lê (commit `04d3a19`) foi descartado. Dele ficam só os cartões de anotação com o spoiler que aparece ao tocar | 29/12/2026 |
+| S-18 | O site fala do app para Android e iOS, com um botão por loja quando houver link | 29/12/2026 |
+| S-19 | A meta do dia aparece em minutos, somando as leituras. O exemplo em páginas repetia os modos | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 

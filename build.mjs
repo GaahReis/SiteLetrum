@@ -12,10 +12,16 @@ const escapeHtml = (value) =>
 const isStoreUrl = (value) =>
   /^https:\/\/play\.google\.com\/store\/apps\/details\?id=[\w.]+/.test(value);
 
+const isAppStoreUrl = (value) =>
+  /^https:\/\/apps\.apple\.com\/(?:[\w-]+\/)*id\d+/.test(value);
+
 export function render(template, config) {
-  const { storeUrl = '', siteUrl = '', shareImage = '', supportUrl = '' } = config;
+  const { storeUrl = '', appStoreUrl = '', siteUrl = '', shareImage = '', supportUrl = '' } = config;
   if (storeUrl && !isStoreUrl(storeUrl)) {
     throw new Error('storeUrl precisa ser a ficha pública da Google Play.');
+  }
+  if (appStoreUrl && !isAppStoreUrl(appStoreUrl)) {
+    throw new Error('appStoreUrl precisa ser a ficha pública da App Store.');
   }
   for (const key of ['privacyUrl', 'termsUrl', 'siteUrl', 'shareImage']) {
     if (config[key] && !config[key].startsWith('https://')) {
@@ -25,7 +31,7 @@ export function render(template, config) {
   if (supportUrl && !/^(https:\/\/|mailto:)/.test(supportUrl)) {
     throw new Error('supportUrl precisa começar com https:// ou mailto:');
   }
-  if (config.indexable && !(storeUrl && siteUrl && config.privacyUrl && config.termsUrl)) {
+  if (config.indexable && !((storeUrl || appStoreUrl) && siteUrl && config.privacyUrl && config.termsUrl)) {
     throw new Error('Para indexar, preencha a loja, o endereço do site e as páginas legais.');
   }
 
@@ -34,8 +40,10 @@ export function render(template, config) {
     supportLabel: supportUrl.startsWith('mailto:') ? 'Enviar e-mail ao suporte' : 'Ajuda',
   };
   const flags = {
-    store: Boolean(storeUrl),
-    preview: !storeUrl,
+    store: Boolean(storeUrl || appStoreUrl),
+    googlePlay: Boolean(storeUrl),
+    appStore: Boolean(appStoreUrl),
+    preview: !storeUrl && !appStoreUrl,
     support: Boolean(supportUrl),
     privacy: Boolean(config.privacyUrl),
     terms: Boolean(config.termsUrl),

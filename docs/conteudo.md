@@ -105,8 +105,8 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
 | Estado | Abertura | Fim da página |
 |---|---|---|
-| **Prévia** (atual) | "Ver como funciona" | "O app para Android está em preparação." |
-| **Android publicado** | "Ver na Google Play" e, como link secundário, "Ver como funciona" | "Baixe o Letrum para Android e marque a página em que parou." com a ação da loja |
+| **Prévia** (atual) | "Ver como funciona" | "O app para Android e iOS está em preparação." |
+| **Publicado** | "Ver na Google Play", "Ver na App Store" (só as lojas com link) e, como link secundário, "Ver como funciona" | "Baixe o Letrum e marque a página em que parou." com as mesmas lojas |
 
 A URL da loja só vale se abrir a ficha pública, sem convite. Na prévia não há lista de espera, formulário, contagem regressiva nem promessa de data.
 

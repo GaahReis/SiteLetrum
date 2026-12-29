@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guia para agentes de IA e pessoas que trabalham no **site do Letrum**, a página pública do app Android de acompanhamento de leitura.
+Guia para agentes de IA e pessoas que trabalham no **site do Letrum**, a página pública do app de acompanhamento de leitura.
 
 **Estado:** prévia construída, sem loja e com `noindex`. A publicação depende do aval do dono do produto.
 

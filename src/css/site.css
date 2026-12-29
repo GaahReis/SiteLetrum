@@ -664,7 +664,8 @@ html:not(.js) .js-only { display: none; }
 .closing__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: var(--section); }
 .closing h2 { font-size: clamp(2.375rem, 1.5rem + 3.6vw, 4.75rem); line-height: 1.04; }
 .closing h2 + p { color: #423a55; }
-.closing .button { margin-top: 1.75rem; }
+.closing .actions:not(:has(*)) { display: none; }
+.closing .actions { margin-top: 1.75rem; }
 .closing__books { display: flex; align-items: flex-end; justify-content: center; gap: 1rem; height: clamp(8.5rem, 17vw, 15rem); }
 .closing__books .cover { flex: 0 1 12.5rem; width: 30%; min-width: 0; align-self: flex-start; box-shadow: none; }
 .closing__books .cover:nth-child(2) { margin-top: 2.5rem; }

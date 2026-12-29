@@ -141,10 +141,10 @@ setFinished(false);
 finishButton.addEventListener('click', () => setFinished($('[data-comment]').hidden));
 
 // Store action in the header, only after the one in the opening leaves by the top.
-const heroStore = $('[data-hero-store]');
-if (heroStore) {
+const headerStore = $('.header-store');
+if (headerStore) {
   new IntersectionObserver(([entry]) => {
     const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-    $('.header-store').classList.toggle('is-visible', passed);
-  }).observe(heroStore);
+    headerStore.classList.toggle('is-visible', passed);
+  }).observe($('.hero .actions'));
 }

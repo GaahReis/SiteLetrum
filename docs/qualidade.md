@@ -47,7 +47,7 @@ LCP, INP e CLS reais dependem de visitas. Antes da publicação, o Lighthouse d�
 - [ ] JavaScript desligado
 - [ ] Imagens ausentes
 - [ ] Todas as âncoras e todos os links
-- [ ] Os dois estados de loja: prévia e Android publicado
+- [ ] Os dois estados de loja: prévia e publicado
 
 ## Metadados
 
