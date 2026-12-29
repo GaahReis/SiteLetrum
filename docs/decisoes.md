@@ -20,6 +20,7 @@
 | S-12 | As reações de exemplo deixam de ser Suspeito, Que virada, Eu sabia e Só mais um | 28/12/2026 |
 | S-13 | O site tem identidade própria: fundo claro, lilás e tons pastel, com exemplos para clicar. Não copia as cores nem o layout do app | 28/12/2026 |
 | S-14 | O site segue o [taste-skill](https://github.com/Leonxlnx/taste-skill) e as regras de toque, movimento e acessibilidade da coleção Mobile App Design, já aplicadas no app. O pedido do dono vale quando uma skill diverge | 28/12/2026 |
+| S-15 | Sem fundo amarelo nas seções. Anotações usa lilás bem claro e Avaliação, branco | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 

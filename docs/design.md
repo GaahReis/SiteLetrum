@@ -14,7 +14,8 @@ flowchart LR
 |---|---|---|
 | `--paper`, `--soft` | `#FFFFFF`, `#F6F4FA` | Fundos neutros |
 | `--lilac` | `#D8CBF6` | Abertura, stories e fechamento |
-| `--butter` | `#F9DC6B` | Anotação e marcador da dupla |
+| `--mist` | `#EFEAFB` | Fundo de Anotações |
+| `--butter` | `#F9DC6B` | Só o marcador da dupla. Nunca fundo de seção: o dono não gostou |
 | `--night` | `#2A2140` | Leitura em dupla |
 | `--ink`, `--ink-soft` | `#26222E`, `#5B5666` | Texto e texto de apoio |
 | `--violet`, `--violet-deep` | `#6741C4`, `#4D2BA3` | Botões, progresso, links e foco |
