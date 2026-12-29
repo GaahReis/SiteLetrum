@@ -85,6 +85,11 @@ recordButton.addEventListener('click', () => {
   recordButton.textContent = read ? 'Desfazer' : 'Registrar leitura de hoje';
 });
 
+// Goals: the sentence follows the choices.
+$('[data-goals]').addEventListener('change', (event) => {
+  $(`[data-${event.target.name}]`).textContent = event.target.value.replace(' ', '\u00a0');
+});
+
 // Review: the stars chosen here are the ones in the image.
 $('[data-rating]').addEventListener('change', (event) => {
   const rating = Number(event.target.value);

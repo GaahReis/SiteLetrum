@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-  A["Abertura<br/>página 84"] --> B["Modos<br/>até a página 96"] --> C["Anotação<br/>página 81"] --> D["Sequência<br/>14 dias"]
+  A["Abertura<br/>página 84"] --> B["Modos<br/>até a página 96"] --> C["Anotação<br/>página 81"] --> M["Metas<br/>dia e ano"] --> D["Sequência<br/>14 dias"]
   D --> E["Ler junto<br/>capítulo 8"] --> F["Stories<br/>resenha"] --> G["Biblioteca<br/>em Lidos"] --> H["Recursos e dúvidas"] --> I["Fechamento"]
 ```
 
@@ -17,6 +17,7 @@ O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria
 | Abertura | `#inicio` | Abra o livro e continue de onde parou. | O Letrum é um app que guarda sua página, marca seu tempo de leitura e reúne suas anotações sobre cada livro. |
 | Modos | `#como-funciona` | Leia do jeito que couber no seu dia. | Escolha um tempo, um número de páginas ou uma hora para parar. Se preferir, só comece a ler. |
 | Anotações | `#anotacoes` | Guarde o que você pensou enquanto lia. | Anote uma teoria, salve uma citação e use cores para encontrar tudo depois. O que tem spoiler pode ficar escondido. |
+| Metas | `#metas` | Defina uma meta para o dia e outra para o ano. | Escolha páginas ou minutos por dia e quantos livros quer ler no ano. Você pode mudar a meta quando quiser ou ler sem meta. |
 | Sequência | `#sequencia` | Todo leitor merece uma pausa. | Você pode ficar até 3 dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem. Ao registrar uma nova leitura, você recupera suas 3 pausas. No quarto dia seguido sem ler, sua sequência é encerrada. |
 | Ler junto | `#ler-junto` | Leia com alguém, sem receber spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina. |
 | Stories | `#stories` | Avalie o livro e escreva sua resenha. | Dê até 5 estrelas, com meia estrela se quiser, e conte o que achou. Depois, crie uma imagem para os stories. |
@@ -25,7 +26,7 @@ O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria
 | Dúvidas | `#duvidas` | Dúvidas frequentes | Perguntas abaixo |
 | Fechamento | sem âncora | Qual livro você vai abrir hoje? | Muda com o estado de publicação |
 
-O menu leva a Como funciona, Sequência, Ler junto, Biblioteca e Dúvidas.
+O menu leva a Como funciona, Metas, Sequência, Ler junto, Biblioteca e Dúvidas.
 
 ### Modos de leitura
 
@@ -45,6 +46,7 @@ Junto de Stories, depois do fim do livro. Título "Como foi essa leitura?" e tex
 
 - **Telefone:** sessão de "A casa de agosto", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("fresta", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
 - **Anotações:** recorte da tela Anotações do app, sem o botão "Voltar", com três itens de "A casa de agosto". A pergunta da página 81 é a mesma da frase grande.
+- **Metas:** a frase "Quero ler 20 páginas por dia e 12 livros no ano." muda com as opções. Os valores são sugestões do app.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
 - **Stories:** resenha fictícia de "A casa de agosto". As estrelas escolhidas ao lado aparecem na imagem, com os fundos Creme, Noite e Areia.
 - **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 8. O comentário aparece ao tocar em "Terminei o capítulo 8".
@@ -81,6 +83,7 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Tradutor | Abre no topo da sessão. Traduz no aparelho e pode baixar os idiomas no primeiro uso | Não prometer que funciona em todo aparelho |
 | Som ambiente | Seis opções: Lareira, Chuva, Natureza, Lo-fi, Jazz e Piano. Pausa e volta com o cronômetro | Usar esses nomes |
 | Despertador | Toca no horário escolhido e a sessão continua até a pessoa concluir | Não dizer que a leitura termina sozinha |
+| Metas | A diária conta páginas ou minutos e vale junto com a anual. Dá para mudar ou ler sem meta | Não cobrar nem sugerir atraso |
 | Meta anual | Conta os livros concluídos no ano | A contagem combina com a estante de exemplo |
 
 ## Ações por estado de publicação

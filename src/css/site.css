@@ -398,6 +398,17 @@ html:not(.js) .js-only { display: none; }
   .note__grid > div { padding-bottom: clamp(4rem, 8vw, 8rem); }
 }
 
+/* Goals: one sentence, and the choices that change it */
+.goals__text { max-width: 44rem; }
+.goals { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.goals__line { max-width: 17em; min-height: 3.24em; font: 520 clamp(2.5rem, 1.3rem + 4.6vw, 5.25rem) / 1.08 var(--serif); letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.goals__line b { font-weight: inherit; color: var(--violet-deep); }
+.goals__options { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2rem, 5vw, 5rem); margin-top: 2rem; }
+
+@media (min-width: 1180px) {
+  .goals__line { min-height: 2.16em; }
+}
+
 /* Streak: the week across the page */
 .streak { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
 .streak__count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; max-width: none; font-size: 1.1875rem; }

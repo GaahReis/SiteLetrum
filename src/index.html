@@ -53,6 +53,7 @@
       <nav class="menu" id="menu" aria-label="Principal">
         <ul>
           <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#metas">Metas</a></li>
           <li><a href="#sequencia">Sequência</a></li>
           <li><a href="#ler-junto">Ler junto</a></li>
           <li><a href="#biblioteca">Biblioteca</a></li>
@@ -207,6 +208,34 @@
         <figure class="capture">
           <figcaption>Tela do app com anotações de exemplo</figcaption>
           <img src="images/app-anotacoes.webp" width="824" height="1364" loading="lazy" alt="Tela Anotações do livro A casa de agosto, com três itens e marcadores coloridos: uma citação da página 46, uma anotação da página 65 escondida por conter spoilers e a pergunta sobre a gaveta, da página 81, marcada como favorita.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--lilac" id="metas" aria-labelledby="titulo-metas">
+      <div class="wrap">
+        <div class="goals__text">
+          <h2 id="titulo-metas">Defina uma meta para o dia e outra para o ano.</h2>
+          <p>Escolha páginas ou minutos por dia e quantos livros quer ler no ano. Você pode mudar a meta quando quiser ou ler sem meta.</p>
+        </div>
+        <figure class="goals" data-goals>
+          <p class="goals__line" role="status">Quero ler <b data-goal-day>20&nbsp;páginas</b> por&nbsp;dia e <b data-goal-year>12&nbsp;livros</b> no&nbsp;ano.</p>
+          <div class="goals__options js-only">
+          <fieldset class="pills">
+            <legend>Meta diária</legend>
+            <label class="pill"><input type="radio" name="goal-day" value="10 páginas" autocomplete="off"><span>10&nbsp;páginas</span></label>
+            <label class="pill"><input type="radio" name="goal-day" value="20 páginas" autocomplete="off" checked><span>20&nbsp;páginas</span></label>
+            <label class="pill"><input type="radio" name="goal-day" value="15 minutos" autocomplete="off"><span>15&nbsp;minutos</span></label>
+            <label class="pill"><input type="radio" name="goal-day" value="30 minutos" autocomplete="off"><span>30&nbsp;minutos</span></label>
+          </fieldset>
+          <fieldset class="pills">
+            <legend>Meta anual</legend>
+            <label class="pill"><input type="radio" name="goal-year" value="6 livros" autocomplete="off"><span>6&nbsp;livros</span></label>
+            <label class="pill"><input type="radio" name="goal-year" value="12 livros" autocomplete="off" checked><span>12&nbsp;livros</span></label>
+            <label class="pill"><input type="radio" name="goal-year" value="24 livros" autocomplete="off"><span>24&nbsp;livros</span></label>
+          </fieldset>
+          </div>
+          <figcaption>Exemplo de metas</figcaption>
         </figure>
       </div>
     </section>

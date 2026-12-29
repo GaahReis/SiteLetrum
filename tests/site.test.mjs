@@ -213,6 +213,10 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   await page.waitForTimeout(300);
   assert.notEqual(await background(), cream);
 
+  await page.getByRole('radio', { name: '15 minutos' }).check();
+  await page.getByRole('radio', { name: '24 livros' }).check();
+  assert.equal(await page.locator('.goals__line').textContent(), 'Quero ler 15\u00a0minutos por\u00a0dia e 24\u00a0livros no\u00a0ano.');
+
   await page.getByRole('radio', { name: '3 de 5 estrelas' }).check();
   assert.equal(await page.getByRole('img', { name: '3 de 5 estrelas' }).count(), 1);
   assert.equal(await page.locator('.stars .is-off').count(), 2);
@@ -240,7 +244,7 @@ test('teclado: o primeiro Tab leva ao atalho de conteúdo', async () => {
 test('sem JavaScript: menu, cinco exemplos e respostas disponíveis', async () => {
   for (const width of [320, 1440]) {
     const page = await open('preview', { width, javaScriptEnabled: false });
-    assert.equal(await page.locator('.menu a:visible').count(), 5);
+    assert.equal(await page.locator('.menu a:visible').count(), 6);
     assert.equal(await page.locator('.mode__text:visible').count(), 5);
     assert.equal(await page.locator('.pills.js-only').first().isVisible(), false);
     assert.equal(await page.locator('.menu-button').isVisible(), false);
