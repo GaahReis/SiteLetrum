@@ -1,6 +1,6 @@
 # Skills
 
-> **Resumo:** quatro fontes escolhidas em 28/12/2026 para construir e revisar o site. Nenhuma está instalada ainda. Quando uma skill contrariar o [conteúdo](conteudo.md) ou o [design](design.md) do Letrum, vale o documento do Letrum.
+> **Resumo:** quatro fontes escolhidas em 28/12/2026 para construir e revisar o site. Elas ficam fora do repositório e cada pessoa instala as suas. Quando uma skill contrariar o [conteúdo](conteudo.md) ou o [design](design.md) do Letrum, vale o documento do Letrum.
 
 ```mermaid
 flowchart LR
@@ -25,17 +25,33 @@ flowchart LR
 | [web-design-guidelines](https://github.com/vercel-labs/agent-skills) | Revisão final do código da interface | MIT |
 | [better-typography](https://github.com/jakubkrehel/skills) | Ajuste fino da leitura e dos títulos | MIT |
 
+## Como instalar
+
+```bash
+npx skills@1.12.2 add addyosmani/web-quality-skills --skill accessibility --skill web-quality-audit -a claude-code --copy
+npx skills@1.12.2 add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code --copy
+npx skills@1.12.2 add jakubkrehel/skills --skill better-typography -a claude-code --copy
+npx skills@1.12.2 add pbakaus/impeccable --skill impeccable -a claude-code --copy
+```
+
+Os arquivos vão para `.claude/skills/`, que o Git ignora. Para rodar só o detector do Impeccable, com a página aberta por `npm start`:
+
+```bash
+IMPECCABLE_OFFLINE=1 DO_NOT_TRACK=1 npx impeccable@4.13.21 detect http://localhost:4173
+```
+
 ## Cuidados ao instalar
 
-- Instale só as skills da tabela, no projeto, e leia os arquivos antes do commit.
-- **Impeccable** baixa um programa executável e pode instalar um hook que roda a cada edição, sem pedir permissão. Use `npx impeccable install --no-hooks`, com `IMPECCABLE_OFFLINE=1` e `DO_NOT_TRACK=1`. Rode o detector manualmente.
+- Instale só as skills da tabela e leia os arquivos antes de usar.
+- **Impeccable** baixa um programa executável e pode instalar um hook que roda a cada edição, sem pedir permissão. O comando acima instala só a skill, sem o hook.
 - **`web-quality-audit`** inclui um script de análise. Leia-o antes de executar.
 
 ## Onde o Letrum prevalece
 
 | A skill sugere | No Letrum |
 |---|---|
-| Impeccable aponta fundo creme e a fonte Inter como clichês | Os dois são da marca. Registrar a exceção no detector |
+| Impeccable aponta fundo creme e a fonte Inter como clichês | Os dois são da marca |
+| Impeccable aponta as linhas da folha de anotação como enfeite | Elas repetem a folha pautada do app |
 | Impeccable oferece direções visuais prontas e efeitos fortes (`overdrive`) | A identidade já existe e o movimento é discreto |
 | web-design-guidelines pede Title Case nos títulos | Em português, maiúscula só no início |
 | better-typography indica linhas de 60 a 75 caracteres | Média de até 60 |

@@ -12,19 +12,22 @@
 | S-04 | A anotação de exemplo não leva reação. Reações aparecem separadas, como no app | 28/12/2026 |
 | S-05 | O visual usa componentes, cores e ícones originais do Letrum | 28/12/2026 |
 | S-06 | Sem mascotes por enquanto, inclusive na seção Metas | 28/12/2026 |
+| S-07 | Tema Ameixa como base das cores | 28/12/2026 |
+| S-08 | O exemplo da meta anual tem 3 capas e "3 de 12 livros concluídos", porque o cartão do app mostra até 3 | 28/12/2026 |
+| S-09 | Quatro fontes de skills, descritas em [`skills.md`](skills.md) | 28/12/2026 |
 
 ## Proposto, à espera de aprovação
 
 | # | Proposta | Motivo |
 |---|---|---|
-| P-01 | Tema Ameixa como base das cores | É o tema claro principal do app |
-| P-02 | Exemplo da meta anual com 3 capas e "3 de 12 livros" | O cartão do app mostra até 3 capas |
-| P-03 | As quatro skills de [`skills.md`](skills.md) | Cobrem criação e revisão com pouca repetição |
+| P-04 | Um script sem dependências (`build.mjs`) monta a página | Mantém os links em `site.config.json` e gera os dois estados de loja sem depender de JavaScript no navegador |
+| P-05 | Os números 84, 91 e 96 aparecem grandes ao longo da página | Mostram que é a mesma leitura avançando |
+| P-06 | Título "E a leitura, como foi?" e texto "Na ficha do livro, escolha as reações que combinam com ela." | Apresentam as reações separadas da anotação |
+| P-07 | Capas próprias em SVG para cinco livros fictícios | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
 
 ## Em aberto
 
-- Arquivo oficial do logo
-- Capturas atuais do app ou composições de exemplo
+- Arquivo vetorial do logo. Até lá, o site usa o ícone atual do app
+- Capturas atuais do app. Até lá, o site usa composições de exemplo
 - Texto sobre preço e sobre a visibilidade das anotações
-- Texto e lugar da apresentação das reações
 - Hospedagem e domínio

@@ -35,6 +35,16 @@ Grupo de opções nativas com a legenda "Experimente os modos de leitura". Come�
 - **Páginas:** Da página 84 até a 96, faltam 12 páginas.
 - **Livre:** Comece a ler e marque onde parou quando terminar.
 
+### Reações
+
+Dentro de Anotações, mas separadas da nota de exemplo. Título "E a leitura, como foi?" e texto "Na ficha do livro, escolha as reações que combinam com ela.". Exemplos com os nomes do app: Suspeito, Que virada, Eu sabia e Só mais um.
+
+### Exemplos
+
+- **Abertura e modos:** "A casa de agosto", "Você parou na pág. 84".
+- **Biblioteca:** "A casa de agosto" na página 96 de 240 (40%) e "O mapa das marés" na 27 de 180 (15%).
+- **Lidos e meta anual:** "O rádio da vizinha", "Nove pedras pequenas" e "Quintal sem muro", com "3 de 12 livros concluídos".
+
 ### Dúvidas
 
 - **O Letrum vem com os livros?** Não. Você lê o livro que já tem e usa o Letrum para registrar a leitura.

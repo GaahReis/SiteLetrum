@@ -16,6 +16,15 @@ sequenceDiagram
   D-->>A: Aprova ou pede ajuste
 ```
 
+## Testes automáticos
+
+```bash
+npm install
+npm test
+```
+
+Cobrem os dois estados de loja nas seis larguras com o axe, além de menu, modos, teclado, JavaScript desligado, imagens ausentes, zoom, movimento reduzido e configuração. O leitor de tela continua sendo teste manual.
+
 ## Metas
 
 | Medida | Meta |

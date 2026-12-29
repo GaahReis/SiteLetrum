@@ -24,7 +24,7 @@ Base no **Ameixa**, o tema claro principal do app.
 
 Contraste calculado: texto no fundo 14,4:1, texto de apoio 5,6:1 (5,1:1 na área de demonstração), botão 9,9:1, contorno 3,4:1, dourado na faixa 8,3:1. **O dourado no fundo claro dá 1,4:1 e é proibido ali.**
 
-Sem gradientes nos elementos do site. Cor nova precisa de medição de contraste e de aprovação.
+Sem gradientes decorativos. As linhas da folha e a fita da anotação usam `linear-gradient` só para desenhar traços, como no app. Cor nova precisa de medição de contraste e de aprovação.
 
 ## Tipografia
 
@@ -65,13 +65,16 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Ícones:** só os desenhos próprios do Letrum.
 - **Tela do app:** reta, sem telefone inclinado nem botão falso que pareça clicável.
 
+- **Número da página:** 84, 91 e 96 em Literata, grandes, junto da tela de cada momento. São decorativos para o leitor de tela, porque a página já está escrita ao lado.
+
 ## Movimento
 
 Só transição de opacidade de até 160 ms, desligada com `prefers-reduced-motion`. Sem rolagem controlada por script, avanço automático ou animação obrigatória na abertura.
 
 ## Imagens
 
-- WebP ou AVIF com alternativa compatível, tamanhos responsivos e dimensões reservadas.
+- As capas fictícias são SVG, com o título convertido em traço. Fotos e capturas usam WebP ou AVIF com alternativa compatível.
+- Tamanhos responsivos e dimensões reservadas.
 - A primeira imagem carrega sem atraso; as demais, sob demanda.
 - Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "A casa de agosto em leitura, página 84".
 - Capas de livros reais só com autorização.
