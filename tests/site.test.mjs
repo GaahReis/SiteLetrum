@@ -1,0 +1,236 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, before, describe, test } from 'node:test';
+import { build, render } from '../build.mjs';
+import { serve } from '../serve.mjs';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const axeSource = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
+
+const STORE = 'https://play.google.com/store/apps/details?id=exemplo.teste';
+const WIDTHS = [320, 360, 390, 768, 1024, 1440];
+const states = {
+  preview: {},
+  published: {
+    storeUrl: STORE,
+    supportUrl: 'mailto:suporte@example.com',
+    privacyUrl: 'https://example.com/privacidade',
+    termsUrl: 'https://example.com/termos',
+    siteUrl: 'https://example.com/',
+    shareImage: 'https://example.com/share.png',
+    indexable: true,
+  },
+};
+
+let folder;
+let browser;
+const servers = {};
+
+before(async () => {
+  folder = await mkdtemp(join(tmpdir(), 'site-letrum-'));
+  for (const [name, config] of Object.entries(states)) {
+    const file = join(folder, `${name}.json`);
+    await writeFile(file, JSON.stringify(config));
+    servers[name] = await serve(await build(file, join(folder, name)));
+  }
+  browser = await chromium.launch();
+});
+
+after(async () => {
+  await browser?.close();
+  for (const server of Object.values(servers)) server.close();
+  await rm(folder, { recursive: true, force: true });
+});
+
+async function open(state, { width = 1440, height = 900, block, ...options } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, ...options });
+  const page = await context.newPage();
+  page.problems = [];
+  page.on('pageerror', (error) => page.problems.push(error.message));
+  page.on('request', (request) => {
+    if (new URL(request.url()).hostname !== '127.0.0.1') page.problems.push(request.url());
+  });
+  if (block) await page.route(block, (route) => route.abort());
+  await page.goto(`http://127.0.0.1:${servers[state].address().port}/`);
+  return page;
+}
+
+const overflow = (page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+for (const state of Object.keys(states)) {
+  describe(state, () => {
+    for (const width of WIDTHS) {
+      test(`${width}px: sem rolagem lateral e sem violação no axe`, async () => {
+        const page = await open(state, { width, reducedMotion: 'reduce' });
+        assert.equal(await overflow(page), 0);
+        await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+        await page.evaluate(axeSource);
+        const violations = await page.evaluate(async () => {
+          const result = await window.axe.run(document, {
+            runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+          });
+          return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`);
+        });
+        assert.deepEqual(violations, []);
+        assert.deepEqual(page.problems, []);
+        await page.context().close();
+      });
+    }
+
+    test('âncoras existem, links têm destino e há um H1', async () => {
+      const page = await open(state);
+      const broken = await page.$$eval('a', (links) =>
+        links
+          .map((link) => link.getAttribute('href'))
+          .filter((href) => !href || href === '#' || (href[0] === '#' && !document.querySelector(href))),
+      );
+      assert.deepEqual(broken, []);
+      assert.equal(await page.locator('h1').count(), 1);
+      await page.context().close();
+    });
+
+    test('controles visíveis têm ao menos 44 px de altura', async () => {
+      const page = await open(state, { width: 360 });
+      const small = await page.$$eval('a, button, summary, .option', (items) =>
+        items
+          .map((item) => [item.textContent.trim(), item.getBoundingClientRect().height])
+          .filter(([, height]) => height > 0 && height < 44),
+      );
+      assert.deepEqual(small, []);
+      await page.context().close();
+    });
+  });
+}
+
+test('prévia: noindex, sem loja e sem links ausentes', async () => {
+  const page = await open('preview');
+  assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
+  assert.equal(await page.getByText('Google Play').count(), 0);
+  assert.equal(await page.getByText('Privacidade').count(), 0);
+  assert.equal(await page.locator('.hero a').textContent(), 'Ver como funciona');
+  await page.context().close();
+});
+
+test('publicado: indexável, com loja, rodapé e metadados', async () => {
+  const page = await open('published');
+  assert.equal(await page.locator('meta[name=robots]').count(), 0);
+  assert.equal(await page.locator(`main a[href="${STORE}"]`).count(), 2);
+  assert.equal(await page.getByRole('link', { name: 'Enviar e-mail ao suporte' }).count(), 1);
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://example.com/');
+  await page.context().close();
+});
+
+test('publicado: a loja no cabeçalho só aparece depois da abertura, sem saltos', async () => {
+  const page = await open('published');
+  const store = page.locator('.header-store');
+  const menuLeft = () => page.locator('.menu').evaluate((menu) => menu.getBoundingClientRect().left);
+  assert.equal(await store.isVisible(), false);
+  const left = await menuLeft();
+  await page.locator('#biblioteca').scrollIntoViewIfNeeded();
+  await store.waitFor({ state: 'visible' });
+  assert.equal(await menuLeft(), left);
+  await page.context().close();
+
+  const phone = await open('published', { width: 390 });
+  await phone.locator('#biblioteca').scrollIntoViewIfNeeded();
+  assert.equal(await phone.locator('.header-store').isVisible(), false);
+  await phone.context().close();
+});
+
+test('menu: abre, fecha ao escolher e devolve o foco com Esc', async () => {
+  const page = await open('preview', { width: 390 });
+  const button = page.getByRole('button', { name: 'Menu' });
+  const link = page.getByRole('navigation').getByRole('link', { name: 'Biblioteca' });
+  assert.equal(await link.isVisible(), false);
+  await button.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await button.getAttribute('aria-expanded'), 'true');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
+  assert.equal(await link.isVisible(), false);
+  assert.equal(await button.evaluate((el) => el === document.activeElement), true);
+  await button.click();
+  await link.click();
+  assert.equal(await button.getAttribute('aria-expanded'), 'false');
+  assert.equal(new URL(page.url()).hash, '#biblioteca');
+  await page.context().close();
+});
+
+test('modos: teclado troca o exemplo, mantém o foco e recarregar volta a Tempo', async () => {
+  const page = await open('preview');
+  const visible = () => page.locator('.mode__text:visible').allTextContents();
+  assert.match((await visible()).join(), /^Você tem 10/);
+  await page.getByRole('radio', { name: 'Tempo' }).focus();
+  await page.keyboard.press('ArrowDown');
+  await page.waitForTimeout(250);
+  assert.deepEqual(await visible(), ['Da página\u00a084 até a\u00a096, faltam 12\u00a0páginas.']);
+  assert.equal(await page.evaluate(() => document.activeElement.value), 'pages');
+  await page.reload();
+  assert.equal(await page.getByRole('radio', { name: 'Tempo' }).isChecked(), true);
+  await page.context().close();
+});
+
+test('teclado: o primeiro Tab leva ao atalho de conteúdo', async () => {
+  const page = await open('preview');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Pular para o conteúdo');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'conteudo');
+  await page.context().close();
+});
+
+test('sem JavaScript: menu, três exemplos e respostas disponíveis', async () => {
+  for (const width of [320, 1440]) {
+    const page = await open('preview', { width, javaScriptEnabled: false });
+    assert.equal(await page.locator('.menu a:visible').count(), 4);
+    assert.equal(await page.locator('.mode__text:visible').count(), 3);
+    assert.equal(await page.locator('.picker').isVisible(), false);
+    assert.equal(await page.locator('.menu-button').isVisible(), false);
+    await page.locator('summary').first().click();
+    assert.equal(await page.locator('details p').first().isVisible(), true);
+    await page.context().close();
+  }
+});
+
+test('zoom de 200%, texto dobrado e imagens ausentes não quebram a página', async () => {
+  // 200% of zoom on a 1280 px window leaves 640 CSS pixels.
+  const zoomed = await open('preview', { width: 640, height: 450 });
+  assert.equal(await overflow(zoomed), 0);
+  await zoomed.context().close();
+
+  const largeText = await open('preview', { width: 390 });
+  await largeText.addStyleTag({ content: 'html { font-size: 200% }' });
+  assert.equal(await overflow(largeText), 0);
+  await largeText.context().close();
+
+  const noImages = await open('preview', { width: 390, block: /\.(svg|webp|png)$/ });
+  assert.equal(await overflow(noImages), 0);
+  assert.equal(await noImages.locator('.now__title').isVisible(), true);
+  await noImages.context().close();
+});
+
+test('voltar ao início leva ao topo', async () => {
+  for (const width of [390, 1440]) {
+    const page = await open('preview', { width });
+    await page.getByRole('link', { name: 'Voltar ao início' }).click();
+    await page.waitForFunction(() => window.scrollY === 0);
+    await page.context().close();
+  }
+});
+
+test('movimento reduzido desliga as transições', async () => {
+  const page = await open('preview', { reducedMotion: 'reduce' });
+  assert.equal(await page.locator('.mode').first().evaluate((el) => getComputedStyle(el).transitionDuration), '0s');
+  await page.context().close();
+});
+
+test('configuração: recusa loja inválida e indexação incompleta', () => {
+  assert.throws(() => render('', { storeUrl: 'https://play.google.com/apps/testing/exemplo' }));
+  assert.throws(() => render('', { storeUrl: STORE, indexable: true }));
+  assert.throws(() => render('', { privacyUrl: '#' }));
+});
