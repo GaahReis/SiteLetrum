@@ -37,7 +37,7 @@ Grupo de opções nativas com a legenda "Experimente os modos de leitura". Come�
 
 ### Reações
 
-Dentro de Anotações, mas separadas da nota de exemplo. Título "E a leitura, como foi?" e texto "Na ficha do livro, escolha as reações que combinam com ela.". Exemplos com os nomes do app: Suspeito, Que virada, Eu sabia e Só mais um.
+Dentro de Anotações, mas separadas da nota de exemplo. Título "E a leitura, como foi?" e texto "Na ficha do livro, escolha as reações que combinam com ela.". Exemplos com os nomes do app: Chorei, Surtei, Me apaixonei e Obra-prima. As reações de exemplo dizem como foi a leitura inteira.
 
 ### Exemplos
 
