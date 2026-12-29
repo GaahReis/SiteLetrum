@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Letrum | Acompanhe suas leituras e anote ideias</title>
+  <meta name="description" content="Marque onde parou em cada livro, escolha como acompanhar a leitura e guarde suas anotações no Letrum.">
+  <!-- if:noindex -->
+  <meta name="robots" content="noindex">
+  <!-- endif:noindex -->
+  <meta name="theme-color" content="#4A1D42">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Letrum">
+  <meta property="og:title" content="Letrum | Acompanhe suas leituras e anote ideias">
+  <meta property="og:description" content="Marque onde parou em cada livro, escolha como acompanhar a leitura e guarde suas anotações no Letrum.">
+  <!-- if:site -->
+  <link rel="canonical" href="{{siteUrl}}">
+  <meta property="og:url" content="{{siteUrl}}">
+  <!-- endif:site -->
+  <!-- if:share -->
+  <meta property="og:image" content="{{shareImage}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- endif:share -->
+  <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="#inicio" translate="no">
+        <img src="images/icon-96.webp" srcset="images/icon-48.webp 48w, images/icon-96.webp 96w, images/icon-144.webp 144w" sizes="40px" width="40" height="40" alt="">
+        Letrum
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>
+        Menu
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg>
+      </button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#anotacoes">Anotações</a></li>
+          <li><a href="#biblioteca">Biblioteca</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+      <!-- if:store -->
+      <a class="button button--small header-store" href="{{storeUrl}}">Ver na Google Play</a>
+      <!-- endif:store -->
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" aria-labelledby="titulo-inicio">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 id="titulo-inicio">Em que página você parou?</h1>
+          <p class="lead">O Letrum é um app para acompanhar suas leituras. Marque a página e guarde o que você pensou enquanto lia.</p>
+          <div class="actions">
+            <!-- if:preview -->
+            <a class="button" href="#como-funciona">Ver como funciona</a>
+            <!-- endif:preview -->
+            <!-- if:store -->
+            <a class="button" href="{{storeUrl}}" data-hero-store>Ver na Google Play</a>
+            <a class="link-on-dark" href="#como-funciona">Ver como funciona</a>
+            <!-- endif:store -->
+          </div>
+        </div>
+        <figure class="now">
+          <img class="now__cover cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="Capa do livro A casa de agosto" fetchpriority="high">
+          <span class="folio" aria-hidden="true">84</span>
+          <div class="now__sheet">
+            <p class="now__title">A casa de agosto</p>
+            <p>Você parou na pág.&nbsp;84</p>
+          </div>
+          <figcaption>Exemplo de leitura</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="titulo-como">
+      <div class="wrap modes">
+        <div class="modes__intro">
+          <h2 id="titulo-como">Hoje dá tempo de ler quanto?</h2>
+          <p>Escolha 10&nbsp;minutos, defina quantas páginas quer ler ou comece sem marcar o tempo.</p>
+          <fieldset class="picker" hidden>
+            <legend>Experimente os modos de leitura</legend>
+            <label class="option">
+              <input type="radio" name="mode" value="time" autocomplete="off" checked>
+              <span>Tempo</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </label>
+            <label class="option">
+              <input type="radio" name="mode" value="pages" autocomplete="off">
+              <span>Páginas</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </label>
+            <label class="option">
+              <input type="radio" name="mode" value="free" autocomplete="off">
+              <span>Livre</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </label>
+          </fieldset>
+        </div>
+
+        <figure class="session">
+          <div class="session__book" aria-hidden="true">
+            <img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy">
+            <div>
+              <p class="session__title">A casa de agosto</p>
+              <p>Você parou na pág.&nbsp;84</p>
+            </div>
+          </div>
+          <div class="session__modes" data-modes>
+            <div class="mode is-active" data-mode="time">
+              <h3>Tempo</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">10 <span>min</span></p>
+                <div class="track"><span style="--fill: 8%"></span></div>
+                <p class="track__ends"><span>5 min</span><span>120 min</span></p>
+              </div>
+              <p class="mode__text">Você tem 10&nbsp;minutos antes de sair. Escolha esse tempo no app.</p>
+            </div>
+            <div class="mode" data-mode="pages">
+              <h3>Páginas</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">12 <span>páginas</span></p>
+                <div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="track__ends"><span>Pág.&nbsp;84</span><span>Até a página&nbsp;96</span></p>
+              </div>
+              <p class="mode__text">Da página&nbsp;84 até a&nbsp;96, faltam 12&nbsp;páginas.</p>
+            </div>
+            <div class="mode" data-mode="free">
+              <h3>Livre</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">00:00</p>
+                <p class="track__ends"><span>Tempo de leitura</span></p>
+              </div>
+              <p class="mode__text">Comece a ler e marque onde parou quando terminar.</p>
+            </div>
+          </div>
+          <figcaption>Exemplo de leitura</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="anotacoes" aria-labelledby="titulo-anotacoes">
+      <div class="wrap">
+        <div class="notes">
+          <div class="notes__intro">
+            <h2 id="titulo-anotacoes">Eu já desconfiava dele na página&nbsp;91.</h2>
+            <p>Anote uma teoria enquanto lê. Quando chegar ao fim do livro, volte às suas anotações para ver se acertou.</p>
+          </div>
+          <figure class="note">
+            <span class="folio" aria-hidden="true">91</span>
+            <div class="note__sheet">
+              <div class="note__holes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="note__body">
+                <p class="note__meta"><span>A casa de agosto</span><span>Pág.&nbsp;91</span></p>
+                <p class="note__text">Se ele nunca entrou na casa, como sabia da gaveta?</p>
+              </div>
+            </div>
+            <figcaption>Exemplo de anotação</figcaption>
+          </figure>
+        </div>
+
+        <div class="reactions">
+          <div>
+            <h3>E a leitura, como foi?</h3>
+            <p>Na ficha do livro, escolha as reações que combinam com ela.</p>
+          </div>
+          <ul class="reactions__list" aria-label="Exemplos de reações">
+            <li><span aria-hidden="true">🤨</span> Suspeito</li>
+            <li><span aria-hidden="true">🔀</span> Que virada</li>
+            <li><span aria-hidden="true">😈</span> Eu sabia</li>
+            <li><span aria-hidden="true">📖</span> Só mais um</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="biblioteca" aria-labelledby="titulo-biblioteca">
+      <div class="wrap">
+        <div class="library__intro">
+          <h2 id="titulo-biblioteca">Um marcador para cada livro</h2>
+          <p>Ao terminar, registre a página&nbsp;96. Quando voltar à Biblioteca, você encontra o livro e pode retomar dali.</p>
+        </div>
+        <figure class="library">
+          <span class="folio" aria-hidden="true">96</span>
+          <div class="library__sheet">
+            <div class="shelf shelf--reading">
+              <h3>Lendo agora <span>2</span></h3>
+              <ul>
+                <li>
+                  <img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy">
+                  <div>
+                    <p class="shelf__title">A casa de agosto</p>
+                    <div class="track" aria-hidden="true"><span style="--fill: 40%"></span></div>
+                    <p>Página&nbsp;96 de 240 ·&nbsp;40%</p>
+                  </div>
+                </li>
+                <li>
+                  <img class="cover" src="images/cover-o-mapa-das-mares.svg" width="320" height="480" alt="" loading="lazy">
+                  <div>
+                    <p class="shelf__title">O mapa das marés</p>
+                    <div class="track" aria-hidden="true"><span style="--fill: 15%"></span></div>
+                    <p>Página&nbsp;27 de 180 ·&nbsp;15%</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="shelf">
+              <h3>Lidos <span>3</span></h3>
+              <ul class="shelf__covers">
+                <li><img class="cover" src="images/cover-o-radio-da-vizinha.svg" width="320" height="480" alt="O rádio da vizinha" loading="lazy"></li>
+                <li><img class="cover" src="images/cover-nove-pedras-pequenas.svg" width="320" height="480" alt="Nove pedras pequenas" loading="lazy"></li>
+                <li><img class="cover" src="images/cover-quintal-sem-muro.svg" width="320" height="480" alt="Quintal sem muro" loading="lazy"></li>
+              </ul>
+            </div>
+            <div class="shelf">
+              <h3>Favoritos <span>1</span></h3>
+              <ul class="shelf__covers">
+                <li>
+                  <img class="cover" src="images/cover-o-radio-da-vizinha.svg" width="320" height="480" alt="O rádio da vizinha" loading="lazy">
+                  <svg class="favorite" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-8-4.4-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3c0 5.8-8 10.2-8 10.2z"/><path d="M12 19.5s-8-4.4-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3c0 5.8-8 10.2-8 10.2z"/></svg>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <figcaption>Exemplo de leitura</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--dark" aria-labelledby="titulo-metas">
+      <div class="wrap goal">
+        <div>
+          <h2 id="titulo-metas">O que você leu este ano</h2>
+          <p>Na meta anual, cada livro que você termina aparece com a capa.</p>
+        </div>
+        <figure class="goal__figure">
+          <ul class="goal__covers">
+            <li><img class="cover" src="images/cover-o-radio-da-vizinha.svg" width="320" height="480" alt="O rádio da vizinha" loading="lazy"></li>
+            <li><img class="cover" src="images/cover-nove-pedras-pequenas.svg" width="320" height="480" alt="Nove pedras pequenas" loading="lazy"></li>
+            <li><img class="cover" src="images/cover-quintal-sem-muro.svg" width="320" height="480" alt="Quintal sem muro" loading="lazy"></li>
+          </ul>
+          <p class="goal__count">3 de 12 livros concluídos</p>
+          <figcaption>Exemplo de leitura</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="duvidas" aria-labelledby="titulo-duvidas">
+      <div class="wrap faq">
+        <h2 id="titulo-duvidas">Dúvidas sobre o Letrum</h2>
+        <details>
+          <summary>O Letrum vem com os livros? <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg></summary>
+          <p>Não. Você lê o livro que já tem e usa o Letrum para registrar a leitura.</p>
+        </details>
+        <details>
+          <summary>Posso usar com um livro de papel? <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg></summary>
+          <p>Sim. Procure o livro no app e marque a página em que parou.</p>
+        </details>
+        <details>
+          <summary>Preciso usar o cronômetro? <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg></summary>
+          <p>Não. Escolha o modo Livre e registre a página quando terminar.</p>
+        </details>
+        <details>
+          <summary>Posso acompanhar dois livros ao mesmo tempo? <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9"/></svg></summary>
+          <p>Sim. Abra o livro que vai ler para atualizar a página dele.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- if:store -->
+    <section class="section section--tint closing" aria-labelledby="titulo-loja">
+      <div class="wrap">
+        <h2 id="titulo-loja">Qual livro você está lendo agora?</h2>
+        <p>Adicione seu livro ao Letrum para Android e marque a página em que parou.</p>
+        <a class="button button--plum" href="{{storeUrl}}">Ver na Google Play</a>
+      </div>
+    </section>
+    <!-- endif:store -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__row">
+      <p class="brand" translate="no">
+        <img src="images/icon-96.webp" srcset="images/icon-48.webp 48w, images/icon-96.webp 96w, images/icon-144.webp 144w" sizes="40px" width="40" height="40" alt="" loading="lazy">
+        Letrum
+      </p>
+      <ul>
+        <!-- if:support -->
+        <li><a href="{{supportUrl}}">{{supportLabel}}</a></li>
+        <!-- endif:support -->
+        <!-- if:privacy -->
+        <li><a href="{{privacyUrl}}">Privacidade</a></li>
+        <!-- endif:privacy -->
+        <!-- if:terms -->
+        <li><a href="{{termsUrl}}">Termos de uso</a></li>
+        <!-- endif:terms -->
+        <li><a href="#inicio">Voltar ao início</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
