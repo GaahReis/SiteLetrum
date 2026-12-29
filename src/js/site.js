@@ -1,8 +1,9 @@
-// Three small enhancements. Without this file the page keeps every text and link.
+// Small enhancements. Without this file the page keeps every text and link.
+const $ = (selector) => document.querySelector(selector);
 
 // Menu on narrow screens.
-const menuButton = document.querySelector('.menu-button');
-const menu = document.querySelector('.menu');
+const menuButton = $('.menu-button');
+const menu = $('.menu');
 const setMenu = (open) => {
   menuButton.setAttribute('aria-expanded', String(open));
   menu.classList.toggle('is-open', open);
@@ -20,23 +21,73 @@ document.addEventListener('keydown', (event) => {
   menuButton.focus();
 });
 
-// Reading modes: the options show one example at a time.
-const picker = document.querySelector('.picker');
-const modes = document.querySelector('[data-modes]');
-const showMode = (name) => {
-  for (const mode of modes.children) mode.classList.toggle('is-active', mode.dataset.mode === name);
+// Reading modes and shelf: the options show one example at a time.
+for (const group of document.querySelectorAll('[data-switch]')) {
+  const panels = group.querySelector('[data-panels]');
+  const show = (name) => {
+    for (const panel of panels.children) panel.classList.toggle('is-active', panel.dataset.panel === name);
+  };
+  show(group.querySelector('input:checked').value);
+  panels.setAttribute('aria-live', 'polite');
+  group.addEventListener('change', (event) => show(event.target.value));
+}
+
+// The clock of the example runs for real.
+const timerButton = $('[data-timer]');
+const clock = $('[data-clock]');
+let elapsed = 0;
+let startedAt = 0;
+let ticking = 0;
+const paint = () => {
+  const seconds = Math.floor((elapsed + (ticking ? Date.now() - startedAt : 0)) / 1000);
+  const two = (value) => String(value).padStart(2, '0');
+  clock.textContent = `${two(Math.floor(seconds / 60))}:${two(seconds % 60)}`;
 };
-picker.hidden = false;
-showMode(picker.querySelector('input:checked').value);
-modes.setAttribute('aria-live', 'polite');
-picker.addEventListener('change', (event) => showMode(event.target.value));
+timerButton.hidden = false;
+timerButton.addEventListener('click', () => {
+  if (ticking) {
+    clearInterval(ticking);
+    elapsed += Date.now() - startedAt;
+    ticking = 0;
+  } else {
+    startedAt = Date.now();
+    ticking = setInterval(paint, 250);
+  }
+  paint();
+  timerButton.classList.toggle('is-running', Boolean(ticking));
+  timerButton.querySelector('span').textContent = ticking ? 'Pausar' : 'Retomar';
+});
+
+// Streak: today counts as soon as the reading is recorded.
+const recordButton = $('[data-record]');
+const today = $('[data-today]');
+recordButton.hidden = false;
+recordButton.addEventListener('click', () => {
+  const read = today.classList.toggle('day--read');
+  today.classList.toggle('day--today', !read);
+  today.querySelector('.visually-hidden').textContent = `Dom, hoje, ${read ? 'leitura registrada' : 'sem registro'}`;
+  $('[data-streak]').textContent = read ? '15' : '14';
+  recordButton.textContent = read ? 'Desfazer' : 'Registrar leitura de hoje';
+});
+
+// Reading together: the comment waits for the end of the chapter.
+const finishButton = $('[data-finish]');
+const setFinished = (finished) => {
+  $('[data-hidden]').hidden = finished;
+  $('[data-comment]').hidden = !finished;
+  $('[data-chapter]').textContent = `Terminou o capítulo ${finished ? 8 : 7}`;
+  finishButton.textContent = finished ? 'Voltar ao capítulo 7' : 'Terminei o capítulo 8';
+  finishButton.classList.toggle('button--quiet', finished);
+};
+finishButton.hidden = false;
+setFinished(false);
+finishButton.addEventListener('click', () => setFinished($('[data-comment]').hidden));
 
 // Store action in the header, only after the one in the opening leaves by the top.
-const heroStore = document.querySelector('[data-hero-store]');
+const heroStore = $('[data-hero-store]');
 if (heroStore) {
-  const headerStore = document.querySelector('.header-store');
   new IntersectionObserver(([entry]) => {
     const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-    headerStore.classList.toggle('is-visible', passed);
+    $('.header-store').classList.toggle('is-visible', passed);
   }).observe(heroStore);
 }

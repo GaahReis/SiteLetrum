@@ -96,7 +96,7 @@ for (const state of Object.keys(states)) {
 
     test('controles visíveis têm ao menos 44 px de altura', async () => {
       const page = await open(state, { width: 360 });
-      const small = await page.$$eval('a, button, summary, .option', (items) =>
+      const small = await page.$$eval('a, button, summary, .pill', (items) =>
         items
           .map((item) => [item.textContent.trim(), item.getBoundingClientRect().height])
           .filter(([, height]) => height > 0 && height < 44),
@@ -112,7 +112,7 @@ test('prévia: noindex, sem loja e sem links ausentes', async () => {
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
   assert.equal(await page.getByText('Google Play').count(), 0);
   assert.equal(await page.getByText('Privacidade').count(), 0);
-  assert.equal(await page.locator('.hero a').textContent(), 'Ver como funciona');
+  assert.equal(await page.locator('.hero .actions a').textContent(), 'Ver como funciona');
   await page.context().close();
 });
 
@@ -181,6 +181,35 @@ test('modos: teclado troca o exemplo, mantém o foco e recarregar volta a Tempo'
   await page.context().close();
 });
 
+test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', async () => {
+  const page = await open('preview', { width: 390 });
+  const button = (name) => page.getByRole('button', { name });
+  await button('Iniciar leitura').click();
+  await page.waitForFunction(() => document.querySelector('[data-clock]').textContent === '00:01');
+  await button('Pausar').click();
+  assert.equal(await button('Retomar').count(), 1);
+
+  await button('Registrar leitura de hoje').click();
+  assert.equal(await page.locator('[data-streak]').textContent(), '15');
+  await button('Desfazer').click();
+  assert.equal(await page.locator('[data-streak]').textContent(), '14');
+
+  const background = () => page.locator('.story__art').evaluate((el) => getComputedStyle(el).backgroundColor);
+  const cream = await background();
+  await page.getByRole('radio', { name: 'Noite' }).check();
+  assert.notEqual(await background(), cream);
+
+  const comment = page.getByText('A gaveta estava vazia desde o começo!');
+  assert.equal(await comment.isVisible(), false);
+  await button('Terminei o capítulo 8').click();
+  assert.equal(await comment.isVisible(), true);
+
+  await page.getByRole('radio', { name: 'Lidos' }).check();
+  await page.locator('.shelf__title', { hasText: 'Quintal sem muro' }).waitFor({ state: 'visible' });
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
 test('teclado: o primeiro Tab leva ao atalho de conteúdo', async () => {
   const page = await open('preview');
   await page.keyboard.press('Tab');
@@ -193,9 +222,9 @@ test('teclado: o primeiro Tab leva ao atalho de conteúdo', async () => {
 test('sem JavaScript: menu, cinco exemplos e respostas disponíveis', async () => {
   for (const width of [320, 1440]) {
     const page = await open('preview', { width, javaScriptEnabled: false });
-    assert.equal(await page.locator('.menu a:visible').count(), 4);
+    assert.equal(await page.locator('.menu a:visible').count(), 5);
     assert.equal(await page.locator('.mode__text:visible').count(), 5);
-    assert.equal(await page.locator('.picker').isVisible(), false);
+    assert.equal(await page.locator('.pills.js-only').first().isVisible(), false);
     assert.equal(await page.locator('.menu-button').isVisible(), false);
     await page.locator('summary').first().click();
     assert.equal(await page.locator('details p').first().isVisible(), true);
@@ -216,7 +245,7 @@ test('zoom de 200%, texto dobrado e imagens ausentes não quebram a página', as
 
   const noImages = await open('preview', { width: 390, block: /\.(svg|webp|png)$/ });
   assert.equal(await overflow(noImages), 0);
-  assert.equal(await noImages.locator('.now__title').isVisible(), true);
+  assert.equal(await noImages.locator('.reading__title').isVisible(), true);
   await noImages.context().close();
 });
 
@@ -231,7 +260,7 @@ test('voltar ao início leva ao topo', async () => {
 
 test('movimento reduzido desliga as transições', async () => {
   const page = await open('preview', { reducedMotion: 'reduce' });
-  assert.equal(await page.locator('.mode').first().evaluate((el) => getComputedStyle(el).transitionDuration), '0s');
+  assert.equal(await page.locator('.panel').first().evaluate((el) => getComputedStyle(el).transitionDuration), '0s');
   await page.context().close();
 });
 
