@@ -168,8 +168,14 @@ test('modos: teclado troca o exemplo, mantém o foco e recarregar volta a Tempo'
   await page.getByRole('radio', { name: 'Tempo' }).focus();
   await page.keyboard.press('ArrowDown');
   await page.waitForTimeout(250);
+  assert.deepEqual(await visible(), ['No modo Tempo, ligue o Pomodoro para ler 25\u00a0minutos e pausar\u00a05.']);
+  await page.keyboard.press('ArrowDown');
+  await page.waitForTimeout(250);
   assert.deepEqual(await visible(), ['Da página\u00a084 até a\u00a096, faltam 12\u00a0páginas.']);
   assert.equal(await page.evaluate(() => document.activeElement.value), 'pages');
+  await page.getByRole('radio', { name: 'Despertador' }).check();
+  await page.waitForTimeout(250);
+  assert.deepEqual(await visible(), ['Escolha a hora de parar e o despertador avisa.']);
   await page.reload();
   assert.equal(await page.getByRole('radio', { name: 'Tempo' }).isChecked(), true);
   await page.context().close();
@@ -184,11 +190,11 @@ test('teclado: o primeiro Tab leva ao atalho de conteúdo', async () => {
   await page.context().close();
 });
 
-test('sem JavaScript: menu, três exemplos e respostas disponíveis', async () => {
+test('sem JavaScript: menu, cinco exemplos e respostas disponíveis', async () => {
   for (const width of [320, 1440]) {
     const page = await open('preview', { width, javaScriptEnabled: false });
     assert.equal(await page.locator('.menu a:visible').count(), 4);
-    assert.equal(await page.locator('.mode__text:visible').count(), 3);
+    assert.equal(await page.locator('.mode__text:visible').count(), 5);
     assert.equal(await page.locator('.picker').isVisible(), false);
     assert.equal(await page.locator('.menu-button').isVisible(), false);
     await page.locator('summary').first().click();

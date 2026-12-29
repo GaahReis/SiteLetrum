@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-  A["Abertura<br/>página 84"] --> B["Como funciona<br/>Tempo, Páginas, Livre"]
+  A["Abertura<br/>página 84"] --> B["Como funciona<br/>Tempo, Pomodoro, Páginas,<br/>Livre, Despertador"]
   B --> C["Anotações<br/>página 91"]
   C --> D["Biblioteca<br/>página 96"]
   D --> E["Metas<br/>livros do ano"]
@@ -19,7 +19,7 @@ O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria
 | Seção | Âncora | Título | Texto |
 |---|---|---|---|
 | Abertura | `#inicio` | Em que página você parou? | O Letrum é um app para acompanhar suas leituras. Marque a página e guarde o que você pensou enquanto lia. |
-| Como funciona | `#como-funciona` | Hoje dá tempo de ler quanto? | Escolha 10 minutos, defina quantas páginas quer ler ou comece sem marcar o tempo. |
+| Como funciona | `#como-funciona` | Hoje dá tempo de ler quanto? | Leia por alguns minutos, por um número de páginas ou até a hora que você escolher. Também dá para começar sem marcar nada. |
 | Anotações | `#anotacoes` | Eu já desconfiava dele na página 91. | Anote uma teoria enquanto lê. Quando chegar ao fim do livro, volte às suas anotações para ver se acertou. |
 | Biblioteca | `#biblioteca` | Um marcador para cada livro | Ao terminar, registre a página 96. Quando voltar à Biblioteca, você encontra o livro e pode retomar dali. |
 | Metas | sem âncora | O que você leu este ano | Na meta anual, cada livro que você termina aparece com a capa. |
@@ -29,11 +29,13 @@ O menu leva a Como funciona, Anotações, Biblioteca e Dúvidas.
 
 ### Modos de leitura
 
-Grupo de opções nativas com a legenda "Experimente os modos de leitura". Começa em Tempo e não avança sozinho. Sem JavaScript, os três exemplos aparecem em sequência.
+Grupo de opções nativas com a legenda "Experimente os modos de leitura". Começa em Tempo e não avança sozinho. Sem JavaScript, os cinco exemplos aparecem em sequência.
 
 - **Tempo:** Você tem 10 minutos antes de sair. Escolha esse tempo no app.
+- **Pomodoro:** No modo Tempo, ligue o Pomodoro para ler 25 minutos e pausar 5.
 - **Páginas:** Da página 84 até a 96, faltam 12 páginas.
 - **Livre:** Comece a ler e marque onde parou quando terminar.
+- **Despertador:** Escolha a hora de parar e o despertador avisa.
 
 ### Reações
 
@@ -62,6 +64,8 @@ Dentro de Anotações, mas separadas da nota de exemplo. Título "E a leitura, c
 | Filtros da Biblioteca | Lendo, Lidos, Favoritos | Nunca "Concluídos" |
 | Anotação | Texto com página opcional | Mostrar "Se ele nunca entrou na casa, como sabia da gaveta?" com "Pág. 91" |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
+| Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
+| Despertador | Toca no horário escolhido e a sessão continua até a pessoa concluir | Não dizer que a leitura termina sozinha |
 | Meta anual | O cartão mostra até 3 capas, as mais recentes | Capas e contagem precisam combinar |
 
 ## Ações por estado de publicação

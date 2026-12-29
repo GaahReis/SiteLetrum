@@ -86,12 +86,17 @@
       <div class="wrap modes">
         <div class="modes__intro">
           <h2 id="titulo-como">Hoje dá tempo de ler quanto?</h2>
-          <p>Escolha 10&nbsp;minutos, defina quantas páginas quer ler ou comece sem marcar o tempo.</p>
+          <p>Leia por alguns minutos, por um número de páginas ou até a hora que você escolher. Também dá para começar sem marcar nada.</p>
           <fieldset class="picker" hidden>
             <legend>Experimente os modos de leitura</legend>
             <label class="option">
               <input type="radio" name="mode" value="time" autocomplete="off" checked>
               <span>Tempo</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </label>
+            <label class="option">
+              <input type="radio" name="mode" value="pomodoro" autocomplete="off">
+              <span>Pomodoro</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             </label>
             <label class="option">
@@ -102,6 +107,11 @@
             <label class="option">
               <input type="radio" name="mode" value="free" autocomplete="off">
               <span>Livre</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </label>
+            <label class="option">
+              <input type="radio" name="mode" value="alarm" autocomplete="off">
+              <span>Despertador</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             </label>
           </fieldset>
@@ -125,6 +135,15 @@
               </div>
               <p class="mode__text">Você tem 10&nbsp;minutos antes de sair. Escolha esse tempo no app.</p>
             </div>
+            <div class="mode" data-mode="pomodoro">
+              <h3>Pomodoro</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">25 <span>min</span></p>
+                <div class="cycle"><i></i><i></i></div>
+                <p class="track__ends"><span>25 min de leitura</span><span>5 min de pausa</span></p>
+              </div>
+              <p class="mode__text">No modo Tempo, ligue o Pomodoro para ler 25&nbsp;minutos e pausar&nbsp;5.</p>
+            </div>
             <div class="mode" data-mode="pages">
               <h3>Páginas</h3>
               <div class="mode__demo" aria-hidden="true">
@@ -141,6 +160,14 @@
                 <p class="track__ends"><span>Tempo de leitura</span></p>
               </div>
               <p class="mode__text">Comece a ler e marque onde parou quando terminar.</p>
+            </div>
+            <div class="mode" data-mode="alarm">
+              <h3>Despertador</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">22:30</p>
+                <p class="track__ends"><span>Hoje às 22:30</span></p>
+              </div>
+              <p class="mode__text">Escolha a hora de parar e o despertador avisa.</p>
             </div>
           </div>
           <figcaption>Exemplo de leitura</figcaption>
