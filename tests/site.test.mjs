@@ -114,7 +114,6 @@ test('prévia: noindex, sem loja e sem links ausentes', async () => {
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
   assert.equal(await page.getByText(/Google Play|App Store/).count(), 0);
   assert.equal(await page.locator('.closing').getByText('Android e iOS').count(), 1);
-  assert.equal(await page.getByRole('img', { name: /Letrum no pé de cada lombada/ }).count(), 1);
   assert.equal(await page.getByText('Privacidade').count(), 0);
   assert.equal(await page.locator('.hero .actions a').textContent(), 'Ver como funciona');
   await page.context().close();
@@ -251,6 +250,36 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   await page.context().close();
 });
 
+test('estante: a lombada abre o livro, a frase vira anotação e o livro recebe nota', async () => {
+  for (const width of [390, 1440]) {
+    const page = await open('preview', { width });
+    const heights = await page.locator('.spine img').evaluateAll((all) => all.map((img) => img.getBoundingClientRect().height));
+    assert.deepEqual(heights, [...heights].sort((a, b) => b - a));
+    await page.getByRole('button', { name: 'Drácula, de Bram Stoker' }).click();
+    const reader = page.locator('.reader');
+    await reader.getByText('Escute só: os filhos da noite.').click();
+    assert.match(await reader.locator('[data-step=note] [data-quote]').textContent(), /filhos da noite/);
+    await reader.getByLabel('Seu comentário').fill('Que medo!');
+    await reader.getByRole('radio', { name: 'Azul' }).check();
+    await reader.getByRole('button', { name: 'Salvar anotação' }).click();
+    assert.equal(await reader.locator('[data-step=saved] [data-saved-comment]').textContent(), 'Que medo!');
+    await page.addScriptTag({ content: axeSource });
+    const { violations } = await page.evaluate(() => window.axe.run('.closing'));
+    assert.deepEqual(violations.map(({ id }) => id), []);
+    await reader.getByRole('button', { name: 'Avaliar até aqui' }).click();
+    await reader.getByRole('button', { name: 'Salvar avaliação' }).click();
+    assert.match(await reader.getByRole('alert').textContent(), /Escolha de 1 a 5/);
+    await reader.getByRole('radio', { name: '4 de 5 estrelas' }).check();
+    await reader.getByRole('button', { name: 'Salvar avaliação' }).click();
+    assert.match(await reader.locator('[data-rated]').textContent(), /4 de 5/);
+    assert.equal(await overflow(page), 0);
+    await reader.getByRole('button', { name: 'Escolher outro livro' }).click();
+    assert.equal(await reader.isVisible(), false);
+    assert.deepEqual(page.problems, []);
+    await page.context().close();
+  }
+});
+
 test('teclado: o primeiro Tab leva ao atalho de conteúdo', async () => {
   const page = await open('preview');
   await page.keyboard.press('Tab');
@@ -287,7 +316,7 @@ test('zoom de 200%, texto dobrado e imagens ausentes não quebram a página', as
 
   const noImages = await open('preview', { width: 390, block: /\.(svg|webp|png)$/ });
   assert.equal(await overflow(noImages), 0);
-  assert.equal(await noImages.locator('.reading__title').isVisible(), true);
+  assert.equal(await noImages.locator('.hero .reading__title').isVisible(), true);
   await noImages.context().close();
 });
 

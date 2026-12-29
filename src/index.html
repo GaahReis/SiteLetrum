@@ -462,9 +462,10 @@
     </section>
 
     <section class="closing" id="baixar" aria-labelledby="titulo-fim">
-      <div class="wrap closing__row">
+      <div class="closing__board"><div class="wrap closing__row">
         <div>
           <h2 id="titulo-fim">Qual livro você vai abrir hoje?</h2>
+          <p class="js-only" id="escolha-um-livro">Escolha um livro da estante e leia um trecho.</p>
           <!-- if:preview -->
           <p>O app para Android e iOS está em preparação.</p>
           <!-- endif:preview -->
@@ -480,8 +481,151 @@
             <!-- endif:appStore -->
           </div>
         </div>
+        <ul class="shelf-row" aria-label="Estante de clássicos">
+          <li><button class="spine" type="button" data-open="dom-quixote" aria-expanded="false" aria-controls="leitura" disabled><img src="images/spine-dom-quixote.svg" width="240" height="880" style="--h: 880" alt="Dom Quixote, de Miguel de Cervantes" loading="lazy"></button></li>
+          <li><button class="spine" type="button" data-open="moby-dick" aria-expanded="false" aria-controls="leitura" disabled><img src="images/spine-moby-dick.svg" width="210" height="856" style="--h: 856" alt="Moby Dick, de Herman Melville" loading="lazy"></button></li>
+          <li><button class="spine" type="button" data-open="dracula" aria-expanded="false" aria-controls="leitura" disabled><img src="images/spine-dracula.svg" width="195" height="832" style="--h: 832" alt="Drácula, de Bram Stoker" loading="lazy"></button></li>
+          <li><button class="spine" type="button" data-open="orgulho-e-preconceito" aria-expanded="false" aria-controls="leitura" disabled><img src="images/spine-orgulho-e-preconceito.svg" width="185" height="808" style="--h: 808" alt="Orgulho e preconceito, de Jane Austen" loading="lazy"></button></li>
+          <li><button class="spine" type="button" data-open="frankenstein" aria-expanded="false" aria-controls="leitura" disabled><img src="images/spine-frankenstein.svg" width="175" height="784" style="--h: 784" alt="Frankenstein, de Mary Shelley" loading="lazy"></button></li>
+          <li><button class="spine" type="button" data-open="alice" aria-expanded="false" aria-controls="leitura" disabled><img src="images/spine-alice.svg" width="165" height="760" style="--h: 760" alt="Alice no País das Maravilhas, de Lewis Carroll" loading="lazy"></button></li>
+        </ul>
+      </div></div>
+      <div class="reader" id="leitura" data-reader hidden>
+        <div class="wrap reader__grid">
+          <div class="open-book">
+          <article class="spread" data-book="dom-quixote" data-cloth="#a5432b" data-title="Dom Quixote" data-chapter="Capítulo&nbsp;1" aria-labelledby="livro-dom-quixote" hidden>
+            <div class="spread__title">
+              <svg viewBox="-56 -56 112 112" aria-hidden="true"><path fill="currentColor" d="M-13 0h26l7 50h-40z"/><path fill="#fffdf9" d="M-6 50V34a6 6 0 0 1 12 0v16z"/><path fill="currentColor" d="M-15 0Q0-20 15 0z"/><g transform="translate(0 -6) rotate(45)"><path fill="none" stroke="#fffdf9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M0 0V-44"/><path fill="#fffdf9" d="M-1 -45h17v36h-17z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M0 0V-44"/><path fill="currentColor" d="M2-42h13v30H2z"/><path fill="none" stroke="#fffdf9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2-32h13M2-22h13"/></g><g transform="translate(0 -6) rotate(135)"><path fill="none" stroke="#fffdf9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M0 0V-44"/><path fill="#fffdf9" d="M-1 -45h17v36h-17z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M0 0V-44"/><path fill="currentColor" d="M2-42h13v30H2z"/><path fill="none" stroke="#fffdf9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2-32h13M2-22h13"/></g><g transform="translate(0 -6) rotate(225)"><path fill="none" stroke="#fffdf9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M0 0V-44"/><path fill="#fffdf9" d="M-1 -45h17v36h-17z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M0 0V-44"/><path fill="currentColor" d="M2-42h13v30H2z"/><path fill="none" stroke="#fffdf9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2-32h13M2-22h13"/></g><g transform="translate(0 -6) rotate(315)"><path fill="none" stroke="#fffdf9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M0 0V-44"/><path fill="#fffdf9" d="M-1 -45h17v36h-17z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M0 0V-44"/><path fill="currentColor" d="M2-42h13v30H2z"/><path fill="none" stroke="#fffdf9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2-32h13M2-22h13"/></g><circle cx="0" cy="-6" r="4" fill="currentColor"/></svg>
+              <h3 id="livro-dom-quixote" tabindex="-1">Dom Quixote</h3>
+              <p>Miguel de Cervantes</p>
+              <p class="spread__imprint" translate="no" aria-hidden="true">Letrum</p>
+            </div>
+            <fieldset class="phrases">
+              <legend>Toque em uma frase para anotar</legend>
+              <p class="phrases__chapter">Capítulo 1</p>
+              <p class="phrases__text"><label><input type="radio" name="phrase-dom-quixote" value="0" autocomplete="off"><span>Num lugar da Mancha, de cujo nome não quero me lembrar, vivia há não muito tempo um fidalgo desses de lança no cabide, escudo antigo, cavalo magro e galgo corredor.</span></label>  <span class="phrases__gap">[…]</span> <label><input type="radio" name="phrase-dom-quixote" value="1" autocomplete="off"><span>Mergulhou tanto na leitura que passava as noites em claro, lendo, e de tanto ler e pouco dormir secou-lhe o cérebro.</span></label></p>
+            </fieldset>
+          </article>
+          <article class="spread" data-book="moby-dick" data-cloth="#1d2f55" data-title="Moby Dick" data-chapter="Capítulo&nbsp;1" aria-labelledby="livro-moby-dick" hidden>
+            <div class="spread__title">
+              <svg viewBox="-56 -56 112 112" aria-hidden="true"><path fill="currentColor" d="M0 34C-6 10-10 2-20-6C-36-8-48-18-50-36C-34-34-12-32 0-14C12-32 34-34 50-36C48-18 36-8 20-6C10 2 6 10 0 34z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M-46 36q11-10 23 0t23 0t23 0t23 0M-34 48q11-10 23 0t23 0t23 0"/></svg>
+              <h3 id="livro-moby-dick" tabindex="-1">Moby Dick</h3>
+              <p>Herman Melville</p>
+              <p class="spread__imprint" translate="no" aria-hidden="true">Letrum</p>
+            </div>
+            <fieldset class="phrases">
+              <legend>Toque em uma frase para anotar</legend>
+              <p class="phrases__chapter">Capítulo 1</p>
+              <p class="phrases__text"><label><input type="radio" name="phrase-moby-dick" value="0" autocomplete="off"><span>Pode me chamar de Ismael.</span></label> <label><input type="radio" name="phrase-moby-dick" value="1" autocomplete="off"><span>Há alguns anos, não importa quantos ao certo, com pouco ou nenhum dinheiro no bolso e nada em terra que me interessasse, resolvi navegar um pouco e ver a parte do mundo que é feita de água.</span></label> <label><input type="radio" name="phrase-moby-dick" value="2" autocomplete="off"><span>É o meu jeito de espantar a melancolia e pôr o sangue para circular.</span></label></p>
+            </fieldset>
+          </article>
+          <article class="spread" data-book="dracula" data-cloth="#5b1626" data-title="Drácula" data-chapter="Capítulo&nbsp;2" aria-labelledby="livro-dracula" hidden>
+            <div class="spread__title">
+              <svg viewBox="-56 -56 112 112" aria-hidden="true"><path fill="currentColor" d="M0-14l5-8 3 9q14-16 42-10q-11 8-9 21q-12-8-19 2q-8-6-15 4l-7 14-7-14q-7-10-15-4q-7-10-19-2q2-13-9-21q28-6 42 10l3-9z"/></svg>
+              <h3 id="livro-dracula" tabindex="-1">Drácula</h3>
+              <p>Bram Stoker</p>
+              <p class="spread__imprint" translate="no" aria-hidden="true">Letrum</p>
+            </div>
+            <fieldset class="phrases">
+              <legend>Toque em uma frase para anotar</legend>
+              <p class="phrases__chapter">Capítulo 2</p>
+              <p class="phrases__text"><label><input type="radio" name="phrase-dracula" value="0" autocomplete="off"><span>— Bem-vindo à minha casa! Entre livremente, por sua própria vontade!</span></label>  <span class="phrases__gap">[…]</span> <label><input type="radio" name="phrase-dracula" value="1" autocomplete="off"><span>— Eu sou Drácula, e lhe dou as boas-vindas à minha casa, senhor Harker. Entre. O ar da noite está frio, e o senhor precisa comer e descansar.</span></label>  <span class="phrases__gap">[…]</span> <label><input type="radio" name="phrase-dracula" value="2" autocomplete="off"><span>— Escute só: os filhos da noite. Que música eles fazem!</span></label></p>
+            </fieldset>
+          </article>
+          <article class="spread" data-book="orgulho-e-preconceito" data-cloth="#17463f" data-title="Orgulho e preconceito" data-chapter="Capítulo&nbsp;1" aria-labelledby="livro-orgulho-e-preconceito" hidden>
+            <div class="spread__title">
+              <svg viewBox="-56 -56 112 112" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M0 50V8"/><path fill="currentColor" d="M0-48C26-30 30 0 0 22C-30 0-26-30 0-48z"/><path fill="#fffdf9" d="M0-32C16-20 18 0 0 12C-18 0-16-20 0-32z"/><path fill="currentColor" d="M0-20c9 7 10 18 0 25c-10-7-9-18 0-25z"/><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M-8 34q-12-4-16-14M8 34q12-4 16-14M-6 46q-14-2-20-12M6 46q14-2 20-12"/></svg>
+              <h3 id="livro-orgulho-e-preconceito" tabindex="-1">Orgulho e preconceito</h3>
+              <p>Jane Austen</p>
+              <p class="spread__imprint" translate="no" aria-hidden="true">Letrum</p>
+            </div>
+            <fieldset class="phrases">
+              <legend>Toque em uma frase para anotar</legend>
+              <p class="phrases__chapter">Capítulo 1</p>
+              <p class="phrases__text"><label><input type="radio" name="phrase-orgulho-e-preconceito" value="0" autocomplete="off"><span>É uma verdade universalmente reconhecida que um homem solteiro e dono de uma boa fortuna deve estar precisando de uma esposa.</span></label> <label><input type="radio" name="phrase-orgulho-e-preconceito" value="1" autocomplete="off"><span>Por menos que se conheçam os sentimentos ou as opiniões desse homem quando ele chega à vizinhança, a ideia está tão firme na cabeça das famílias ao redor que ele já é visto como propriedade legítima de uma ou outra de suas filhas.</span></label></p>
+            </fieldset>
+          </article>
+          <article class="spread" data-book="frankenstein" data-cloth="#272331" data-title="Frankenstein" data-chapter="Capítulo&nbsp;5" aria-labelledby="livro-frankenstein" hidden>
+            <div class="spread__title">
+              <svg viewBox="-56 -56 112 112" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M0 -40L0 -50M15.3 -37L19.1 -46.2M28.3 -28.3L35.4 -35.4M37 -15.3L46.2 -19.1M40 -0L50 -0M37 15.3L46.2 19.1M28.3 28.3L35.4 35.4M15.3 37L19.1 46.2M0 40L0 50M-15.3 37L-19.1 46.2M-28.3 28.3L-35.4 35.4M-37 15.3L-46.2 19.1M-40 0L-50 0M-37 -15.3L-46.2 -19.1M-28.3 -28.3L-35.4 -35.4M-15.3 -37L-19.1 -46.2"/><path fill="currentColor" d="M10-36L-20 6h16l-8 32L22-8H5z"/></svg>
+              <h3 id="livro-frankenstein" tabindex="-1">Frankenstein</h3>
+              <p>Mary Shelley</p>
+              <p class="spread__imprint" translate="no" aria-hidden="true">Letrum</p>
+            </div>
+            <fieldset class="phrases">
+              <legend>Toque em uma frase para anotar</legend>
+              <p class="phrases__chapter">Capítulo 5</p>
+              <p class="phrases__text"><label><input type="radio" name="phrase-frankenstein" value="0" autocomplete="off"><span>Foi numa noite sombria de novembro que vi meu trabalho terminado.</span></label>  <span class="phrases__gap">[…]</span> <label><input type="radio" name="phrase-frankenstein" value="1" autocomplete="off"><span>Já era uma da manhã, a chuva batia triste nas vidraças e minha vela estava quase no fim.</span></label> <label><input type="radio" name="phrase-frankenstein" value="2" autocomplete="off"><span>Então, à luz fraca que restava, vi se abrir o olho amarelo e opaco da criatura: ela respirou com força, e um tremor sacudiu seus membros.</span></label></p>
+            </fieldset>
+          </article>
+          <article class="spread" data-book="alice" data-cloth="#1f5c70" data-title="Alice no País das Maravilhas" data-chapter="Capítulo&nbsp;1" aria-labelledby="livro-alice" hidden>
+            <div class="spread__title">
+              <svg viewBox="-56 -56 112 112" aria-hidden="true"><g transform="translate(0 0)"><circle cx="0" cy="8" r="34" fill="none" stroke="currentColor" stroke-width="5"/><path fill="currentColor" d="M-5-38h10v11H-5z"/><circle cx="0" cy="-44" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M0 8V-14M0 8l13 8"/><circle cx="0" cy="8" r="4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M0 0L0 0"/><circle cx="0" cy="-18" r="2" fill="currentColor"/><circle cx="13" cy="-14.5" r="2" fill="currentColor"/><circle cx="22.5" cy="-5" r="2" fill="currentColor"/><circle cx="26" cy="8" r="2" fill="currentColor"/><circle cx="22.5" cy="21" r="2" fill="currentColor"/><circle cx="13" cy="30.5" r="2" fill="currentColor"/><circle cx="0" cy="34" r="2" fill="currentColor"/><circle cx="-13" cy="30.5" r="2" fill="currentColor"/><circle cx="-22.5" cy="21" r="2" fill="currentColor"/><circle cx="-26" cy="8" r="2" fill="currentColor"/><circle cx="-22.5" cy="-5" r="2" fill="currentColor"/><circle cx="-13" cy="-14.5" r="2" fill="currentColor"/></g></svg>
+              <h3 id="livro-alice" tabindex="-1">Alice no País das Maravilhas</h3>
+              <p>Lewis Carroll</p>
+              <p class="spread__imprint" translate="no" aria-hidden="true">Letrum</p>
+            </div>
+            <fieldset class="phrases">
+              <legend>Toque em uma frase para anotar</legend>
+              <p class="phrases__chapter">Capítulo 1</p>
+              <p class="phrases__text"><label><input type="radio" name="phrase-alice" value="0" autocomplete="off"><span>Alice começava a se cansar de ficar sentada ao lado da irmã, na margem do rio, sem nada para fazer.</span></label> <label><input type="radio" name="phrase-alice" value="1" autocomplete="off"><span>Uma ou duas vezes, espiou o livro que a irmã lia, mas ele não tinha figuras nem diálogos.</span></label> <label><input type="radio" name="phrase-alice" value="2" autocomplete="off"><span>“E de que serve um livro”, pensou Alice, “sem figuras nem diálogos?”</span></label></p>
+            </fieldset>
+          </article>
+          </div>
+          <figure class="device">
+            <div class="phone">
+              <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
+              <div class="phone__screen app">
+                <div class="session__book">
+                  <img class="cover" src="images/front-dom-quixote.svg" width="320" height="480" alt="" loading="lazy" data-app-cover="dom-quixote" hidden>
+                  <img class="cover" src="images/front-moby-dick.svg" width="320" height="480" alt="" loading="lazy" data-app-cover="moby-dick" hidden>
+                  <img class="cover" src="images/front-dracula.svg" width="320" height="480" alt="" loading="lazy" data-app-cover="dracula" hidden>
+                  <img class="cover" src="images/front-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy" data-app-cover="orgulho-e-preconceito" hidden>
+                  <img class="cover" src="images/front-frankenstein.svg" width="320" height="480" alt="" loading="lazy" data-app-cover="frankenstein" hidden>
+                  <img class="cover" src="images/front-alice.svg" width="320" height="480" alt="" loading="lazy" data-app-cover="alice" hidden>
+                  <div>
+                    <p class="reading__title" data-app-title>Dom Quixote</p>
+                    <p class="reading__page" data-app-chapter>Capítulo&nbsp;1</p>
+                  </div>
+                </div>
+                <div class="app__step" data-step="read">
+                  <p class="app__label">Tempo de leitura</p>
+                  <p class="timer__clock">12:40</p>
+                  <button class="button" type="button" data-annotate>Anotar trecho</button>
+                </div>
+                <div class="app__step" data-step="note" hidden>
+                  <h4 tabindex="-1">Nova anotação</h4>
+                  <p class="app__label">Citação</p>
+                  <blockquote class="app__quote" data-quote></blockquote>
+                  <label class="app__label" for="comentario">Seu comentário</label>
+                  <textarea id="comentario" rows="2" maxlength="140" placeholder="O que você quer guardar desta leitura?" autocomplete="off" data-comment-field></textarea>
+                  <fieldset class="markers"><legend class="app__label">Marcador</legend><div><label><input type="radio" name="marker" value="pink" autocomplete="off"><span class="marker marker--pink"></span><span class="visually-hidden">Rosa</span></label><label><input type="radio" name="marker" value="lilac" autocomplete="off" checked><span class="marker marker--lilac"></span><span class="visually-hidden">Lilás</span></label><label><input type="radio" name="marker" value="blue" autocomplete="off"><span class="marker marker--blue"></span><span class="visually-hidden">Azul</span></label><label><input type="radio" name="marker" value="green" autocomplete="off"><span class="marker marker--green"></span><span class="visually-hidden">Verde</span></label></div></fieldset>
+                  <button class="button" type="button" data-save-note>Salvar anotação</button>
+                </div>
+                <div class="app__step" data-step="saved" hidden>
+                  <h4 tabindex="-1">Anotação salva</h4>
+                  <div class="app__note"><blockquote class="app__quote" data-quote></blockquote><p data-saved-comment hidden></p></div>
+                  <button class="button" type="button" data-rate>Avaliar até aqui</button>
+                </div>
+                <div class="app__step" data-step="rate" hidden>
+                  <h4 tabindex="-1">Que nota você dá a <span data-rate-title>Dom Quixote</span> até aqui?</h4>
+                  <fieldset class="rating rating--phone"><legend class="visually-hidden">Sua avaliação</legend><div><label><input type="radio" name="book-rating" value="1" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">1 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="2" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">2 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="3" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">3 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="4" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">4 de 5 estrelas</span></label><label><input type="radio" name="book-rating" value="5" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">5 de 5 estrelas</span></label></div></fieldset>
+                  <p class="app__error" role="alert" data-rate-error></p>
+                  <button class="button" type="button" data-save-rating>Salvar avaliação</button>
+                </div>
+                <div class="app__step" data-step="rated" hidden>
+                  <h4 tabindex="-1">Avaliação salva</h4>
+                  <p class="app__stars" aria-hidden="true" data-stars></p>
+                  <p data-rated></p>
+                  <div class="app__note"><blockquote class="app__quote" data-quote></blockquote><p data-saved-comment hidden></p></div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Exemplo de leitura. No app, você digita a citação.</figcaption>
+          </figure>
+          <button class="button button--quiet reader__close" type="button" data-close-book>Escolher outro livro</button>
+        </div>
       </div>
-      <div class="wrap closing__shelf"><img src="images/spines.svg" width="2568" height="900" alt="Clássicos da literatura lado a lado na estante, com o nome Letrum no pé de cada lombada." loading="lazy"></div>
     </section>
   </main>
 
