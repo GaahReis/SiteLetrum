@@ -19,6 +19,7 @@
 | S-11 | Os modos de leitura incluem Pomodoro e Despertador | 28/12/2026 |
 | S-12 | As reações de exemplo deixam de ser Suspeito, Que virada, Eu sabia e Só mais um | 28/12/2026 |
 | S-13 | O site tem identidade própria: fundo claro, lilás e tons pastel, com exemplos para clicar. Não copia as cores nem o layout do app | 28/12/2026 |
+| S-14 | O site segue o [taste-skill](https://github.com/Leonxlnx/taste-skill) e as regras de toque, movimento e acessibilidade da coleção Mobile App Design, já aplicadas no app. O pedido do dono vale quando uma skill diverge | 28/12/2026 |
 
 ## Proposto, à espera de aprovação
 
@@ -29,7 +30,7 @@
 | P-07 | Capas próprias em SVG para cinco livros fictícios | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
 | P-08 | Reações de exemplo: Chorei, Surtei, Me apaixonei e Obra-prima | Dizem como foi a leitura inteira e são fáceis de reconhecer |
 | P-09 | Paleta e componentes de [`design.md`](design.md) | Seguem as referências do dono, com o lilás mais escuro nos botões para o texto branco ficar legível |
-| P-10 | Título "Volte para o livro que ficou pela metade." e as seções Sequência, Stories, Ler junto e "Antes, durante e depois da leitura" | Mostram o que diferencia o app, só com recursos que existem nele |
+| P-10 | Título "Volte para o livro que ficou pela metade." e a história de um livro só: página 84, anotação na 91, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
 
 ## Em aberto
 

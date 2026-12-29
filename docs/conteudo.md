@@ -1,18 +1,11 @@
 # Conteúdo
 
-> **Resumo:** a página convida quem parou um livro no meio a voltar para ele. Cada seção mostra um recurso do app com um exemplo que funciona ao clicar.
+> **Resumo:** a página convida quem parou um livro no meio a voltar para ele. A leitura de "A casa de agosto" atravessa a página: começa na 84, ganha uma anotação, é comentada em dupla, vira resenha e termina na estante.
 
 ```mermaid
 flowchart LR
-  A["Abertura<br/>telefone com cronômetro"] --> B["Modos de leitura"]
-  B --> C["Sequência"]
-  C --> D["Anotações<br/>e reações"]
-  D --> E["Stories"]
-  E --> F["Ler junto"]
-  F --> G["Biblioteca<br/>e meta do ano"]
-  G --> H["Outros recursos"]
-  H --> I["Dúvidas"]
-  I --> J["Fechamento"]
+  A["Abertura<br/>página 84"] --> B["Modos<br/>até a página 96"] --> C["Anotação<br/>página 91"] --> D["Sequência<br/>14 dias"]
+  D --> E["Ler junto<br/>capítulo 8"] --> F["Stories<br/>resenha"] --> G["Biblioteca<br/>em Lidos"] --> H["Recursos e dúvidas"] --> I["Fechamento"]
 ```
 
 O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria. Nenhuma frase é atribuída a autor, livro ou leitor real.
@@ -23,16 +16,16 @@ O livro de exemplo é a obra fictícia **"A casa de agosto"**, com capa própria
 |---|---|---|---|
 | Abertura | `#inicio` | Volte para o livro que ficou pela metade. | O Letrum é um app que guarda sua página, conta seu tempo de leitura e mostra quantos dias seguidos você leu. |
 | Modos | `#como-funciona` | Hoje dá tempo de ler quanto? | Leia por alguns minutos, por um número de páginas ou até a hora que você escolher. Também dá para começar sem marcar nada. |
-| Sequência | `#sequencia` | Ficou um dia sem ler? A sequência continua. | Você pode pausar por até 3 dias seguidos. Quando volta a ler, recupera as pausas. |
 | Anotações | `#anotacoes` | Eu já desconfiava dele na página 91. | Anote uma teoria enquanto lê. Quando chegar ao fim do livro, volte às suas anotações para ver se acertou. |
-| Stories | `#stories` | Terminou o livro? Conte nos stories. | O Letrum transforma sua resenha em uma imagem pronta para compartilhar. |
+| Sequência | `#sequencia` | Ficou um dia sem ler? A sequência continua. | Você pode pausar por até 3 dias seguidos. Quando volta a ler, recupera as pausas. |
 | Ler junto | `#ler-junto` | Leia em dupla, sem levar spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário dela só aparece quando você termina o capítulo. |
-| Biblioteca | `#biblioteca` | Um marcador para cada livro | Leia mais de um ao mesmo tempo e retome cada livro na página certa. |
+| Stories | `#stories` | Terminou o livro? Conte nos stories. | O Letrum transforma sua resenha em uma imagem pronta para compartilhar. |
+| Biblioteca | `#biblioteca` | Depois, ele ganha um lugar na estante. | O livro entra em Lidos e na meta do ano. Os outros continuam na página em que você parou. |
 | Outros recursos | sem âncora | Antes, durante e depois da leitura | Goodreads, código de barras, sons e retrospectiva |
 | Dúvidas | `#duvidas` | Dúvidas sobre o Letrum | Perguntas abaixo |
 | Fechamento | sem âncora | Qual livro você vai terminar primeiro? | Muda com o estado de publicação |
 
-O menu leva a Como funciona, Sequência, Ler junto, Biblioteca e Dúvidas. Os quatro atalhos da abertura levam a Modos, Sequência, Stories e Ler junto.
+O menu leva a Como funciona, Sequência, Ler junto, Biblioteca e Dúvidas.
 
 ### Modos de leitura
 
@@ -46,15 +39,15 @@ Grupo de opções nativas com a legenda "Experimente os modos de leitura". Come�
 
 ### Reações
 
-Dentro de Anotações, mas separadas da nota de exemplo. Título "E a leitura, como foi?" e texto "Na ficha do livro, escolha as reações que combinam com ela.". Exemplos com os nomes do app: Chorei, Surtei, Me apaixonei e Obra-prima. As reações de exemplo dizem como foi a leitura inteira.
+Junto de Stories, depois do fim do livro. Título "E a leitura, como foi?" e texto "Na ficha do livro, escolha as reações que combinam com ela.". Exemplos com os nomes do app: Chorei, Surtei, Me apaixonei e Obra-prima. As reações de exemplo dizem como foi a leitura inteira.
 
 ### Exemplos
 
 - **Telefone:** "A casa de agosto", página 84 de 240. O cronômetro conta de verdade.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
-- **Stories:** resenha fictícia de "O rádio da vizinha", com os fundos Creme, Noite e Areia.
+- **Stories:** resenha fictícia de "A casa de agosto", com os fundos Creme, Noite e Areia.
 - **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 8. O comentário aparece ao tocar em "Terminei o capítulo 8".
-- **Biblioteca:** Lendo tem "A casa de agosto" (35%) e "O mapa das marés" (27 de 180, 15%). Lidos tem "O rádio da vizinha", "Nove pedras pequenas" e "Quintal sem muro", os 3 de 12 livros da meta.
+- **Biblioteca:** começa em Lidos, com "A casa de agosto" recém-concluído, "O rádio da vizinha", "Nove pedras pequenas" e "Quintal sem muro", os 4 de 12 livros da meta. Lendo tem "O mapa das marés" (27 de 180, 15%).
 
 Sem JavaScript, os exemplos aparecem completos e os botões somem.
 

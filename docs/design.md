@@ -1,27 +1,27 @@
 # Design
 
-> **Resumo:** o site tem identidade própria, clara e convidativa: fundo quase branco, lilás nas ações, blocos em tons pastel e capas coloridas. Cada seção traz um exemplo que a pessoa pode clicar. Os ícones e as fontes são os do app. Sem mascotes por enquanto.
+> **Resumo:** uma cor chapada por momento, números e frases grandes no lugar de cartões e um livro que atravessa a página. O lilás é a cor da marca no site. Os ícones e as fontes são os do app. Sem mascotes por enquanto.
+
+```mermaid
+flowchart LR
+  A["Lilás<br/>telefone"] --> B["Branco<br/>modos"] --> C["Amarelo<br/>anotação"] --> D["Branco<br/>sequência"]
+  D --> E["Noite<br/>dupla"] --> F["Lilás<br/>stories"] --> G["Branco<br/>estante"] --> H["Cinza claro<br/>recursos e dúvidas"] --> I["Lilás<br/>fechamento"]
+```
 
 ## Cores
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--bg` | `#FAF9F5` | Fundo da página |
-| `--surface` | `#FFFFFF` | Cartões e controles |
-| `--ink` | `#26222E` | Títulos, texto e moldura do telefone |
-| `--ink-soft` | `#5F5A6B` | Texto de apoio |
-| `--violet` | `#7450D0` | Botões, opção ativa e progresso |
-| `--violet-deep` | `#5A37B3` | Marca, links, foco e botão sob o cursor |
-| `--lilac`, `--lilac-strong` | `#EFEAFB`, `#DCD1F7` | Blocos de Stories e fechamento |
-| `--peach`, `--peach-ink` | `#FFE9D8`, `#9A4210` | Sequência |
-| `--mint`, `--mint-ink` | `#E0F2E8`, `#12633F` | Leitura em dupla |
-| `--sky`, `--sky-ink` | `#E2EFFA`, `#0B5A7A` | Biblioteca |
-| `--butter` | `#FDEEB5` | Anotação |
-| `--line`, `--line-strong` | `#E7E3EE`, `#8B8598` | Divisões e contorno de controles |
+| `--paper`, `--soft` | `#FFFFFF`, `#F6F4FA` | Fundos neutros |
+| `--lilac` | `#D8CBF6` | Abertura, stories e fechamento |
+| `--butter` | `#F9DC6B` | Anotação e marcador da dupla |
+| `--night` | `#2A2140` | Leitura em dupla |
+| `--ink`, `--ink-soft` | `#26222E`, `#5B5666` | Texto e texto de apoio |
+| `--violet`, `--violet-deep` | `#6741C4`, `#4D2BA3` | Botões, progresso, links e foco |
+| `--violet-tint` | `#E4DBF8` | Trilho, descanso e botão secundário |
+| `--line-strong` | `#8B8598` | Contorno de controles |
 
-Texto branco no botão: 5,5:1. O lilás claro das referências (`#9575E5`) dá 3,5:1 com branco e fica fora dos botões. Cada tom pastel só recebe a tinta do próprio par ou `--ink`. Os três fundos do story repetem os do app: Creme, Noite e Areia.
-
-Gradiente só no fundo da abertura e no fechamento. Cor nova precisa de medição de contraste e de aprovação.
+Texto branco no botão tem mais de 4,5:1. Os três fundos do story repetem os do app: Creme, Noite e Areia. Sem gradiente, brilho ou sombra colorida. Cor nova precisa de medição de contraste e de aprovação.
 
 ## Tipografia
 
@@ -31,37 +31,39 @@ Gradiente só no fundo da abertura e no fechamento. Cor nova precisa de mediçã
 
 | Papel | Tamanho | Entrelinha |
 |---|---|---|
-| H1 | 40 a 72 px | 1,04 |
-| H2 | 30 a 46 px | 1,12 |
+| H1 | 42 a 84 px | 1,03 |
+| Frase da anotação | 44 a 116 px | 1,02 |
+| Número do modo | 80 a 208 px | 1 |
+| H2 | 32 a 52 px | 1,1 |
 | Corpo | 17 a 19 px | 1,55 |
 
 Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres por linha, em média.
 
 ## Layout
 
-- **Largura útil:** até 1184 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
-- **A partir de 900 px:** texto de um lado e exemplo do outro, com o lado alternando. Antes disso, uma coluna, com o texto primeiro.
-- **Ritmo:** seções abertas no fundo claro alternam com blocos coloridos de cantos grandes.
-- **Abertura:** título e ação à esquerda, telefone à direita. Os cartões flutuantes não cobrem texto.
-- **Dúvidas:** coluna de até 768 px.
-- **Entre seções:** 64 a 112 px.
+- **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
+- **Cada seção tem uma forma própria:** telefone, número gigante, frase, semana, linha de capítulos, imagem do story e estante. Não repita texto e cartão lado a lado em sequência.
+- **Um elemento domina cada seção.** O controle fica junto do resultado que ele muda.
+- **No celular:** título, texto e ação vêm antes do telefone. As opções do story ficam logo acima da imagem.
+- **Entre seções:** 72 a 136 px.
 
 ## Componentes
 
-- **Botão:** altura mínima de 56 px (48 px dentro do telefone) e raio de 18 px.
-- **Opções em pílula:** grupo de opções nativas. A ativa fica preenchida, com texto branco.
-- **Cartão:** branco, raio de 24 a 32 px.
+- **Botão:** pílula com altura mínima de 54 px (48 px dentro do telefone).
+- **Opções em pílula:** grupo de opções nativas. A ativa fica escura, com texto branco. As de fundo mostram uma amostra da cor.
+- **Resposta ao toque:** todo controle muda ao ser pressionado.
+- **Aviso falado:** contagem, comentário e exemplo que mudam sozinhos são anunciados ao leitor de tela.
 - **Alvo de toque:** 44 por 44 px ou mais.
 - **Foco:** contorno de 3 px com afastamento de 3 px, visível nos dois fundos.
 - **Dúvidas:** `details` e `summary` independentes.
 - **Menu estreito:** botão "Menu" com estado expandido. Fecha ao escolher um link. Esc fecha e devolve o foco ao botão.
 - **Ícones:** só os desenhos próprios do Letrum.
-- **Telefone:** reto. É uma composição marcada como "Exemplo de leitura", e o botão de iniciar funciona.
+- **Telefone:** reto, sombra neutra e nada encostado nele. É uma composição marcada como "Exemplo de leitura", e o botão de iniciar funciona.
 - **Rótulo de seção:** não use etiqueta acima do título. O título já apresenta a seção.
 
 ## Movimento
 
-Só transição de opacidade e cor de até 160 ms, desligada com `prefers-reduced-motion`. Sem rolagem controlada por script, avanço automático ou animação obrigatória na abertura.
+O movimento só responde a uma escolha: cor, opacidade e deslocamento de até 260 ms, sem mola. Tudo é desligado com `prefers-reduced-motion`. Sem rolagem controlada por script, avanço automático ou animação na abertura.
 
 ## Imagens
 
