@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Letrum | App para acompanhar suas leituras</title>
-  <meta name="description" content="Guarde a página em que parou, crie o hábito de ler e reúna suas anotações sobre cada livro.">
+  <meta name="description" content="Guarde a página em que parou, marque o tempo de leitura e reúna suas anotações sobre cada livro.">
   <!-- if:noindex -->
   <meta name="robots" content="noindex">
   <!-- endif:noindex -->
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#D8CBF6">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Letrum">
   <meta property="og:title" content="Letrum | App para acompanhar suas leituras">
-  <meta property="og:description" content="Guarde a página em que parou, crie o hábito de ler e reúna suas anotações sobre cada livro.">
+  <meta property="og:description" content="Guarde a página em que parou, marque o tempo de leitura e reúna suas anotações sobre cada livro.">
   <!-- if:site -->
   <link rel="canonical" href="{{siteUrl}}">
   <meta property="og:url" content="{{siteUrl}}">
@@ -54,9 +54,9 @@
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
       <nav class="menu" id="menu" aria-label="Principal">
         <ul>
-          <li><a href="#habito">Hábito</a></li>
-          <li><a href="#leitura">Leitura</a></li>
-          <li><a href="#anotacoes">Anotações</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#metas">Metas</a></li>
+          <li><a href="#sequencia">Sequência</a></li>
           <li><a href="#ler-junto">Ler junto</a></li>
           <li><a href="#biblioteca">Biblioteca</a></li>
           <li><a href="#duvidas">Dúvidas</a></li>
@@ -69,254 +69,366 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <section class="panel hero" aria-labelledby="titulo-inicio">
-      <div class="hero__text">
-        <h1 id="titulo-inicio">Leia mais e lembre do que leu.</h1>
-        <div>
-          <p class="lead">O Letrum guarda a página em que você parou, ajuda a criar o hábito e reúne suas anotações. Serve para livro de papel, e-book e audiolivro.</p>
+    <section class="hero" aria-labelledby="titulo-inicio">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 id="titulo-inicio">Abra o livro e continue de onde parou.</h1>
+          <p class="lead">O Letrum é um app que guarda sua página, marca seu tempo de leitura e reúne suas anotações sobre cada livro.</p>
           <div class="actions">
             <!-- if:preview -->
-            <a class="button" href="#necessidades">Ver como funciona</a>
+            <a class="button" href="#como-funciona">Ver como funciona</a>
             <!-- endif:preview -->
             <!-- if:store -->
             <a class="button" href="{{storeUrl}}" data-hero-store>Ver na Google Play</a>
-            <a class="text-link" href="#necessidades">Ver como funciona</a>
+            <a class="text-link" href="#como-funciona">Ver como funciona</a>
             <!-- endif:store -->
           </div>
         </div>
-      </div>
-      <fieldset class="picker">
-        <legend class="visually-hidden">Escolha um livro para ver onde a leitura parou</legend>
-          <div class="picker__books">
-            <label class="pick"><input type="radio" name="book" value="dracula" autocomplete="off"><span class="visually-hidden">Drácula</span><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt=""></label>
-            <label class="pick"><input type="radio" name="book" value="orgulho-e-preconceito" autocomplete="off"><span class="visually-hidden">Orgulho e preconceito</span><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt=""></label>
-            <label class="pick"><input type="radio" name="book" value="frankenstein" autocomplete="off" checked><span class="visually-hidden">Frankenstein</span><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt=""></label>
-            <label class="pick"><input type="radio" name="book" value="alice" autocomplete="off"><span class="visually-hidden">Alice no País das Maravilhas</span><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt=""></label>
-            <label class="pick"><input type="radio" name="book" value="um-estudo-em-vermelho" autocomplete="off"><span class="visually-hidden">Um estudo em vermelho</span><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt=""></label>
-          </div>
-          <div class="picker__marks" aria-live="polite">
-            <p class="mark mark--dracula"><b>Drácula</b><span>Você parou na página&nbsp;168 de 420</span><i class="track" aria-hidden="true"><i style="width:40%"></i></i></p>
-            <p class="mark mark--orgulho-e-preconceito"><b>Orgulho e preconceito</b><span>Você parou na página&nbsp;216 de 400</span><i class="track" aria-hidden="true"><i style="width:54%"></i></i></p>
-            <p class="mark mark--frankenstein"><b>Frankenstein</b><span>Você parou na página&nbsp;84 de 240</span><i class="track" aria-hidden="true"><i style="width:35%"></i></i></p>
-            <p class="mark mark--alice"><b>Alice no País das Maravilhas</b><span>Você parou na página&nbsp;64 de 144</span><i class="track" aria-hidden="true"><i style="width:44%"></i></i></p>
-            <p class="mark mark--um-estudo-em-vermelho"><b>Um estudo em vermelho</b><span>Você parou na página&nbsp;27 de 180</span><i class="track" aria-hidden="true"><i style="width:15%"></i></i></p>
-          </div>
-      </fieldset>
-    </section>
-
-    <section class="open needs" id="necessidades" aria-labelledby="titulo-necessidades">
-      <div class="wrap">
-        <h2 id="titulo-necessidades">Se você já pensou uma destas frases, o Letrum pode ajudar.</h2>
-        <ul>
-          <li><a href="#biblioteca"><q>Onde foi que eu parei?</q><span>O Letrum guarda a página de cada livro que você está lendo.</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#habito"><q>Não tenho tempo para ler.</q><span>Comece com poucos minutos e acompanhe seus dias seguidos.</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#leitura"><q>Fui ver uma palavra no celular e não voltei para o livro.</q><span>Dicionário, tradutor e som ambiente ficam na tela da leitura.</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#anotacoes"><q>Eu lembro da frase, mas não sei em que página estava.</q><span>Salve a citação com a página e o que você pensou.</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#ler-junto"><q>Quero comentar, mas não quero levar spoiler.</q><span>Leia em dupla e veja cada comentário só depois do capítulo.</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-          <li><a href="#biblioteca"><q>Para quem eu emprestei esse livro?</q><span>Anote com quem ele está e quando deve voltar.</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="open habit" id="habito" aria-labelledby="titulo-habito">
-      <div class="wrap">
-        <h2 class="habit__title" id="titulo-habito"><span data-minutes>15&nbsp;minutos</span> por dia podem virar <span data-books>11&nbsp;livros</span> em um ano.</h2>
-        <div class="habit__shelf" aria-hidden="true" data-spines><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="habit__row">
-          <div class="slider js-only">
-            <label for="minutos">Quantos minutos você pode ler por dia?</label>
-            <input type="range" id="minutos" min="5" max="60" step="5" value="15" autocomplete="off" data-slider>
-            <p class="slider__ends" aria-hidden="true"><span>5 min</span><span>60 min</span></p>
-          </div>
-          <p>No app, você define a meta do dia, em páginas ou minutos, e a meta do ano, em livros. Dá para mudar quando quiser ou ler sem meta.</p>
-        </div>
-        <p class="note">Estimativa com 2 minutos por página e livros de 240 páginas.</p>
-
-        <h3>Cinco jeitos de começar a ler</h3>
-        <dl class="modes">
-          <div><dt>Tempo</dt><dd>Escolha quantos minutos quer ler e acompanhe quanto falta.</dd></div>
-          <div><dt>Pomodoro</dt><dd>Leia por 25&nbsp;minutos e descanse por&nbsp;5. É só ligar o Pomodoro no modo Tempo.</dd></div>
-          <div><dt>Páginas</dt><dd>Escolha quantas páginas quer ler e veja em qual vai parar.</dd></div>
-          <div><dt>Livre</dt><dd>Leia sem meta e marque a página quando terminar.</dd></div>
-          <div><dt>Despertador</dt><dd>Escolha a hora de parar e leia sem olhar o relógio.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="panel streak" aria-labelledby="titulo-sequencia">
-      <div>
-        <h2 id="titulo-sequencia">Todo leitor merece uma pausa.</h2>
-        <p>Você pode ficar até 3 dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem.</p>
-        <p>Ao registrar uma nova leitura, você recupera suas 3 pausas. No quarto dia seguido sem ler, sua sequência é encerrada.</p>
-      </div>
-      <figure>
-          <ol class="week">
-            <li class="day day--read"><span aria-hidden="true">Seg</span><i aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Segunda, leitura registrada</span></li>
-            <li class="day day--read"><span aria-hidden="true">Ter</span><i aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Terça, leitura registrada</span></li>
-            <li class="day day--rest"><span aria-hidden="true">Qua</span><i aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg></i><span class="visually-hidden">Quarta, pausa</span></li>
-            <li class="day day--read"><span aria-hidden="true">Qui</span><i aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Quinta, leitura registrada</span></li>
-            <li class="day day--read"><span aria-hidden="true">Sex</span><i aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Sexta, leitura registrada</span></li>
-            <li class="day day--read"><span aria-hidden="true">Sáb</span><i aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Sábado, leitura registrada</span></li>
-            <li class="day day--today" data-today><span aria-hidden="true">Dom</span><i aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Domingo, hoje, sem registro</span></li>
-          </ol>
-          <div class="streak__row">
-            <p class="streak__count" aria-live="polite"><b data-streak>14</b> dias seguidos de leitura</p>
-            <button class="button" type="button" data-record hidden>Registrar leitura de hoje</button>
-          </div>
-          <figcaption>Exemplo de sequência</figcaption>
-      </figure>
-    </section>
-
-    <section class="panel night" id="leitura" aria-labelledby="titulo-leitura">
-      <img class="night__scene" src="images/scene-night.svg" width="1600" height="720" alt="" loading="lazy">
-      <figure class="device">
-        <div class="phone">
-          <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
-          <div class="phone__screen">
-            <div class="session__book">
-              <img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="Capa do livro Drácula" loading="lazy">
-              <div>
-                <p class="reading__title">Drácula</p>
-                <p>Página&nbsp;168 de 420</p>
+        <figure class="device">
+          <div class="phone">
+            <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
+            <div class="phone__screen">
+              <div class="session__bar">
+                <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
+                <div class="session__tools js-only"><button type="button" data-tool="dictionary" aria-expanded="false" aria-controls="ferramenta-dictionary" aria-label="Dicionário"><svg class="icon" aria-hidden="true"><use href="#i-dictionary"/></svg></button><button type="button" data-tool="translator" aria-expanded="false" aria-controls="ferramenta-translator" aria-label="Tradutor"><svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg></button><button type="button" data-tool="sound" aria-expanded="false" aria-controls="ferramenta-sound" aria-label="Som ambiente"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></button></div>
               </div>
-            </div>
-            <div class="session__stage" aria-live="polite">
-              <div class="session__timer" aria-live="off" data-session>
-                <div class="ring">
-                  <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="91"/><circle class="ring__fill" cx="100" cy="100" r="91" pathLength="100" data-ring/></svg>
-                  <div class="ring__text">
-                    <p id="tempo-de-leitura">Tempo de leitura</p>
-                    <p class="timer__clock" role="timer" aria-labelledby="tempo-de-leitura" data-clock>00:00</p>
-                  </div>
+              <div class="session__book">
+                <img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="Capa do livro Frankenstein" fetchpriority="high">
+                <div>
+                  <p class="reading__title">Frankenstein</p>
+                  <p class="reading__page">Página&nbsp;84 de 240</p>
                 </div>
-                <p class="session__goal" role="timer" aria-label="Meta da sessão" data-goal>Meta de 25&nbsp;min · Tempo restante&nbsp;25:00</p>
               </div>
-              <div class="tool" id="ferramenta-dictionary" data-tool-panel="dictionary" hidden>
-                <p class="tool__name">Dicionário</p>
-                <p class="tool__word">lúgubre</p>
-                <p>Triste e sombrio, a ponto de dar medo.</p>
+              <div class="session__stage" aria-live="polite">
+                <div class="session__timer" aria-live="off" data-session>
+                  <div class="ring">
+                    <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="91"/><circle class="ring__fill" cx="100" cy="100" r="91" pathLength="100" data-ring/></svg>
+                    <div class="ring__text">
+                      <p id="tempo-de-leitura">Tempo de leitura</p>
+                      <p class="timer__clock" role="timer" aria-labelledby="tempo-de-leitura" data-clock>00:00</p>
+                    </div>
+                  </div>
+                  <p class="session__goal" role="timer" aria-label="Meta da sessão" data-goal>Meta de 25&nbsp;min · Tempo restante&nbsp;25:00</p>
+                </div>
+                <div class="tool" id="ferramenta-dictionary" data-tool-panel="dictionary" hidden>
+                  <p class="tool__name">Dicionário</p>
+                  <p class="tool__word">lúgubre</p>
+                  <p>Triste e sombrio, a ponto de dar medo.</p>
+                </div>
+                <div class="tool" id="ferramenta-translator" data-tool-panel="translator" hidden>
+                  <p class="tool__name">Tradutor</p>
+                  <p lang="en">Beware, for I am fearless and therefore powerful.</p>
+                  <p class="tool__word">Cuidado: não tenho medo de nada, e por isso sou poderoso.</p>
+                </div>
+                <div class="tool" id="ferramenta-sound" data-tool-panel="sound" hidden>
+                  <p class="tool__name">Som ambiente</p>
+                  <ul class="tool__sounds"><li>Lareira</li><li>Chuva</li><li>Natureza</li><li class="is-on"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Lo-fi</li><li>Jazz</li><li>Piano</li></ul>
+                  <p>O som pausa junto com o cronômetro.</p>
+                </div>
               </div>
-              <div class="tool" id="ferramenta-translator" data-tool-panel="translator" hidden>
-                <p class="tool__name">Tradutor</p>
-                <p lang="en">Listen to them, the children of the night. What music they make!</p>
-                <p class="tool__word">Escute os filhos da noite. Que música eles fazem!</p>
-              </div>
-              <div class="tool" id="ferramenta-sound" data-tool-panel="sound" hidden>
-                <p class="tool__name">Som ambiente</p>
-                <ul class="tool__sounds"><li>Lareira</li><li>Chuva</li><li>Natureza</li><li class="is-on"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Lo-fi</li><li>Jazz</li><li>Piano</li></ul>
-                <p>O som pausa junto com o cronômetro.</p>
-              </div>
+              <button class="button timer__button" type="button" data-timer hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Iniciar leitura</span></button>
             </div>
-            <button class="button timer__button" type="button" data-timer hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Iniciar leitura</span></button>
+          </div>
+          <figcaption>Exemplo de leitura</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="titulo-como">
+      <div class="wrap modes" data-switch>
+        <div class="modes__text">
+          <h2 id="titulo-como">Leia do jeito que couber no seu dia.</h2>
+          <p>Escolha um tempo, um número de páginas ou uma hora para parar. Se preferir, só comece a ler.</p>
+        </div>
+        <div class="modes__demo">
+          <fieldset class="pills js-only">
+            <legend>Experimente os modos de leitura</legend>
+            <label class="pill"><input type="radio" name="mode" value="time" autocomplete="off" checked><span>Tempo</span></label>
+            <label class="pill"><input type="radio" name="mode" value="pomodoro" autocomplete="off"><span>Pomodoro</span></label>
+            <label class="pill"><input type="radio" name="mode" value="pages" autocomplete="off"><span>Páginas</span></label>
+            <label class="pill"><input type="radio" name="mode" value="free" autocomplete="off"><span>Livre</span></label>
+            <label class="pill"><input type="radio" name="mode" value="alarm" autocomplete="off"><span>Despertador</span></label>
+          </fieldset>
+          <div class="panels" data-panels>
+            <div class="panel is-active" data-panel="time">
+              <h3>Tempo</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">10 <span>min</span></p>
+                <div class="track"><span style="--fill: 8%"></span></div>
+                <p class="ends"><span>5 min</span><span>120 min</span></p>
+              </div>
+              <p class="mode__text">Escolha quantos minutos quer ler e acompanhe quanto falta.</p>
+            </div>
+            <div class="panel" data-panel="pomodoro">
+              <h3>Pomodoro</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">25 <span>min</span></p>
+                <div class="cycle"><i></i><i></i></div>
+                <p class="ends"><span>25 min de leitura</span><span>5 min de pausa</span></p>
+              </div>
+              <p class="mode__text">Leia por 25&nbsp;minutos e descanse por&nbsp;5. É só ligar o Pomodoro no modo Tempo.</p>
+            </div>
+            <div class="panel" data-panel="pages">
+              <h3>Páginas</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">12 <span>páginas</span></p>
+                <div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <p class="ends"><span>Pág.&nbsp;84</span><span>Até a página&nbsp;96</span></p>
+              </div>
+              <p class="mode__text">Escolha quantas páginas quer ler e veja em qual vai parar.</p>
+            </div>
+            <div class="panel" data-panel="free">
+              <h3>Livre</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">00:00</p>
+                <p class="ends"><span>Tempo de leitura</span></p>
+              </div>
+              <p class="mode__text">Leia sem meta e marque a página quando terminar.</p>
+            </div>
+            <div class="panel" data-panel="alarm">
+              <h3>Despertador</h3>
+              <div class="mode__demo" aria-hidden="true">
+                <p class="mode__value">22:30</p>
+                <p class="ends"><span>Hoje às 22:30</span></p>
+              </div>
+              <p class="mode__text">Escolha a hora de parar e leia sem olhar o relógio.</p>
+            </div>
           </div>
         </div>
-        <figcaption>Exemplo de leitura</figcaption>
-      </figure>
-      <div class="night__text">
-        <h2 id="titulo-leitura">Tire a dúvida sem sair da leitura.</h2>
-        <ul class="tools">
-          <li><button type="button" data-tool="dictionary" aria-expanded="false" aria-controls="ferramenta-dictionary" aria-describedby="sobre-dicionario"><svg class="icon" aria-hidden="true"><use href="#i-dictionary"/></svg>Dicionário</button><p id="sobre-dicionario">Procure uma palavra em português. Precisa de internet.</p></li>
-          <li><button type="button" data-tool="translator" aria-expanded="false" aria-controls="ferramenta-translator" aria-describedby="sobre-tradutor"><svg class="icon" aria-hidden="true"><use href="#i-translate"/></svg>Tradutor</button><p id="sobre-tradutor">Digite a frase e veja a tradução. No primeiro uso, o celular pode baixar os idiomas.</p></li>
-          <li><button type="button" data-tool="sound" aria-expanded="false" aria-controls="ferramenta-sound" aria-describedby="sobre-som"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg>Som ambiente</button><p id="sobre-som">Escolha entre lareira, chuva, natureza, lo-&NoBreak;fi, jazz e piano.</p></li>
-        </ul>
       </div>
     </section>
 
-    <section class="panel notes" id="anotacoes" aria-labelledby="titulo-anotacoes">
-      <div class="notes__text">
-        <h2 id="titulo-anotacoes">Guarde a frase, a página e o que você pensou.</h2>
-        <p>Use cores e etiquetas para encontrar tudo depois. O que você marcar como spoiler fica escondido até querer ver.</p>
-      </div>
-      <figure class="notes__board">
-        <ul>
-          <li class="slip slip--pink"><p class="slip__kind"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Anotação · Página&nbsp;61</p><p class="slip__hidden" data-spoiler-hidden hidden>Esta anotação contém spoilers.</p><button class="slip__reveal" type="button" data-spoiler hidden>Ver conteúdo com spoiler</button><p class="slip__text" data-spoiler-text tabindex="-1">O bebê virou um porco e ninguém estranhou!</p></li>
-          <li class="slip slip--lilac"><p class="slip__kind"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>Citação · Página&nbsp;64</p><p class="slip__text slip__text--big">“Aqui todo mundo é louco. Eu sou louco. Você é louca.”</p></li>
-          <li class="slip slip--blue"><p class="slip__kind"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Anotação · Página&nbsp;81</p><p class="slip__text">E se o Gato for o único que fala a verdade?</p><p class="slip__tag">Etiquetas: teorias</p></li>
-        </ul>
-        <figcaption>Exemplo de anotações de Alice no País das Maravilhas</figcaption>
-      </figure>
-      <img class="notes__rabbit" src="images/scene-rabbit.svg" width="244" height="330" alt="" loading="lazy">
-    </section>
-
-    <section class="panel duo" id="ler-junto" aria-labelledby="titulo-dupla" data-path>
-      <div class="duo__text">
-        <h2 id="titulo-dupla">Leia com outra pessoa sem levar spoiler.</h2>
-        <p>Convide alguém para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina.</p>
-        <div class="duo__comment" aria-live="polite">
-          <p class="duo__hidden" data-hidden hidden><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg> 1 comentário no capítulo 34</p>
-          <blockquote data-comment><p>Eu não esperava esse pedido!</p><footer>Nina, no capítulo&nbsp;34</footer></blockquote>
-        </div>
-        <button class="button button--light" type="button" data-finish hidden>Terminei o capítulo 34</button>
-      </div>
-      <figure class="duo__scene">
-        <div class="ribbons">
-          <p class="ribbon ribbon--nina"><b>Nina</b> <span>terminou o capítulo&nbsp;34</span></p>
-          <p class="ribbon ribbon--you"><b>Você</b> <span data-chapter>terminou o capítulo&nbsp;34</span></p>
-        </div>
-        <img src="images/scene-peacock.svg" width="600" height="374" alt="" loading="lazy">
-        <figcaption>Exemplo de leitura em dupla de Orgulho e preconceito</figcaption>
-      </figure>
-    </section>
-
-    <section class="open share" id="avaliacao" aria-labelledby="titulo-avaliacao">
-      <div class="wrap share__grid">
-        <div class="share__text">
-          <h2 id="titulo-avaliacao">Terminou? Conte o que achou.</h2>
-          <p>Dê até 5 estrelas, com meia estrela se quiser, e escreva sua resenha. O Letrum cria uma imagem para você publicar nos stories ou salvar na galeria.</p>
-          <fieldset class="rating js-only" data-rating><legend>Sua avaliação</legend><div><label class="star"><input type="radio" name="rating" value="1" autocomplete="off"><span class="visually-hidden">1 de 5 estrelas</span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></label><label class="star"><input type="radio" name="rating" value="2" autocomplete="off"><span class="visually-hidden">2 de 5 estrelas</span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></label><label class="star"><input type="radio" name="rating" value="3" autocomplete="off"><span class="visually-hidden">3 de 5 estrelas</span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></label><label class="star"><input type="radio" name="rating" value="4" autocomplete="off"><span class="visually-hidden">4 de 5 estrelas</span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></label><label class="star"><input type="radio" name="rating" value="5" autocomplete="off" checked><span class="visually-hidden">5 de 5 estrelas</span><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></label></div></fieldset>
-          <fieldset class="pills js-only"><legend>O que mostrar na imagem</legend><label class="pill"><input type="radio" name="share" value="review" autocomplete="off" checked><span>Resenha</span></label><label class="pill"><input type="radio" name="share" value="session" autocomplete="off"><span>Sessão de leitura</span></label></fieldset>
-          <fieldset class="pills js-only"><legend>Fundo</legend><label class="pill"><input type="radio" name="paper" value="night" autocomplete="off" checked><span><i class="swatch swatch--night"></i>Noite</span></label><label class="pill"><input type="radio" name="paper" value="cream" autocomplete="off"><span><i class="swatch swatch--cream"></i>Creme</span></label><label class="pill"><input type="radio" name="paper" value="sand" autocomplete="off"><span><i class="swatch swatch--sand"></i>Areia</span></label></fieldset>
-          <div class="reactions">
-            <h3>Como foi essa leitura?</h3>
-            <p>Você também pode escolher reações na ficha do livro.</p>
-            <ul><li><span aria-hidden="true">😭</span> Chorei</li><li><span aria-hidden="true">🤯</span> Surtei</li><li><span aria-hidden="true">💘</span> Me apaixonei</li><li><span aria-hidden="true">🤌</span> Obra-prima</li></ul>
+    <section class="note" id="anotacoes" aria-labelledby="titulo-anotacoes">
+      <div class="wrap note__grid">
+        <div>
+          <p class="note__text">E se o Gato for o único que fala a verdade?</p>
+          <div class="note__about">
+            <h2 id="titulo-anotacoes">Guarde o que você pensou enquanto lia.</h2>
+            <p>Anote uma teoria, salve uma citação e use cores para encontrar tudo depois. O que tem spoiler pode ficar escondido.</p>
           </div>
         </div>
+        <figure class="notes">
+          <figcaption>Exemplo de anotações</figcaption>
+          <div class="notes__phone">
+            <p class="notes__title">Anotações</p>
+            <div class="notes__book">
+              <img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy">
+              <div><p><b>Alice no País das Maravilhas</b></p><p>Lewis Carroll</p></div>
+            </div>
+            <ul>
+              <li class="notes__item notes__item--lilac"><p class="notes__kind"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>Citação · Página&nbsp;64</p><p class="notes__text">“Aqui todo mundo é louco. Eu sou louco. Você é louca.”</p></li>
+              <li class="notes__item notes__item--pink"><p class="notes__kind"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Anotação · Página&nbsp;72</p><p class="notes__spoiler"><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg>Esta anotação contém spoilers.</p></li>
+              <li class="notes__item notes__item--blue"><p class="notes__kind"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Anotação · Página&nbsp;81</p><p class="notes__text">E se o Gato for o único que fala a verdade?</p><p class="notes__tag">Etiquetas: teorias</p></li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--lilac" id="metas" aria-labelledby="titulo-metas">
+      <div class="wrap">
+        <div class="goals__text">
+          <h2 id="titulo-metas">Defina uma meta para o dia e outra para o ano.</h2>
+          <p>Escolha páginas ou minutos por dia e quantos livros quer ler no ano. Você pode mudar a meta quando quiser ou ler sem meta.</p>
+        </div>
+        <figure class="goals" data-goals>
+          <p class="goals__line" role="status">Quero ler <b data-goal-day>20&nbsp;páginas</b> por&nbsp;dia e <b data-goal-year>12&nbsp;livros</b> no&nbsp;ano.</p>
+          <div class="goals__options js-only">
+          <fieldset class="pills">
+            <legend>Meta diária</legend>
+            <label class="pill"><input type="radio" name="goal-day" value="10 páginas" autocomplete="off"><span>10&nbsp;páginas</span></label>
+            <label class="pill"><input type="radio" name="goal-day" value="20 páginas" autocomplete="off" checked><span>20&nbsp;páginas</span></label>
+            <label class="pill"><input type="radio" name="goal-day" value="15 minutos" autocomplete="off"><span>15&nbsp;minutos</span></label>
+            <label class="pill"><input type="radio" name="goal-day" value="30 minutos" autocomplete="off"><span>30&nbsp;minutos</span></label>
+          </fieldset>
+          <fieldset class="pills">
+            <legend>Meta anual</legend>
+            <label class="pill"><input type="radio" name="goal-year" value="6 livros" autocomplete="off"><span>6&nbsp;livros</span></label>
+            <label class="pill"><input type="radio" name="goal-year" value="12 livros" autocomplete="off" checked><span>12&nbsp;livros</span></label>
+            <label class="pill"><input type="radio" name="goal-year" value="24 livros" autocomplete="off"><span>24&nbsp;livros</span></label>
+          </fieldset>
+          </div>
+          <figcaption>Exemplo de metas</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="sequencia" aria-labelledby="titulo-sequencia">
+      <div class="wrap streak">
+        <div class="streak__text">
+          <h2 id="titulo-sequencia">Todo leitor merece uma pausa.</h2>
+          <div class="streak__rules">
+            <p>Você pode ficar até 3&nbsp;dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem.</p>
+            <p>Ao registrar uma nova leitura, você recupera suas 3&nbsp;pausas. No quarto dia seguido sem ler, sua sequência é encerrada.</p>
+          </div>
+        </div>
+        <figure class="streak__demo">
+          <p class="streak__count" role="status"><b data-streak>14</b> dias seguidos de leitura</p>
+          <ul class="week" aria-label="Dias de leitura desta semana">
+            <li class="day day--read"><span aria-hidden="true">Seg</span><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Segunda, leitura registrada</span></li>
+            <li class="day day--read"><span aria-hidden="true">Ter</span><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Terça, leitura registrada</span></li>
+            <li class="day day--rest"><span aria-hidden="true">Qua</span><i><svg class="icon" aria-hidden="true"><use href="#i-coffee"/></svg></i><span class="visually-hidden">Quarta, descanso</span></li>
+            <li class="day day--read"><span aria-hidden="true">Qui</span><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Quinta, leitura registrada</span></li>
+            <li class="day day--read"><span aria-hidden="true">Sex</span><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Sexta, leitura registrada</span></li>
+            <li class="day day--read"><span aria-hidden="true">Sáb</span><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Sábado, leitura registrada</span></li>
+            <li class="day day--today" data-today><span aria-hidden="true">Dom</span><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Domingo, hoje, sem registro</span></li>
+          </ul>
+          <button class="button button--quiet" type="button" data-record hidden>Registrar leitura de hoje</button>
+          <figcaption>Exemplo de sequência</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--night" id="ler-junto" aria-labelledby="titulo-junto">
+      <div class="wrap duo">
+        <div class="duo__text">
+          <h2 id="titulo-junto">Leia com alguém, sem receber spoiler.</h2>
+          <p>Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina.</p>
+        </div>
+        <figure class="duo__demo">
+          <div class="path is-finished" data-path>
+            <p class="path__who path__who--nina"><b>Nina</b> <span>terminou o capítulo&nbsp;5</span></p>
+            <ol class="path__chapters" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li></ol>
+            <p class="path__who path__who--you"><b>Você</b> <span data-chapter>terminou o capítulo&nbsp;5</span></p>
+          </div>
+          <div class="duo__comment" role="status">
+            <p class="duo__hidden" data-hidden hidden><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg> 1 comentário no capítulo 5</p>
+            <blockquote data-comment><p>Ele criou a criatura e fugiu!</p><footer>Nina, no capítulo&nbsp;5</footer></blockquote>
+          </div>
+          <button class="button button--light" type="button" data-finish hidden>Terminei o capítulo 5</button>
+          <figcaption>Exemplo de leitura em dupla</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="avaliacao" aria-labelledby="titulo-avaliacao">
+      <div class="wrap review">
+        <div>
+          <h2 id="titulo-avaliacao">Avalie o livro e escreva sua resenha.</h2>
+          <p>Dê até 5&nbsp;estrelas, com meia estrela se quiser, e conte o que achou.</p>
+        </div>
+        <figure>
+          <fieldset class="rating" data-rating>
+            <legend>Sua avaliação</legend>
+            <div><label><input type="radio" name="rating" value="1" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">1 de 5 estrelas</span></label><label><input type="radio" name="rating" value="2" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">2 de 5 estrelas</span></label><label><input type="radio" name="rating" value="3" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">3 de 5 estrelas</span></label><label><input type="radio" name="rating" value="4" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">4 de 5 estrelas</span></label><label><input type="radio" name="rating" value="5" autocomplete="off" checked><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">5 de 5 estrelas</span></label></div>
+          </fieldset>
+          <blockquote class="review__text"><p>Comecei com medo da criatura e terminei com pena dela.</p></blockquote>
+          <figcaption>Exemplo de resenha</figcaption>
+        </figure>
+        <div class="review__reactions">
+          <h3>Como foi essa leitura?</h3>
+          <p>Você também pode escolher reações na ficha do livro.</p>
+          <ul class="reactions" aria-label="Exemplos de reações">
+            <li><span aria-hidden="true">😭</span> Chorei</li>
+            <li><span aria-hidden="true">🤯</span> Surtei</li>
+            <li><span aria-hidden="true">💘</span> Me apaixonei</li>
+            <li><span aria-hidden="true">🤌</span> Obra-prima</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--lilac" id="stories" aria-labelledby="titulo-stories">
+      <div class="wrap stories">
         <figure class="story">
           <div class="story__art">
-            <p class="brand" translate="no">Letrum</p>
+            <p class="story__brand" translate="no">Letrum</p>
             <img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy">
             <p class="story__title">Drácula</p>
             <p class="story__author">Bram Stoker</p>
-            <div class="story__review">
-              <p class="stars" role="img" data-stars aria-label="5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
-              <p class="story__text">Li de luz acesa e dormi com a janela fechada.</p>
-            </div>
             <div class="story__session">
-              <p>Li 25&nbsp;min 10&nbsp;s nesta sessão</p>
-              <div class="story__box"><p><span>Onde parei</span><span>40%</span></p><i class="track" aria-hidden="true"><i style="width:40%"></i></i><p><span><b>Página&nbsp;168</b> de 420</span></p></div>
+              <p class="story__time">Li 25&nbsp;min 10&nbsp;s nesta sessão</p>
+              <div class="story__card">
+                <p><span>Onde parei</span> <span>40%</span></p>
+                <div class="story__track" aria-hidden="true"><span></span></div>
+                <p><span><b>Página&nbsp;168</b> de 420</span></p>
+              </div>
+            </div>
+            <div class="story__review">
+              <p class="stars" role="img" aria-label="5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
+              <p class="story__text">Li de luz acesa e dormi com a janela fechada.</p>
             </div>
           </div>
           <figcaption>Exemplo de imagem para compartilhar</figcaption>
         </figure>
+        <div class="stories__text">
+          <h2 id="titulo-stories">Compartilhe sua leitura nas redes sociais.</h2>
+          <p>O Letrum cria a imagem com a capa do livro. Você escolhe o que mostrar, publica nos stories ou salva na galeria.</p>
+          <fieldset class="pills">
+            <legend>Escolha o que mostrar</legend>
+            <label class="pill"><input type="radio" name="share" value="session" autocomplete="off" checked><span>Sessão de leitura</span></label>
+            <label class="pill"><input type="radio" name="share" value="review" autocomplete="off"><span>Resenha</span></label>
+          </fieldset>
+          <fieldset class="pills">
+            <legend>Escolha o fundo</legend>
+            <label class="pill"><input type="radio" name="story" value="cream" autocomplete="off" checked><span><i class="swatch swatch--cream"></i>Creme</span></label>
+            <label class="pill"><input type="radio" name="story" value="night" autocomplete="off"><span><i class="swatch swatch--night"></i>Noite</span></label>
+            <label class="pill"><input type="radio" name="story" value="sand" autocomplete="off"><span><i class="swatch swatch--sand"></i>Areia</span></label>
+          </fieldset>
+        </div>
       </div>
     </section>
 
-    <section class="open library" id="biblioteca" aria-labelledby="titulo-biblioteca">
-      <div class="wrap">
-        <h2 id="titulo-biblioteca">Saiba o que já leu e com quem está cada livro.</h2>
+    <section class="section" id="biblioteca" aria-labelledby="titulo-biblioteca">
+      <div class="wrap" data-switch>
+        <div class="library__text">
+          <h2 id="titulo-biblioteca">Encontre todos os seus livros na Biblioteca.</h2>
+          <p>Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano.</p>
+        </div>
         <figure>
-          <ul class="shelf">
-          <li><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Frankenstein</p><p>Lendo, página&nbsp;84 de 240</p></div></li>
-          <li><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Drácula</p><p>Lido 2 vezes</p></div></li>
-          <li><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Alice no País das Maravilhas</p><p>Favorito</p></div></li>
-          <li><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Orgulho e preconceito</p><p>Emprestado para Lia</p></div></li>
-          <li><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Um estudo em vermelho</p><p>Lido, 4 estrelas</p></div></li>
-          </ul>
-          <figcaption>Exemplo de Biblioteca</figcaption>
+          <fieldset class="pills js-only">
+            <legend>Filtrar a estante de exemplo</legend>
+            <label class="pill"><input type="radio" name="shelf" value="reading" autocomplete="off"><span>Lendo</span></label>
+            <label class="pill"><input type="radio" name="shelf" value="read" autocomplete="off" checked><span>Lidos</span></label>
+            <label class="pill"><input type="radio" name="shelf" value="favorites" autocomplete="off"><span>Favoritos</span></label>
+          </fieldset>
+          <div class="panels" data-panels>
+            <div class="panel" data-panel="reading">
+              <h3>Lendo</h3>
+              <ul class="shelf">
+                <li><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Um estudo em vermelho</p><p>Página&nbsp;27 de 180 ·&nbsp;15%</p></div></li>
+              </ul>
+            </div>
+            <div class="panel is-active" data-panel="read">
+              <h3>Lidos</h3>
+              <ul class="shelf">
+                <li><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Frankenstein</p><p>Concluído hoje</p></div></li>
+                <li><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Drácula</p><p>1&nbsp;releitura concluída</p></div></li>
+                <li><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Alice no País das Maravilhas</p></div></li>
+                <li><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Orgulho e preconceito</p><p>Emprestado para Lia</p></div></li>
+              </ul>
+            </div>
+            <div class="panel" data-panel="favorites">
+              <h3>Favoritos</h3>
+              <ul class="shelf">
+                <li><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Frankenstein</p><p>Concluído hoje</p></div></li>
+                <li><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Drácula</p><p>1&nbsp;releitura concluída</p></div></li>
+              </ul>
+            </div>
+          </div>
+          <p class="goal"><b>4 de 12 livros</b> concluídos no ano</p>
+          <figcaption>Exemplo de estante</figcaption>
         </figure>
-        <dl class="facts">
+      </div>
+    </section>
+
+    <section class="section section--soft" aria-labelledby="titulo-mais">
+      <div class="wrap extras">
+        <h2 id="titulo-mais">O que mais você pode fazer</h2>
+        <dl>
+          <div><dt>Registre suas releituras</dt><dd>Leia de novo sem perder as sessões e a avaliação da primeira vez.</dd></div>
+          <div><dt>Controle os empréstimos</dt><dd>Anote com quem está seu livro, ou de quem você pegou, e a data de devolução.</dd></div>
           <div><dt>Traga seus livros do Goodreads</dt><dd>Importe sua estante com as notas e as resenhas.</dd></div>
           <div><dt>Adicione pelo código de barras</dt><dd>Aponte a câmera para o código e encontre o livro sem digitar.</dd></div>
-          <div><dt>Controle os empréstimos</dt><dd>Anote com quem está seu livro, ou de quem você pegou, e a data de devolução.</dd></div>
-          <div><dt>Registre suas releituras</dt><dd>Leia de novo sem perder as sessões e a avaliação da primeira vez.</dd></div>
-          <div><dt>Encontre rápido</dt><dd>Filtre por Lendo, Lidos e Favoritos.</dd></div>
+          <div><dt>Consulte o dicionário</dt><dd>Procure uma palavra sem sair da leitura. Precisa de internet.</dd></div>
+          <div><dt>Traduza um trecho</dt><dd>Digite a frase e veja a tradução. No primeiro uso, o celular pode baixar os idiomas.</dd></div>
+          <div><dt>Leia com som ambiente</dt><dd>Escolha entre lareira, chuva, natureza, lo-&NoBreak;fi, jazz e piano.</dd></div>
           <div><dt>Veja sua retrospectiva</dt><dd>Relembre o que você leu no mês e no ano.</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="open" id="duvidas" aria-labelledby="titulo-duvidas">
+    <section class="section section--soft" id="duvidas" aria-labelledby="titulo-duvidas">
       <div class="wrap faq">
         <h2 id="titulo-duvidas">Dúvidas frequentes</h2>
         <details>
@@ -338,18 +450,20 @@
       </div>
     </section>
 
-    <section class="panel closing" aria-labelledby="titulo-fim">
-      <div class="closing__text">
-        <h2 id="titulo-fim">Comece pelo livro que está do seu lado.</h2>
-        <!-- if:preview -->
-        <p>O app para Android está em preparação.</p>
-        <!-- endif:preview -->
-        <!-- if:store -->
-        <p>Baixe o Letrum para Android e marque a página em que parou.</p>
-        <a class="button button--light" href="{{storeUrl}}">Ver na Google Play</a>
-        <!-- endif:store -->
+    <section class="closing" aria-labelledby="titulo-fim">
+      <div class="wrap closing__row">
+        <div>
+          <h2 id="titulo-fim">Qual livro você vai abrir hoje?</h2>
+          <!-- if:preview -->
+          <p>O app para Android está em preparação.</p>
+          <!-- endif:preview -->
+          <!-- if:store -->
+          <p>Baixe o Letrum para Android e marque a página em que parou.</p>
+          <a class="button" href="{{storeUrl}}">Ver na Google Play</a>
+          <!-- endif:store -->
+        </div>
+        <div class="closing__books" aria-hidden="true"><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"></div>
       </div>
-      <div class="closing__books" aria-hidden="true"><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"></div>
     </section>
   </main>
 

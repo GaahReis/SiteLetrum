@@ -96,7 +96,7 @@ for (const state of Object.keys(states)) {
 
     test('controles visíveis têm ao menos 44 px de altura', async () => {
       const page = await open(state, { width: 360 });
-      const small = await page.$$eval('a, button, summary, .pill, .pick, .star, input[type=range]', (items) =>
+      const small = await page.$$eval('a, button, summary, .pill', (items) =>
         items
           .map((item) => [item.textContent.trim(), item.getBoundingClientRect().height])
           .filter(([, height]) => height > 0 && height < 44),
@@ -161,34 +161,27 @@ test('menu: abre, fecha ao escolher e devolve o foco com Esc', async () => {
   await page.context().close();
 });
 
-test('abertura: a escolha do livro muda a página em que a leitura parou', async () => {
-  const page = await open('preview', { width: 390 });
-  const marks = () => page.locator('.mark:visible').allTextContents();
-  assert.deepEqual(await marks(), ['FrankensteinVocê parou na página\u00a084 de 240']);
-  await page.getByRole('radio', { name: 'Frankenstein' }).focus();
-  await page.keyboard.press('ArrowRight');
-  assert.deepEqual(await marks(), ['Alice no País das MaravilhasVocê parou na página\u00a064 de 144']);
-  await page.reload();
-  assert.equal(await page.getByRole('radio', { name: 'Frankenstein' }).isChecked(), true);
-  await page.context().close();
-});
-
-test('hábito: os minutos por dia mudam a frase e a estante', async () => {
+test('modos: teclado troca o exemplo, mantém o foco e recarregar volta a Tempo', async () => {
   const page = await open('preview');
-  const title = page.locator('#titulo-habito');
-  const spines = () => page.locator('.habit__shelf i:not(.is-off)').count();
-  assert.equal(await title.textContent(), '15\u00a0minutos por dia podem virar 11\u00a0livros em um ano.');
-  assert.equal(await spines(), 11);
-  const slider = page.getByRole('slider');
-  await slider.focus();
-  await page.keyboard.press('End');
-  assert.equal(await title.textContent(), '60\u00a0minutos por dia podem virar 46\u00a0livros em um ano.');
-  assert.equal(await spines(), 46);
-  assert.equal(await slider.getAttribute('aria-valuetext'), '60 minutos por dia, cerca de 46 livros em um ano');
+  const visible = () => page.locator('.mode__text:visible').allTextContents();
+  assert.match((await visible()).join(), /^Escolha quantos minutos/);
+  await page.getByRole('radio', { name: 'Tempo' }).focus();
+  await page.keyboard.press('ArrowDown');
+  await page.waitForTimeout(250);
+  assert.deepEqual(await visible(), ['Leia por 25\u00a0minutos e descanse por\u00a05. É só ligar o Pomodoro no modo Tempo.']);
+  await page.keyboard.press('ArrowDown');
+  await page.waitForTimeout(250);
+  assert.deepEqual(await visible(), ['Escolha quantas páginas quer ler e veja em qual vai parar.']);
+  assert.equal(await page.evaluate(() => document.activeElement.value), 'pages');
+  await page.getByRole('radio', { name: 'Despertador' }).check();
+  await page.waitForTimeout(250);
+  assert.deepEqual(await visible(), ['Escolha a hora de parar e leia sem olhar o relógio.']);
+  await page.reload();
+  assert.equal(await page.getByRole('radio', { name: 'Tempo' }).isChecked(), true);
   await page.context().close();
 });
 
-test('exemplos: cronômetro, ferramentas, sequência, spoiler, dupla e imagem respondem', async () => {
+test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', async () => {
   const page = await open('preview', { width: 390 });
   const button = (name) => page.getByRole('button', { name });
   await button('Iniciar leitura').click();
@@ -196,16 +189,14 @@ test('exemplos: cronômetro, ferramentas, sequência, spoiler, dupla e imagem re
   await button('Pausar').click();
   assert.equal(await button('Retomar').count(), 1);
 
-  const meaning = page.getByText('Triste e sombrio, a ponto de dar medo.');
   await button('Dicionário').click();
-  assert.equal(await meaning.isVisible(), true);
+  const [ground, ink] = await button('Dicionário').evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
+  assert.deepEqual([ground, ink], ['rgb(77, 43, 163)', 'rgb(255, 255, 255)'], 'ícone aberto legível com o mouse em cima');
+  assert.equal(await page.getByText('Triste e sombrio, a ponto de dar medo.').isVisible(), true);
   assert.equal(await page.locator('[data-clock]').isVisible(), false);
-  await page.waitForTimeout(200);
-  const colors = await button('Dicionário').evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
-  assert.deepEqual(colors, ['rgb(255, 255, 255)', 'rgb(42, 27, 46)'], 'ferramenta aberta legível com o mouse em cima');
   await button('Tradutor').click();
-  assert.equal(await page.getByText('Escute os filhos da noite. Que música eles fazem!').isVisible(), true);
-  assert.equal(await meaning.isVisible(), false);
+  assert.equal(await page.getByText('Cuidado: não tenho medo de nada, e por isso sou poderoso.').isVisible(), true);
+  assert.equal(await page.getByText('Triste e sombrio, a ponto de dar medo.').isVisible(), false);
   await button('Som ambiente').click();
   assert.equal(await page.getByText('O som pausa junto com o cronômetro.').isVisible(), true);
   await button('Som ambiente').click();
@@ -216,28 +207,30 @@ test('exemplos: cronômetro, ferramentas, sequência, spoiler, dupla e imagem re
   await button('Desfazer').click();
   assert.equal(await page.locator('[data-streak]').textContent(), '14');
 
-  const spoiler = page.getByText('O bebê virou um porco e ninguém estranhou!');
-  assert.equal(await spoiler.isVisible(), false);
-  await button('Ver conteúdo com spoiler').click();
-  assert.equal(await spoiler.isVisible(), true);
-  assert.equal(await spoiler.evaluate((el) => el === document.activeElement), true);
+  const background = () => page.locator('.story__art').evaluate((el) => getComputedStyle(el).backgroundColor);
+  const cream = await background();
+  await page.getByRole('radio', { name: 'Noite' }).check();
+  await page.waitForTimeout(300);
+  assert.notEqual(await background(), cream);
 
-  const comment = page.getByText('Eu não esperava esse pedido!');
-  assert.equal(await comment.isVisible(), false);
-  await button('Terminei o capítulo 34').click();
-  assert.equal(await comment.isVisible(), true);
+  await page.getByRole('radio', { name: '15 minutos' }).check();
+  await page.getByRole('radio', { name: '24 livros' }).check();
+  assert.equal(await page.locator('.goals__line').textContent(), 'Quero ler 15\u00a0minutos por\u00a0dia e 24\u00a0livros no\u00a0ano.');
 
   await page.getByRole('radio', { name: '3 de 5 estrelas' }).check();
-  assert.equal(await page.getByRole('img', { name: '3 de 5 estrelas' }).count(), 1);
-  assert.equal(await page.locator('.stars .is-off').count(), 2);
-  const background = () => page.locator('.story__art').evaluate((el) => getComputedStyle(el).backgroundColor);
-  const night = await background();
-  await page.getByRole('radio', { name: 'Creme' }).check();
-  await page.waitForTimeout(400);
-  assert.notEqual(await background(), night);
-  await page.getByRole('radio', { name: 'Sessão de leitura' }).check();
   assert.equal(await page.getByText('Onde parei').isVisible(), true);
-  assert.equal(await page.getByText('Li de luz acesa e dormi com a janela fechada.').isVisible(), false);
+  await page.getByRole('radio', { name: 'Resenha' }).check();
+  assert.equal(await page.getByText('Onde parei').isVisible(), false);
+  assert.equal(await page.getByRole('img', { name: '5 de 5 estrelas' }).count(), 1);
+  assert.equal(await page.getByText('Li de luz acesa e dormi com a janela fechada.').isVisible(), true);
+
+  const comment = page.getByText('Ele criou a criatura e fugiu!');
+  assert.equal(await comment.isVisible(), false);
+  await button('Terminei o capítulo 5').click();
+  assert.equal(await comment.isVisible(), true);
+
+  await page.getByRole('radio', { name: 'Lendo' }).check();
+  await page.locator('.shelf__title', { hasText: 'Um estudo em vermelho' }).waitFor({ state: 'visible' });
   assert.deepEqual(page.problems, []);
   await page.context().close();
 });
@@ -251,20 +244,15 @@ test('teclado: o primeiro Tab leva ao atalho de conteúdo', async () => {
   await page.context().close();
 });
 
-test('sem JavaScript: menu, exemplos completos e respostas disponíveis', async () => {
+test('sem JavaScript: menu, cinco exemplos e respostas disponíveis', async () => {
   for (const width of [320, 1440]) {
     const page = await open('preview', { width, javaScriptEnabled: false });
     assert.equal(await page.locator('.menu a:visible').count(), 6);
-    assert.equal(await page.locator('.habit__shelf i').count(), 11);
-    for (const text of ['O bebê virou um porco e ninguém estranhou!', 'Eu não esperava esse pedido!']) {
-      assert.equal(await page.getByText(text).isVisible(), true);
-    }
+    assert.equal(await page.locator('.mode__text:visible').count(), 5);
     assert.equal(await page.locator('.pills.js-only').first().isVisible(), false);
     assert.equal(await page.locator('.menu-button').isVisible(), false);
     await page.locator('summary').first().click();
     assert.equal(await page.locator('details p').first().isVisible(), true);
-    await page.getByRole('radio', { name: 'Drácula' }).check();
-    assert.equal(await page.locator('.mark--dracula').isVisible(), true);
     await page.context().close();
   }
 });
@@ -297,7 +285,7 @@ test('voltar ao início leva ao topo', async () => {
 
 test('movimento reduzido desliga as transições', async () => {
   const page = await open('preview', { reducedMotion: 'reduce' });
-  assert.equal(await page.locator('.hero').evaluate((el) => getComputedStyle(el).transitionDuration), '0s');
+  assert.equal(await page.locator('.panel').first().evaluate((el) => getComputedStyle(el).transitionDuration), '0s');
   await page.context().close();
 });
 

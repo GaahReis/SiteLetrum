@@ -1,54 +1,52 @@
 # Design
 
-> **Resumo:** cada seção de destaque é um painel com as cores e o desenho de um livro. A fita marcadora é o elemento que se repete: mostra a página em que a pessoa parou, os dias de leitura e o capítulo de cada leitor. Os ícones e as fontes são os do app. Sem mascotes por enquanto.
+> **Resumo:** uma cor chapada por momento, números e frases grandes no lugar de cartões e um livro que atravessa a página. O lilás é a cor da marca no site. Os ícones e as fontes são os do app. Sem mascotes por enquanto.
 
 ```mermaid
 flowchart LR
-  A["Lilás<br/>os cinco livros"] --> B["Branco<br/>frases e hábito"] --> C["Lilás claro<br/>sequência"]
-  C --> D["Noite<br/>Drácula"] --> E["Azul-claro<br/>Alice"] --> F["Terracota<br/>Orgulho e preconceito"]
-  F --> G["Branco<br/>avaliação, Biblioteca e dúvidas"] --> H["Roxo<br/>fechamento"]
+  A["Lilás<br/>telefone"] --> B["Branco<br/>modos"] --> C["Lilás claro<br/>anotação"] --> M["Lilás<br/>metas"] --> D["Branco<br/>sequência"]
+  D --> E["Noite<br/>dupla"] --> R["Branco<br/>avaliação"] --> F["Lilás<br/>stories"] --> G["Branco<br/>estante"] --> H["Cinza claro<br/>recursos e dúvidas"] --> I["Lilás<br/>fechamento"]
 ```
 
 ## Cores
 
-| Token ou seção | Valor | Uso |
+| Token | Valor | Uso |
 |---|---|---|
-| `--paper`, `--soft` | `#FFFFFF`, `#F6F4FA` | Página e toque nos controles |
-| `--lilac` | `#D8CBF6` | Abertura |
-| `--mist` | `#EFEAFB` | Sequência |
-| `--ink`, `--ink-soft` | `#26222E`, `#5B5666` | Texto, texto de apoio e estante |
-| `--violet`, `--violet-deep` | `#6741C4`, `#4D2BA3` | Botões, fitas, links, foco e fechamento |
-| `--violet-tint` | `#E4DBF8` | Trilho e descanso |
+| `--paper`, `--soft` | `#FFFFFF`, `#F6F4FA` | Fundos neutros |
+| `--lilac` | `#D8CBF6` | Abertura, stories e fechamento |
+| `--mist` | `#EFEAFB` | Fundo de Anotações |
+| `--butter` | `#F9DC6B` | Só o marcador da dupla. Nunca fundo de seção: o dono não gostou |
+| `--night` | `#2A2140` | Leitura em dupla |
+| `--ink`, `--ink-soft` | `#26222E`, `#5B5666` | Texto e texto de apoio |
+| `--violet`, `--violet-deep` | `#6741C4`, `#4D2BA3` | Botões, progresso, links e foco |
+| `--violet-tint` | `#E4DBF8` | Trilho, descanso e botão secundário |
 | `--line-strong` | `#8B8598` | Contorno de controles |
-| Drácula | `#2A1B2E` | Painel da leitura |
-| Alice | `#C4E2E9` | Painel das anotações |
-| Orgulho e preconceito | `#B0452A` | Painel de Ler junto |
 
-Na abertura, o fundo acompanha o livro escolhido. Amarelo só dentro dos desenhos, nunca como fundo de seção: o dono não gostou. Os três fundos da imagem para compartilhar repetem os do app. Sem gradiente nem brilho. Cor nova precisa de medição de contraste e de aprovação.
+Texto branco no botão tem mais de 4,5:1. Os três fundos do story repetem os do app: Creme, Noite e Areia. Sem gradiente, brilho ou sombra colorida. Cor nova precisa de medição de contraste e de aprovação.
 
 ## Tipografia
 
-- **Literata:** títulos. O itálico é a voz de quem lê: frases, comentário e resenha. Reserva: Georgia.
+- **Literata:** títulos e texto das anotações. Reserva: Georgia.
 - **Inter:** corpo, menu e controles. Reserva: `system-ui`.
 - As fontes ficam no próprio site, em WOFF2, sem chamada ao Google Fonts.
 
 | Papel | Tamanho | Entrelinha |
 |---|---|---|
-| H1 | 46 a 100 px | 0,98 |
-| Título do hábito e do fechamento | 38 a 96 px | 1 a 1,04 |
-| H2 dos painéis | 36 a 68 px | 1,04 |
-| Frase de quem lê | 26 a 46 px | 1,12 |
+| H1 | 42 a 84 px | 1,03 |
+| Frase da anotação | 44 a 116 px | 1,02 |
+| Número do modo | 80 a 208 px | 1 |
+| H2 | 32 a 52 px | 1,1 |
 | Corpo | 17 a 19 px | 1,55 |
 
 Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres por linha, em média.
 
 ## Layout
 
-- **Seção aberta** (`.open`): direto na página, até 1280 px. **Painel** (`.panel`): cantos arredondados, quase toda a largura da tela, até 1600 px.
-- **Um elemento domina cada seção:** os livros, as frases, a estante que enche, as fitas, o castelo, o coelho, o pavão e a imagem para compartilhar.
-- **O controle fica junto do resultado que ele muda.** No celular, o telefone vem antes das ferramentas, para a resposta aparecer logo acima do toque.
-- **As cenas saem das capas.** São decorativas (`alt=""`) e nunca ficam atrás de texto.
-- **Entre seções abertas:** 72 a 136 px.
+- **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
+- **Cada seção tem uma forma própria:** telefone, número gigante, frase com a tela do app, frase que muda com as metas, semana, linha de capítulos, estrelas grandes, imagem do story e estante. Não repita texto e cartão lado a lado em sequência.
+- **Um elemento domina cada seção.** O controle fica junto do resultado que ele muda.
+- **No celular:** título, texto e ação vêm antes do telefone. As opções do story ficam logo acima da imagem.
+- **Entre seções:** 72 a 136 px.
 
 ## Componentes
 
@@ -57,19 +55,17 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Resposta ao toque:** todo controle muda ao ser pressionado.
 - **Aviso falado:** contagem, comentário e exemplo que mudam sozinhos são anunciados ao leitor de tela.
 - **Alvo de toque:** 44 por 44 px ou mais.
-- **Foco:** contorno de 3 px com afastamento de 3 px, branco nos painéis escuros.
+- **Foco:** contorno de 3 px com afastamento de 3 px, visível nos dois fundos.
 - **Dúvidas:** `details` e `summary` independentes.
 - **Menu estreito:** botão "Menu" com estado expandido. Fecha ao escolher um link. Esc fecha e devolve o foco ao botão.
 - **Ícones:** só os desenhos próprios do Letrum.
-- **Telefone:** só na seção Leitura, para o site não virar cópia do app. O botão de iniciar funciona, e a ferramenta aberta cobre o anel sem mudar a altura.
-- **Fita:** retângulo com corte em V na ponta. Roxa para a pessoa que lê, creme para a outra.
-- **Livro da abertura:** opção nativa com a capa como rótulo. As setas do teclado trocam o livro.
+- **Telefone:** reto, sombra neutra e nada encostado nele. É uma composição marcada como "Exemplo de leitura", e o botão de iniciar e as três ferramentas do topo funcionam. A ferramenta aberta cobre o anel sem mudar a altura do telefone.
 - **Captura do app:** na moldura do telefone, cortada pelo fim da seção e com legenda. Pode ser recortada, nunca retocada. Use uma só por seção, para o site não virar cópia do app.
 - **Rótulo de seção:** não use etiqueta acima do título. O título já apresenta a seção.
 
 ## Movimento
 
-O movimento responde a uma escolha ou à rolagem de quem lê. Escolhas levam até 420 ms, sem mola. Na rolagem, só o coelho sobe e a cauda do pavão abre, em CSS e onde o navegador aceita. Tudo é desligado com `prefers-reduced-motion`. Sem avanço automático.
+O movimento só responde a uma escolha: cor, opacidade e deslocamento de até 260 ms, sem mola. Tudo é desligado com `prefers-reduced-motion`. Sem rolagem controlada por script, avanço automático ou animação na abertura.
 
 ## Imagens
 

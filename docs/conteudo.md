@@ -1,16 +1,14 @@
 # Conteúdo
 
-> **Resumo:** cada seção responde a uma necessidade de quem lê. A pessoa se reconhece numa frase, vê a resposta funcionando e chega ao fim com vontade de baixar o app.
+> **Resumo:** a página convida a abrir o livro e continuar de onde parou. A leitura de "Frankenstein" atravessa a página: começa na 84, é comentada em dupla, ganha resenha e termina na estante. As anotações são de "Alice no País das Maravilhas", e a imagem para compartilhar é de "Drácula".
 
 ```mermaid
 flowchart LR
-  A["Abertura<br/>em que página parei"] --> N["Necessidades<br/>seis frases de quem lê"]
-  N --> H["Hábito<br/>minutos viram livros"] --> S["Sequência<br/>e pausas"]
-  S --> L["Leitura<br/>dúvida sem sair do livro"] --> O["Anotações<br/>frase, página e ideia"]
-  O --> J["Ler junto<br/>sem spoiler"] --> R["Avaliação<br/>resenha e imagem"] --> B["Biblioteca<br/>lidos e emprestados"] --> D["Dúvidas"] --> F["Fechamento"]
+  A["Abertura<br/>página 84"] --> B["Modos<br/>até a página 96"] --> C["Anotação<br/>página 81"] --> M["Metas<br/>dia e ano"] --> D["Sequência<br/>14 dias"]
+  D --> E["Ler junto<br/>capítulo 5"] --> R["Avaliação<br/>estrelas e resenha"] --> F["Stories<br/>sessão ou resenha"] --> G["Biblioteca<br/>em Lidos"] --> H["Recursos e dúvidas"] --> I["Fechamento"]
 ```
 
-Cada seção de destaque é o mundo de um livro. Os livros são famosos no mundo todo e estão em domínio público no Brasil: o prazo é de 70 anos a partir de 1º de janeiro do ano seguinte à morte do autor ([Lei 9.610, art. 41](https://legis.senado.leg.br/norma/551486/publicacao/15716667)).
+O livro de exemplo é **"Frankenstein"**, de Mary Shelley. Os livros da página são famosos no mundo todo e estão em domínio público no Brasil: o prazo é de 70 anos a partir de 1º de janeiro do ano seguinte à morte do autor ([Lei 9.610, art. 41](https://legis.senado.leg.br/norma/551486/publicacao/15716667)).
 
 | Livro | Autor | Morte |
 |---|---|---|
@@ -21,42 +19,32 @@ Cada seção de destaque é o mundo de um livro. Os livros são famosos no mundo
 | Um estudo em vermelho | Arthur Conan Doyle | 1930 |
 
 - **Capas:** desenhos próprios. A capa de uma edição atual e a imagem dos filmes podem ter direitos. A criatura de Frankenstein segue a descrição do livro (pele amarelada, cabelo preto e comprido), não a maquiagem do cinema, com cabeça reta e parafusos.
-- **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "We're all mad here. I'm mad. You're mad." é do [capítulo 6 de Alice](https://etc.usf.edu/lit2go/1/alices-adventures-in-wonderland/16/chapter-vi-pig-and-pepper), o mesmo em que o bebê vira um porco. "Listen to them, the children of the night. What music they make!" é do [capítulo 2 de Drácula](https://etc.usf.edu/lit2go/194/dracula/4116/chapter-2/).
-- **Páginas:** de edições de exemplo.
+- **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "We're all mad here. I'm mad. You're mad." é do [capítulo 6 de Alice](https://etc.usf.edu/lit2go/1/alices-adventures-in-wonderland/16/chapter-vi-pig-and-pepper). "Beware, for I am fearless and therefore powerful." é do [capítulo 20 de Frankenstein](https://etc.usf.edu/lit2go/128/frankenstein-or-the-modern-prometheus/2310/chapter-20).
+- **Páginas:** de edições de exemplo: "Frankenstein" com 240 páginas e "Drácula" com 420.
 - **Leitores:** as anotações, a resenha e o comentário são fictícios.
 
 ## Seções
 
-| Seção | Âncora | Título | Necessidade |
+| Seção | Âncora | Título | Texto |
 |---|---|---|---|
-| Abertura | `#inicio` | Leia mais e lembre do que leu. | Entender o que o app faz e retomar um livro |
-| Necessidades | `#necessidades` | Se você já pensou uma destas frases, o Letrum pode ajudar. | Reconhecer o próprio problema |
-| Hábito | `#habito` | 15 minutos por dia podem virar 11 livros em um ano. | Achar tempo para ler |
-| Sequência | sem âncora | Todo leitor merece uma pausa. | Manter o hábito sem culpa |
-| Leitura | `#leitura` | Tire a dúvida sem sair da leitura. | Não se perder no celular |
-| Anotações | `#anotacoes` | Guarde a frase, a página e o que você pensou. | Lembrar do que leu |
-| Ler junto | `#ler-junto` | Leia com outra pessoa sem levar spoiler. | Conversar sobre o livro |
-| Avaliação | `#avaliacao` | Terminou? Conte o que achou. | Dar opinião e compartilhar |
-| Biblioteca | `#biblioteca` | Saiba o que já leu e com quem está cada livro. | Organizar a estante |
-| Dúvidas | `#duvidas` | Dúvidas frequentes | Tirar as últimas dúvidas |
-| Fechamento | sem âncora | Comece pelo livro que está do seu lado. | Muda com o estado de publicação |
+| Abertura | `#inicio` | Abra o livro e continue de onde parou. | O Letrum é um app que guarda sua página, marca seu tempo de leitura e reúne suas anotações sobre cada livro. |
+| Modos | `#como-funciona` | Leia do jeito que couber no seu dia. | Escolha um tempo, um número de páginas ou uma hora para parar. Se preferir, só comece a ler. |
+| Anotações | `#anotacoes` | Guarde o que você pensou enquanto lia. | Anote uma teoria, salve uma citação e use cores para encontrar tudo depois. O que tem spoiler pode ficar escondido. |
+| Metas | `#metas` | Defina uma meta para o dia e outra para o ano. | Escolha páginas ou minutos por dia e quantos livros quer ler no ano. Você pode mudar a meta quando quiser ou ler sem meta. |
+| Sequência | `#sequencia` | Todo leitor merece uma pausa. | Você pode ficar até 3 dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem. Ao registrar uma nova leitura, você recupera suas 3 pausas. No quarto dia seguido sem ler, sua sequência é encerrada. |
+| Ler junto | `#ler-junto` | Leia com alguém, sem receber spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina. |
+| Avaliação | `#avaliacao` | Avalie o livro e escreva sua resenha. | Dê até 5 estrelas, com meia estrela se quiser, e conte o que achou. |
+| Stories | `#stories` | Compartilhe sua leitura nas redes sociais. | O Letrum cria a imagem com a capa do livro. Você escolhe o que mostrar, publica nos stories ou salva na galeria. |
+| Biblioteca | `#biblioteca` | Encontre todos os seus livros na Biblioteca. | Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano. |
+| Outros recursos | sem âncora | O que mais você pode fazer | Releituras, empréstimos, Goodreads, código de barras, dicionário, tradutor, sons e retrospectiva |
+| Dúvidas | `#duvidas` | Dúvidas frequentes | Perguntas abaixo |
+| Fechamento | sem âncora | Qual livro você vai abrir hoje? | Muda com o estado de publicação |
 
-O menu leva a Hábito, Leitura, Anotações, Ler junto, Biblioteca e Dúvidas.
-
-### Frases de quem lê
-
-Em itálico, com a resposta ao lado. Cada linha leva à seção que mostra o recurso.
-
-- **Onde foi que eu parei?** O Letrum guarda a página de cada livro que você está lendo.
-- **Não tenho tempo para ler.** Comece com poucos minutos e acompanhe seus dias seguidos.
-- **Fui ver uma palavra no celular e não voltei para o livro.** Dicionário, tradutor e som ambiente ficam na tela da leitura.
-- **Eu lembro da frase, mas não sei em que página estava.** Salve a citação com a página e o que você pensou.
-- **Quero comentar, mas não quero levar spoiler.** Leia em dupla e veja cada comentário só depois do capítulo.
-- **Para quem eu emprestei esse livro?** Anote com quem ele está e quando deve voltar.
+O menu leva a Como funciona, Metas, Sequência, Ler junto, Biblioteca e Dúvidas.
 
 ### Modos de leitura
 
-Os cinco aparecem juntos, em "Cinco jeitos de começar a ler".
+Grupo de opções nativas com a legenda "Experimente os modos de leitura". Começa em Tempo e não avança sozinho. Sem JavaScript, os cinco exemplos aparecem em sequência.
 
 - **Tempo:** Escolha quantos minutos quer ler e acompanhe quanto falta.
 - **Pomodoro:** Leia por 25 minutos e descanse por 5. É só ligar o Pomodoro no modo Tempo.
@@ -66,18 +54,18 @@ Os cinco aparecem juntos, em "Cinco jeitos de começar a ler".
 
 ### Reações
 
-Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e texto "Você também pode escolher reações na ficha do livro.". Exemplos com os nomes do app: Chorei, Surtei, Me apaixonei e Obra-prima.
+Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e texto "Você também pode escolher reações na ficha do livro.". Exemplos com os nomes do app: Chorei, Surtei, Me apaixonei e Obra-prima. As reações de exemplo dizem como foi a leitura inteira.
 
 ### Exemplos
 
-- **Abertura:** escolher um dos cinco livros mostra em que página a leitura parou e muda a cor do fundo. Começa em "Frankenstein", página 84 de 240.
-- **Hábito:** o controle vai de 5 a 60 minutos e enche a estante. A conta é do site, não do app: minutos × 365, com 2 minutos por página e livros de 240 páginas. A premissa fica escrita ao lado do controle.
+- **Telefone:** sessão de "Frankenstein", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("lúgubre", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
+- **Anotações:** composição com os nomes da tela do app e três itens de "Alice no País das Maravilhas". A pergunta da página 81 é a mesma da frase grande.
+- **Metas:** a frase "Quero ler 20 páginas por dia e 12 livros no ano." muda com as opções. Os valores são sugestões do app.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
-- **Leitura:** sessão de "Drácula", página 168 de 420, com meta de 25 minutos. O cronômetro anda de verdade. Dicionário ("lúgubre", com definição escrita para o site), Tradutor e Som ambiente abrem na tela do telefone. O site não toca som nem consulta serviço.
-- **Anotações:** três papéis de "Alice no País das Maravilhas". O primeiro tem spoiler e só aparece ao tocar em "Ver conteúdo com spoiler", como no app.
-- **Ler junto:** "Orgulho e preconceito". Nina, pessoa fictícia, comentou no capítulo 34, o do pedido de casamento. "Terminei o capítulo 34" desce a sua fita e mostra o comentário.
-- **Avaliação:** as estrelas escolhidas aparecem na imagem de "Drácula". A imagem troca entre resenha e sessão (25 min 10 s, página 168 de 420, 40%) e aceita os fundos Noite, Creme e Areia.
-- **Biblioteca:** cada livro mostra uma situação: lendo, lido 2 vezes, favorito, emprestado para Lia (pessoa fictícia) e avaliado.
+- **Avaliação:** estrelas para escolher e uma resenha fictícia de "Frankenstein".
+- **Stories:** começa na sessão (25 min 10 s, "Drácula", página 168 de 420, 40%) e troca para a resenha, com 5 estrelas. A nota escolhida na seção anterior é de outro livro e não muda esta. Aceita os fundos Creme, Noite e Areia.
+- **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 5, em que a criatura ganha vida. O comentário aparece ao tocar em "Terminei o capítulo 5".
+- **Biblioteca:** começa em Lidos, com "Frankenstein" recém-concluído, "Drácula", "Alice no País das Maravilhas" e "Orgulho e preconceito", os 4 de 12 livros da meta. "Drácula" tem uma releitura e "Orgulho e preconceito" está emprestado para Lia, pessoa fictícia. Lendo tem "Um estudo em vermelho" (27 de 180, 15%).
 
 Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
@@ -98,7 +86,7 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
 | Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
 | Filtros da Biblioteca | Lendo, Lidos, Favoritos | Nunca "Concluídos" |
-| Anotação | Texto com página opcional, cor, etiquetas e aviso de spoiler | Mostrar o tipo e a página, como na tela do app |
+| Anotação | Texto com página opcional | Mostrar "E se o Gato for o único que fala a verdade?" com "Página 81", como na tela do app |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
 | Avaliação | De 1 a 5 estrelas, com meia estrela no segundo toque. A resenha é opcional | Chamar de "resenha", não de "análise" |
@@ -111,7 +99,7 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Som ambiente | Seis opções: Lareira, Chuva, Natureza, Lo-fi, Jazz e Piano. Pausa e volta com o cronômetro | Usar esses nomes |
 | Despertador | Toca no horário escolhido e a sessão continua até a pessoa concluir | Não dizer que a leitura termina sozinha |
 | Metas | A diária conta páginas ou minutos e vale junto com a anual. Dá para mudar ou ler sem meta | Não cobrar nem sugerir atraso |
-| Meta anual | Conta os livros concluídos no ano | Não dizer que o app calcula livros a partir dos minutos |
+| Meta anual | Conta os livros concluídos no ano | A contagem combina com a estante de exemplo |
 
 ## Ações por estado de publicação
 
