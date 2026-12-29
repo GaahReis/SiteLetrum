@@ -60,7 +60,7 @@ Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e
 
 - **Telefone:** sessão de "Frankenstein", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("lúgubre", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
 - **Anotações:** três cartões de "Alice no País das Maravilhas". O primeiro tem spoiler, e o texto só aparece ao tocar em "Ver conteúdo com spoiler", como no app. O bebê vira um porco no mesmo capítulo 6 da citação. A pergunta da página 81 é a mesma da frase grande.
-- **Metas:** a frase "Quero ler 20 páginas por dia e 12 livros no ano." muda com as opções. Os valores são sugestões do app.
+- **Metas:** a diária aparece num livro aberto, com uma linha por página ou minuto ("14 de 20 páginas hoje"). A anual aparece numa estante, com um lugar por livro ("4 de 12 livros no ano") e os mesmos quatro livros lidos da Biblioteca. Os valores das opções são sugestões do app.
 - **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
 - **Avaliação:** estrelas para escolher e uma resenha fictícia de "Frankenstein".
 - **Stories:** começa na sessão (25 min 10 s, "Drácula", página 168 de 420, 40%) e troca para a resenha, com 5 estrelas. A nota escolhida na seção anterior é de outro livro e não muda esta. Aceita os fundos Creme, Noite e Areia.

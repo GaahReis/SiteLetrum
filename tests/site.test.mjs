@@ -215,7 +215,12 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
 
   await page.getByRole('radio', { name: '15 minutos' }).check();
   await page.getByRole('radio', { name: '24 livros' }).check();
-  assert.equal(await page.locator('.goals__line').textContent(), 'Quero ler 15\u00a0minutos por\u00a0dia e 24\u00a0livros no\u00a0ano.');
+  assert.deepEqual(await page.locator('.goals__count').allTextContents(), ['10 de 15 minutos hoje', '4 de 24 livros no ano']);
+  assert.equal(await page.locator('.spread i').count(), 15);
+  assert.equal(await page.locator('.spread .is-read').count(), 10);
+  assert.equal(await page.locator('.case li').count(), 24);
+  await page.getByRole('radio', { name: '6 livros' }).check();
+  assert.equal(await page.locator('.case li').count(), 6);
 
   await page.getByRole('radio', { name: '3 de 5 estrelas' }).check();
   assert.equal(await page.getByText('Onde parei').isVisible(), true);

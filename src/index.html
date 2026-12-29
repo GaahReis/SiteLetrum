@@ -225,21 +225,26 @@
           <p>Escolha páginas ou minutos por dia e quantos livros quer ler no ano. Você pode mudar a meta quando quiser ou ler sem meta.</p>
         </div>
         <figure class="goals" data-goals>
-          <p class="goals__line" role="status">Quero ler <b data-goal-day>20&nbsp;páginas</b> por&nbsp;dia e <b data-goal-year>12&nbsp;livros</b> no&nbsp;ano.</p>
-          <div class="goals__options js-only">
-          <fieldset class="pills">
-            <legend>Meta diária</legend>
-            <label class="pill"><input type="radio" name="goal-day" value="10 páginas" autocomplete="off"><span>10&nbsp;páginas</span></label>
-            <label class="pill"><input type="radio" name="goal-day" value="20 páginas" autocomplete="off" checked><span>20&nbsp;páginas</span></label>
-            <label class="pill"><input type="radio" name="goal-day" value="15 minutos" autocomplete="off"><span>15&nbsp;minutos</span></label>
-            <label class="pill"><input type="radio" name="goal-day" value="30 minutos" autocomplete="off"><span>30&nbsp;minutos</span></label>
-          </fieldset>
-          <fieldset class="pills">
-            <legend>Meta anual</legend>
-            <label class="pill"><input type="radio" name="goal-year" value="6 livros" autocomplete="off"><span>6&nbsp;livros</span></label>
-            <label class="pill"><input type="radio" name="goal-year" value="12 livros" autocomplete="off" checked><span>12&nbsp;livros</span></label>
-            <label class="pill"><input type="radio" name="goal-year" value="24 livros" autocomplete="off"><span>24&nbsp;livros</span></label>
-          </fieldset>
+          <div class="goals__day">
+            <fieldset class="pills js-only">
+              <legend>Meta diária</legend>
+              <label class="pill"><input type="radio" name="goal-day" value="10 páginas" autocomplete="off"><span>10&nbsp;páginas</span></label>
+              <label class="pill"><input type="radio" name="goal-day" value="20 páginas" autocomplete="off" checked><span>20&nbsp;páginas</span></label>
+              <label class="pill"><input type="radio" name="goal-day" value="15 minutos" autocomplete="off"><span>15&nbsp;minutos</span></label>
+              <label class="pill"><input type="radio" name="goal-day" value="30 minutos" autocomplete="off"><span>30&nbsp;minutos</span></label>
+            </fieldset>
+            <div class="spread" aria-hidden="true" data-spread><div><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i></div><div><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i class="is-read"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <p class="goals__count" role="status" data-goal-day><b>14 de 20</b> páginas hoje</p>
+          </div>
+          <div class="goals__year">
+            <fieldset class="pills js-only">
+              <legend>Meta anual</legend>
+              <label class="pill"><input type="radio" name="goal-year" value="6 livros" autocomplete="off"><span>6&nbsp;livros</span></label>
+              <label class="pill"><input type="radio" name="goal-year" value="12 livros" autocomplete="off" checked><span>12&nbsp;livros</span></label>
+              <label class="pill"><input type="radio" name="goal-year" value="24 livros" autocomplete="off"><span>24&nbsp;livros</span></label>
+            </fieldset>
+            <ol class="case" aria-hidden="true" data-case><li><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"></li><li><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"></li><li><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"></li><li><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+            <p class="goals__count" role="status" data-goal-year><b>4 de 12</b> livros no ano</p>
           </div>
           <figcaption>Exemplo de metas</figcaption>
         </figure>

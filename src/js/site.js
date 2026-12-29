@@ -99,9 +99,33 @@ spoilerButton.addEventListener('click', () => {
   spoilerText.focus();
 });
 
-// Goals: the sentence follows the choices.
-$('[data-goals]').addEventListener('change', (event) => {
-  $(`[data-${event.target.name}]`).textContent = event.target.value.replace(' ', '\u00a0');
+// Goals: each line of the open book is a page or a minute, each slot of the bookcase is a book.
+const setDayGoal = (value) => {
+  const [total, unit] = value.split(' ');
+  const read = Math.floor(total * 0.7);
+  const half = Math.ceil(total / 2);
+  [...$('[data-spread]').children].forEach((page, side) => {
+    const first = side ? half : 0;
+    const lines = side ? total - half : half;
+    page.replaceChildren(...Array.from({ length: lines }, (_, index) => {
+      const line = document.createElement('i');
+      line.classList.toggle('is-read', first + index < read);
+      return line;
+    }));
+  });
+  $('[data-goal-day] b').textContent = `${read} de ${total}`;
+  $('[data-goal-day]').lastChild.textContent = ` ${unit} hoje`;
+};
+const setYearGoal = (value) => {
+  const total = parseInt(value, 10);
+  const bookcase = $('[data-case]');
+  while (bookcase.children.length < total) bookcase.append(document.createElement('li'));
+  while (bookcase.children.length > total) bookcase.lastChild.remove();
+  bookcase.className = `case case--${total}`;
+  $('[data-goal-year] b').textContent = `4 de ${total}`;
+};
+$('[data-goals]').addEventListener('change', ({ target }) => {
+  (target.name === 'goal-day' ? setDayGoal : setYearGoal)(target.value);
 });
 
 // Reading together: the comment waits for the end of the chapter.
