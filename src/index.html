@@ -288,31 +288,21 @@
       </div>
     </section>
 
-    <section class="section section--lilac" id="stories" aria-labelledby="titulo-stories">
-      <div class="wrap stories">
-        <figure class="story">
-          <div class="story__art">
-            <img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy">
-            <p class="story__title">A casa de agosto</p>
-            <p class="stars" role="img" data-stars aria-label="5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
-            <p class="story__text">Desconfiei da gaveta na página&nbsp;81. Mesmo assim, o final me surpreendeu.</p>
-            <p class="story__brand" translate="no">Letrum</p>
-          </div>
-          <figcaption>Exemplo de resenha</figcaption>
-        </figure>
-        <div class="stories__text">
-          <h2 id="titulo-stories">Avalie o livro e escreva sua resenha.</h2>
-          <p>Dê até 5&nbsp;estrelas, com meia estrela se quiser, e conte o que achou. Depois, crie uma imagem para os stories.</p>
-          <fieldset class="rating js-only" data-rating>
+    <section class="section section--butter" id="avaliacao" aria-labelledby="titulo-avaliacao">
+      <div class="wrap review">
+        <div>
+          <h2 id="titulo-avaliacao">Avalie o livro e escreva sua resenha.</h2>
+          <p>Dê até 5&nbsp;estrelas, com meia estrela se quiser, e conte o que achou.</p>
+        </div>
+        <figure>
+          <fieldset class="rating" data-rating>
             <legend>Sua avaliação</legend>
             <div><label><input type="radio" name="rating" value="1" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">1 de 5 estrelas</span></label><label><input type="radio" name="rating" value="2" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">2 de 5 estrelas</span></label><label><input type="radio" name="rating" value="3" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">3 de 5 estrelas</span></label><label><input type="radio" name="rating" value="4" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">4 de 5 estrelas</span></label><label><input type="radio" name="rating" value="5" autocomplete="off" checked><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">5 de 5 estrelas</span></label></div>
           </fieldset>
-          <fieldset class="pills ">
-            <legend>Escolha o fundo</legend>
-            <label class="pill"><input type="radio" name="story" value="cream" autocomplete="off" checked><span><i class="swatch swatch--cream"></i>Creme</span></label>
-            <label class="pill"><input type="radio" name="story" value="night" autocomplete="off"><span><i class="swatch swatch--night"></i>Noite</span></label>
-            <label class="pill"><input type="radio" name="story" value="sand" autocomplete="off"><span><i class="swatch swatch--sand"></i>Areia</span></label>
-          </fieldset>
+          <blockquote class="review__text"><p>Desconfiei da gaveta na página&nbsp;81. Mesmo assim, o final me surpreendeu.</p></blockquote>
+          <figcaption>Exemplo de resenha</figcaption>
+        </figure>
+        <div class="review__reactions">
           <h3>Como foi essa leitura?</h3>
           <p>Você também pode escolher reações na ficha do livro.</p>
           <ul class="reactions" aria-label="Exemplos de reações">
@@ -321,6 +311,46 @@
             <li><span aria-hidden="true">💘</span> Me apaixonei</li>
             <li><span aria-hidden="true">🤌</span> Obra-prima</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--lilac" id="stories" aria-labelledby="titulo-stories">
+      <div class="wrap stories">
+        <figure class="story">
+          <div class="story__art">
+            <p class="story__brand" translate="no">Letrum</p>
+            <img class="cover" src="images/cover-a-casa-de-agosto.svg" width="320" height="480" alt="" loading="lazy">
+            <p class="story__title">A casa de agosto</p>
+            <div class="story__session">
+              <p class="story__time">Li 25&nbsp;min 10&nbsp;s nesta sessão</p>
+              <div class="story__card">
+                <p><span>Onde parei</span> <span>40%</span></p>
+                <div class="story__track" aria-hidden="true"><span></span></div>
+                <p><span><b>Página&nbsp;96</b> de 240</span></p>
+              </div>
+            </div>
+            <div class="story__review">
+              <p class="stars" role="img" data-stars aria-label="5 de 5 estrelas"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
+              <p class="story__text">Desconfiei da gaveta na página&nbsp;81. Mesmo assim, o final me surpreendeu.</p>
+            </div>
+          </div>
+          <figcaption>Exemplo de imagem para compartilhar</figcaption>
+        </figure>
+        <div class="stories__text">
+          <h2 id="titulo-stories">Compartilhe sua leitura nas redes sociais.</h2>
+          <p>O Letrum cria a imagem com a capa do livro. Você escolhe o que mostrar, publica nos stories ou salva na galeria.</p>
+          <fieldset class="pills">
+            <legend>Escolha o que mostrar</legend>
+            <label class="pill"><input type="radio" name="share" value="session" autocomplete="off" checked><span>Sessão de leitura</span></label>
+            <label class="pill"><input type="radio" name="share" value="review" autocomplete="off"><span>Resenha</span></label>
+          </fieldset>
+          <fieldset class="pills">
+            <legend>Escolha o fundo</legend>
+            <label class="pill"><input type="radio" name="story" value="cream" autocomplete="off" checked><span><i class="swatch swatch--cream"></i>Creme</span></label>
+            <label class="pill"><input type="radio" name="story" value="night" autocomplete="off"><span><i class="swatch swatch--night"></i>Noite</span></label>
+            <label class="pill"><input type="radio" name="story" value="sand" autocomplete="off"><span><i class="swatch swatch--sand"></i>Areia</span></label>
+          </fieldset>
         </div>
       </div>
     </section>

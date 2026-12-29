@@ -218,6 +218,9 @@ test('exemplos: cronômetro, sequência, fundo, dupla e estante respondem', asyn
   assert.equal(await page.locator('.goals__line').textContent(), 'Quero ler 15\u00a0minutos por\u00a0dia e 24\u00a0livros no\u00a0ano.');
 
   await page.getByRole('radio', { name: '3 de 5 estrelas' }).check();
+  assert.equal(await page.getByText('Onde parei').isVisible(), true);
+  await page.getByRole('radio', { name: 'Resenha' }).check();
+  assert.equal(await page.getByText('Onde parei').isVisible(), false);
   assert.equal(await page.getByRole('img', { name: '3 de 5 estrelas' }).count(), 1);
   assert.equal(await page.locator('.stars .is-off').count(), 2);
 
