@@ -261,6 +261,8 @@ test('estante: a lombada abre o livro, a frase vira anotação e o livro recebe 
     const heights = await page.locator('.spine img').evaluateAll((all) => all.map((img) => img.getBoundingClientRect().height));
     assert.deepEqual(heights, [...heights].sort((a, b) => b - a));
     await page.getByRole('button', { name: 'Drácula, de Bram Stoker' }).click();
+    const bottoms = await page.locator('.spine img').evaluateAll((all) => all.map((img) => Math.round(img.getBoundingClientRect().bottom)));
+    assert.equal(new Set(bottoms).size, 1);
     const reader = page.locator('.reader');
     await reader.getByText('Escute só: os filhos da noite.').click();
     assert.match(await reader.locator('[data-step=note] [data-quote]').textContent(), /filhos da noite/);

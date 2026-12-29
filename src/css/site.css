@@ -683,11 +683,13 @@ html:not(.js) .js-only { display: none; }
 
 /* Six spines, from the tallest to the shortest. --h is the height of each drawing. */
 .shelf-row { --shelf: min(30rem, (100vw - 2 * var(--margin)) * 0.75); display: flex; align-items: flex-end; margin: 0; padding: 0; list-style: none; }
-.spine { display: block; padding: 0; border: 0; border-radius: 0.25rem 0.25rem 0 0; background: none; cursor: pointer; }
+.spine { position: relative; display: block; padding: 0; border: 0; border-radius: 0.25rem 0.25rem 0 0; background: none; cursor: pointer; }
 .spine:disabled { cursor: default; }
 .spine img { display: block; width: auto; max-width: none; height: calc(var(--shelf) * var(--h) / 880); }
-.spine:not(:disabled):hover, .spine[aria-expanded="true"] { transform: translateY(-1rem); box-shadow: 0 1rem 0 var(--night); }
-.spine:active { transform: translateY(-0.5rem); }
+/* The books never leave the shelf, so their heights stay in order. */
+.spine:not(:disabled):hover img, .spine[aria-expanded="true"] img { filter: brightness(1.18); }
+.spine:active img { filter: brightness(0.9); }
+.spine[aria-expanded="true"]::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1.5rem; height: 0.75rem; margin-left: -0.75rem; background: var(--lilac); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 
 /* The open book beside the phone */
 .reader { padding-block: clamp(3rem, 5vw, 5rem); scroll-margin-top: 4rem; }
@@ -783,7 +785,7 @@ html:not(.js) .js-only { display: none; }
   .goal-ring circle { transition: stroke-dasharray 320ms ease-out, stroke-dashoffset 320ms ease-out; }
   .day i, .story__art, .path__chapters li { transition: background-color 220ms ease-out, color 220ms ease-out; }
   .path__who::before { transition: transform 260ms ease-out; }
-  .spine { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+  .spine img { transition: filter 200ms ease-out; }
   .phrases label span { transition: background-color 200ms ease-out; }
   .spread { animation: open-book 420ms ease-out; }
   @keyframes open-book { from { opacity: 0; transform: translateY(2rem) scale(0.96); } }
