@@ -50,6 +50,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 
 ## Componentes
 
+- **Botão de loja:** fundo `--night`, texto branco, altura mínima de 60 px e ícone próprio de download, sem o logo das lojas. Desabilitado, continua sólido e diz "Em breve".
 - **Botão:** pílula com altura mínima de 54 px (48 px dentro do telefone).
 - **Opções em pílula:** grupo de opções nativas. A ativa fica escura, com texto branco. As de fundo mostram uma amostra da cor.
 - **Resposta ao toque:** todo controle muda ao ser pressionado.
@@ -59,9 +60,10 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Dúvidas:** `details` e `summary` independentes.
 - **Menu estreito:** botão "Menu" com estado expandido. Fecha ao escolher um link. Esc fecha e devolve o foco ao botão.
 - **Ícones:** só os desenhos próprios do Letrum.
-- **Telefone:** reto, sombra neutra e nada encostado nele. É uma composição marcada como "Exemplo de leitura", e o botão de iniciar e as três ferramentas do topo funcionam. A ferramenta aberta cobre o anel sem mudar a altura do telefone.
+- **Telefone:** reto, sombra neutra e nada encostado nele. É uma composição, sem legenda, e o botão de iniciar e as três ferramentas do topo funcionam. A ferramenta aberta cobre o anel sem mudar a altura do telefone.
 - **Cartão de anotação:** fundo branco, faixa colorida à esquerda e leve inclinação a partir de 640 px. O spoiler começa escondido.
-- **Captura do app:** na moldura do telefone, cortada pelo fim da seção e com legenda. Pode ser recortada, nunca retocada. Use uma só por seção, para o site não virar cópia do app.
+- **Captura do app:** na moldura do telefone, cortada pelo fim da seção. Pode ser recortada, nunca retocada. Use uma só por seção, para o site não virar cópia do app.
+- **Sem legenda de exemplo:** nenhuma imagem ou demonstração leva "Exemplo de…" na página. O nome de cada figura fica em `aria-label`, para o leitor de tela.
 - **Rótulo de seção:** não use etiqueta acima do título. O título já apresenta a seção.
 
 ## Movimento

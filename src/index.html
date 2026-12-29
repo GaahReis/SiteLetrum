@@ -43,6 +43,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none"/></symbol>
     <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9h11v7.5a3.5 3.5 0 0 1-3.5 3.5h-4A3.5 3.5 0 0 1 5 16.5z" fill="none"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16" fill="none"/><path d="M9 3.5v2M12.5 3.5v2" fill="none"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.3L14.47 9.1L20.75 9.66L15.99 13.8L17.41 19.94L12 16.7L6.59 19.94L8.01 13.8L3.25 9.66L9.53 9.1z" stroke="none" fill="currentColor"/><path d="M12 3.3L14.47 9.1L20.75 9.66L15.99 13.8L17.41 19.94L12 16.7L6.59 19.94L8.01 13.8L3.25 9.66L9.53 9.1z" fill="none"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15" fill="none"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none"/></symbol>
     <symbol id="i-hidden" viewBox="0 0 24 24"><path d="M11 6.05A9.75 9.75 0 0 1 21 12A9.75 9.75 0 0 1 19.47 14.52M13 17.95A9.75 9.75 0 0 1 3 12A9.75 9.75 0 0 1 4.53 9.48" fill="none"/><path d="M3 3l18 18" fill="none"/></symbol>
   </svg>
@@ -60,11 +61,10 @@
           <li><a href="#ler-junto">Ler junto</a></li>
           <li><a href="#biblioteca">Biblioteca</a></li>
           <li><a href="#duvidas">Dúvidas</a></li>
+          <li class="menu__store"><a href="#baixar">Baixar o app</a></li>
         </ul>
       </nav>
-      <!-- if:store -->
       <a class="button button--small header-store" href="#baixar">Baixar o app</a>
-      <!-- endif:store -->
     </div>
   </header>
 
@@ -75,21 +75,11 @@
           <h1 id="titulo-inicio">Abra o livro e continue de onde parou.</h1>
           <p class="lead">O Letrum é um app que guarda sua página, marca seu tempo de leitura e reúne suas anotações sobre cada livro.</p>
           <div class="actions">
-            <!-- if:preview -->
-            <a class="button" href="#como-funciona">Ver como funciona</a>
-            <!-- endif:preview -->
-            <!-- if:googlePlay -->
-            <a class="button" href="{{storeUrl}}">Ver na Google Play</a>
-            <!-- endif:googlePlay -->
-            <!-- if:appStore -->
-            <a class="button" href="{{appStoreUrl}}">Ver na App Store</a>
-            <!-- endif:appStore -->
-            <!-- if:store -->
+            <!-- stores -->
             <a class="text-link" href="#como-funciona">Ver como funciona</a>
-            <!-- endif:store -->
           </div>
         </div>
-        <figure class="device">
+        <figure aria-label="Tela de leitura do Letrum" class="device">
           <div class="phone">
             <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
             <div class="phone__screen">
@@ -134,7 +124,6 @@
               <button class="button timer__button" type="button" data-timer hidden><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Iniciar leitura</span></button>
             </div>
           </div>
-          <figcaption>Exemplo de leitura</figcaption>
         </figure>
       </div>
     </section>
@@ -144,6 +133,7 @@
         <div class="modes__text">
           <h2 id="titulo-como">Leia do jeito que couber no seu dia.</h2>
           <p>Escolha um tempo, um número de páginas ou uma hora para parar. Se preferir, só comece a ler.</p>
+          <!-- stores -->
         </div>
         <div class="modes__demo">
           <fieldset class="pills js-only">
@@ -212,13 +202,12 @@
             <p>Anote uma teoria, salve uma citação e use cores para encontrar tudo depois. O que tem spoiler pode ficar escondido.</p>
           </div>
         </div>
-        <figure class="notes">
+        <figure aria-label="Anotações de Alice no País das Maravilhas" class="notes">
           <ul>
             <li class="slip slip--pink"><p class="slip__kind"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Anotação · Página&nbsp;61</p><p class="slip__hidden" data-spoiler-hidden hidden>Esta anotação contém spoilers.</p><button class="slip__reveal" type="button" data-spoiler hidden>Ver conteúdo com spoiler</button><p class="slip__text" data-spoiler-text tabindex="-1">O bebê virou um porco e ninguém estranhou!</p></li>
             <li class="slip slip--lilac"><p class="slip__kind"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>Citação · Página&nbsp;64</p><p class="slip__text slip__text--big">“Aqui todo mundo é louco. Eu sou louco. Você é louca.”</p></li>
             <li class="slip slip--blue"><p class="slip__kind"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg>Anotação · Página&nbsp;81</p><p class="slip__text">E se o Gato for o único que fala a verdade?</p><p class="slip__tag">Etiquetas: teorias</p></li>
           </ul>
-          <figcaption>Exemplo de anotações de Alice no País das Maravilhas</figcaption>
         </figure>
       </div>
     </section>
@@ -229,7 +218,7 @@
           <h2 id="titulo-metas">Defina uma meta para o dia e outra para o ano.</h2>
           <p>A meta do dia soma todas as suas leituras e também pode ser em páginas. Mude quando quiser ou leia sem meta.</p>
         </div>
-        <figure class="goals" data-goals>
+        <figure aria-label="Metas de leitura" class="goals" data-goals>
           <div class="goals__day">
             <fieldset class="pills js-only">
               <legend>Meta diária</legend>
@@ -259,7 +248,6 @@
             <ol class="case" aria-hidden="true" data-case><li><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"></li><li><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"></li><li><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"></li><li><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
             <p class="goals__count" role="status" data-goal-year><b>4 de 12</b> livros no ano</p>
           </div>
-          <figcaption>Exemplo de metas</figcaption>
         </figure>
       </div>
     </section>
@@ -272,8 +260,9 @@
             <p>Você pode ficar até 3&nbsp;dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem.</p>
             <p>Ao registrar uma nova leitura, você recupera suas 3&nbsp;pausas. No quarto dia seguido sem ler, sua sequência é encerrada.</p>
           </div>
+          <!-- stores -->
         </div>
-        <figure class="streak__demo">
+        <figure aria-label="Sequência de leitura" class="streak__demo">
           <p class="streak__count" role="status"><b data-streak>14</b> dias seguidos de leitura</p>
           <ul class="week" aria-label="Dias de leitura desta semana">
             <li class="day day--read"><span aria-hidden="true">Seg</span><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Segunda, leitura registrada</span></li>
@@ -285,7 +274,6 @@
             <li class="day day--today" data-today><span aria-hidden="true">Dom</span><i><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></i><span class="visually-hidden">Domingo, hoje, sem registro</span></li>
           </ul>
           <button class="button button--quiet" type="button" data-record hidden>Registrar leitura de hoje</button>
-          <figcaption>Exemplo de sequência</figcaption>
         </figure>
       </div>
     </section>
@@ -296,7 +284,7 @@
           <h2 id="titulo-junto">Leia com alguém, sem receber spoiler.</h2>
           <p>Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina.</p>
         </div>
-        <figure class="duo__demo">
+        <figure aria-label="Leitura em dupla" class="duo__demo">
           <div class="path is-finished" data-path>
             <p class="path__who path__who--nina"><b>Nina</b> <span>terminou o capítulo&nbsp;5</span></p>
             <ol class="path__chapters" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li></ol>
@@ -307,7 +295,6 @@
             <blockquote data-comment><p>Ele criou a criatura e fugiu!</p><footer>Nina, no capítulo&nbsp;5</footer></blockquote>
           </div>
           <button class="button button--light" type="button" data-finish hidden>Terminei o capítulo 5</button>
-          <figcaption>Exemplo de leitura em dupla</figcaption>
         </figure>
       </div>
     </section>
@@ -318,18 +305,17 @@
           <h2 id="titulo-avaliacao">Avalie o livro e escreva sua resenha.</h2>
           <p>Dê até 5&nbsp;estrelas, com meia estrela se quiser, e conte o que achou.</p>
         </div>
-        <figure>
+        <figure aria-label="Resenha">
           <fieldset class="rating" data-rating>
             <legend>Sua avaliação</legend>
             <div><label><input type="radio" name="rating" value="1" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">1 de 5 estrelas</span></label><label><input type="radio" name="rating" value="2" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">2 de 5 estrelas</span></label><label><input type="radio" name="rating" value="3" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">3 de 5 estrelas</span></label><label><input type="radio" name="rating" value="4" autocomplete="off"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">4 de 5 estrelas</span></label><label><input type="radio" name="rating" value="5" autocomplete="off" checked><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">5 de 5 estrelas</span></label></div>
           </fieldset>
           <blockquote class="review__text"><p>Comecei com medo da criatura e terminei com pena dela.</p></blockquote>
-          <figcaption>Exemplo de resenha</figcaption>
         </figure>
         <div class="review__reactions">
           <h3>Como foi essa leitura?</h3>
           <p>Você também pode escolher reações na ficha do livro.</p>
-          <ul class="reactions" aria-label="Exemplos de reações">
+          <ul class="reactions" aria-label="Reações">
             <li><span aria-hidden="true">😭</span> Chorei</li>
             <li><span aria-hidden="true">🤯</span> Surtei</li>
             <li><span aria-hidden="true">💘</span> Me apaixonei</li>
@@ -341,7 +327,7 @@
 
     <section class="section section--lilac" id="stories" aria-labelledby="titulo-stories">
       <div class="wrap stories">
-        <figure class="story">
+        <figure aria-label="Imagem para compartilhar" class="story">
           <div class="story__art">
             <p class="story__brand" translate="no">Letrum</p>
             <img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy">
@@ -360,7 +346,6 @@
               <p class="story__text">Li de luz acesa e dormi com a janela fechada.</p>
             </div>
           </div>
-          <figcaption>Exemplo de imagem para compartilhar</figcaption>
         </figure>
         <div class="stories__text">
           <h2 id="titulo-stories">Compartilhe sua leitura nas redes sociais.</h2>
@@ -383,12 +368,15 @@
     <section class="section" id="biblioteca" aria-labelledby="titulo-biblioteca">
       <div class="wrap" data-switch>
         <div class="library__text">
-          <h2 id="titulo-biblioteca">Encontre todos os seus livros na Biblioteca.</h2>
-          <p>Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano.</p>
+          <div>
+            <h2 id="titulo-biblioteca">Encontre todos os seus livros na Biblioteca.</h2>
+            <p>Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano.</p>
+          </div>
+          <!-- stores -->
         </div>
-        <figure>
+        <figure aria-label="Estante">
           <fieldset class="pills js-only">
-            <legend>Filtrar a estante de exemplo</legend>
+            <legend>Filtrar estante</legend>
             <label class="pill"><input type="radio" name="shelf" value="reading" autocomplete="off"><span>Lendo</span></label>
             <label class="pill"><input type="radio" name="shelf" value="read" autocomplete="off" checked><span>Lidos</span></label>
             <label class="pill"><input type="radio" name="shelf" value="favorites" autocomplete="off"><span>Favoritos</span></label>
@@ -418,7 +406,6 @@
             </div>
           </div>
           <p class="goal"><b>4 de 12 livros</b> concluídos no ano</p>
-          <figcaption>Exemplo de estante</figcaption>
         </figure>
       </div>
     </section>
@@ -466,20 +453,10 @@
         <div>
           <h2 id="titulo-fim">Qual livro você vai abrir hoje?</h2>
           <p class="js-only" id="escolha-um-livro">Escolha um livro da estante e leia um trecho.</p>
-          <!-- if:preview -->
-          <p>O app para Android e iOS está em preparação.</p>
-          <!-- endif:preview -->
           <!-- if:store -->
           <p>Baixe o Letrum e marque a página em que parou.</p>
           <!-- endif:store -->
-          <div class="actions">
-            <!-- if:googlePlay -->
-            <a class="button" href="{{storeUrl}}">Ver na Google Play</a>
-            <!-- endif:googlePlay -->
-            <!-- if:appStore -->
-            <a class="button" href="{{appStoreUrl}}">Ver na App Store</a>
-            <!-- endif:appStore -->
-          </div>
+          <!-- stores -->
         </div>
         <ul class="shelf-row" aria-label="Estante de clássicos">
           <li><button class="spine" type="button" data-open="dom-quixote" aria-expanded="false" aria-controls="leitura" disabled><img src="images/spine-dom-quixote.svg" width="240" height="880" style="--h: 880" alt="Dom Quixote, de Miguel de Cervantes" loading="lazy"></button></li>
@@ -572,7 +549,7 @@
             </fieldset>
           </article>
           </div>
-          <figure class="device">
+          <figure aria-label="Tela de leitura do Letrum" class="device">
             <div class="phone">
               <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
               <div class="phone__screen app">
@@ -621,9 +598,8 @@
                 </div>
               </div>
             </div>
-            <figcaption>Exemplo de leitura. No app, você digita a citação.</figcaption>
           </figure>
-          <button class="button button--quiet reader__close" type="button" data-close-book>Escolher outro livro</button>
+          <div class="reader__next"><div data-reader-stores hidden><!-- stores --></div><button class="button button--quiet" type="button" data-close-book>Escolher outro livro</button></div>
         </div>
       </div>
     </section>

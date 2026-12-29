@@ -174,6 +174,7 @@ const openBook = (slug) => {
   for (const input of reader.querySelectorAll('.phrases input, .rating input')) input.checked = false;
   commentField.value = '';
   $('[data-rate-error]').textContent = '';
+  $('[data-reader-stores]').hidden = true;
   setMarker();
   setStep('read', false);
   reader.hidden = false;
@@ -211,6 +212,7 @@ $('[data-save-rating]').addEventListener('click', () => {
   }
   $('[data-stars]').innerHTML = [1, 2, 3, 4, 5].map((star) => `<svg class="icon${star <= stars ? ' is-on' : ''}"><use href="#i-star"/></svg>`).join('');
   $('[data-rated]').textContent = `Nota até aqui: ${stars} de 5\u00a0estrelas`;
+  $('[data-reader-stores]').hidden = false;
   setStep('rated');
 });
 $('[data-close-book]').addEventListener('click', () => {
@@ -222,10 +224,7 @@ $('[data-close-book]').addEventListener('click', () => {
 });
 
 // Store action in the header, only after the one in the opening leaves by the top.
-const headerStore = $('.header-store');
-if (headerStore) {
-  new IntersectionObserver(([entry]) => {
-    const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-    headerStore.classList.toggle('is-visible', passed);
-  }).observe($('.hero .actions'));
-}
+new IntersectionObserver(([entry]) => {
+  const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+  $('.header-store').classList.toggle('is-visible', passed);
+}).observe($('.hero .stores'));

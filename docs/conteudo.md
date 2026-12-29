@@ -105,10 +105,14 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
 ## Ações por estado de publicação
 
-| Estado | Abertura | Fim da página |
-|---|---|---|
-| **Prévia** (atual) | "Ver como funciona" | "O app para Android e iOS está em preparação." |
-| **Publicado** | "Ver na Google Play", "Ver na App Store" (só as lojas com link) e, como link secundário, "Ver como funciona" | "Baixe o Letrum e marque a página em que parou." com as mesmas lojas |
+Os dois botões de loja aparecem na abertura, em Como funciona, Sequência, Biblioteca, no fechamento e depois de avaliar o livro da estante. No computador, "Baixar o app" surge no cabeçalho depois da abertura e leva ao fechamento. No celular, ele fica no menu.
+
+| Loja | Botão |
+|---|---|
+| **Sem link** (atual) | "Em breve na Google Play" e "Em breve na App Store", desabilitados |
+| **Com link** | "Baixar na Google Play" e "Baixar na App Store" |
+
+O fechamento ganha "Baixe o Letrum e marque a página em que parou." quando houver uma loja com link.
 
 A URL da loja só vale se abrir a ficha pública, sem convite. Na prévia não há lista de espera, formulário, contagem regressiva nem promessa de data.
 

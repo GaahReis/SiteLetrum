@@ -109,11 +109,16 @@ for (const state of Object.keys(states)) {
   });
 }
 
-test('prévia: noindex, sem loja e sem links ausentes', async () => {
+test('prévia: noindex, lojas em breve e sem links ausentes', async () => {
   const page = await open('preview');
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
-  assert.equal(await page.getByText(/Google Play|App Store/).count(), 0);
-  assert.equal(await page.locator('.closing').getByText('Android e iOS').count(), 1);
+  for (const name of ['Em breve na Google Play', 'Em breve na App Store']) {
+    const buttons = page.getByRole('button', { name });
+    assert.equal(await buttons.count(), 5);
+    assert.equal(await buttons.first().isDisabled(), true);
+  }
+  assert.equal(await page.locator('a.store').count(), 0);
+  assert.equal(await page.getByText(/exemplo/i).count(), 0);
   assert.equal(await page.getByText('Privacidade').count(), 0);
   assert.equal(await page.locator('.hero .actions a').textContent(), 'Ver como funciona');
   await page.context().close();
@@ -122,15 +127,15 @@ test('prévia: noindex, sem loja e sem links ausentes', async () => {
 test('publicado: indexável, com loja, rodapé e metadados', async () => {
   const page = await open('published');
   assert.equal(await page.locator('meta[name=robots]').count(), 0);
-  assert.equal(await page.locator(`main a[href="${STORE}"]`).count(), 2);
-  assert.equal(await page.locator(`main a[href="${APP_STORE}"]`).count(), 2);
+  assert.equal(await page.locator(`main a[href="${STORE}"]`).count(), 6);
+  assert.equal(await page.locator(`main a[href="${APP_STORE}"]`).count(), 6);
   assert.equal(await page.getByRole('link', { name: 'Enviar e-mail ao suporte' }).count(), 1);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://example.com/');
   await page.context().close();
 });
 
-test('publicado: a loja no cabeçalho só aparece depois da abertura, sem saltos', async () => {
-  const page = await open('published');
+test('a loja no cabeçalho só aparece depois da abertura, sem saltos', async () => {
+  const page = await open('preview');
   const store = page.locator('.header-store');
   const menuLeft = () => page.locator('.menu').evaluate((menu) => menu.getBoundingClientRect().left);
   assert.equal(await store.isVisible(), false);
@@ -140,7 +145,7 @@ test('publicado: a loja no cabeçalho só aparece depois da abertura, sem saltos
   assert.equal(await menuLeft(), left);
   await page.context().close();
 
-  const phone = await open('published', { width: 390 });
+  const phone = await open('preview', { width: 390 });
   await phone.locator('#biblioteca').scrollIntoViewIfNeeded();
   assert.equal(await phone.locator('.header-store').isVisible(), false);
   await phone.context().close();
@@ -292,7 +297,7 @@ test('teclado: o primeiro Tab leva ao atalho de conteúdo', async () => {
 test('sem JavaScript: menu, cinco exemplos e respostas disponíveis', async () => {
   for (const width of [320, 1440]) {
     const page = await open('preview', { width, javaScriptEnabled: false });
-    assert.equal(await page.locator('.menu a:visible').count(), 6);
+    assert.equal(await page.locator('.menu a:visible').count(), width < 1024 ? 7 : 6);
     assert.equal(await page.locator('.mode__text:visible').count(), 5);
     assert.equal(await page.getByText('O bebê virou um porco e ninguém estranhou!').isVisible(), true);
     assert.equal(await page.locator('.pills.js-only').first().isVisible(), false);
