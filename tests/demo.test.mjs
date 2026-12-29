@@ -318,12 +318,15 @@ test('o menu mostra onde a pessoa está', async () => {
   await page.context().close();
 });
 
-test('o ano enche conforme os minutos escolhidos', async () => {
+test('o ano fica com os 365 quadrados preenchidos', async () => {
   const page = await open('preview');
-  const hour = () => page.locator('[data-days]').evaluate((el) => el.style.getPropertyValue('--hour'));
-  assert.equal(await hour(), '33%');
-  await page.locator('[name=minutes][value="60"]').check();
-  assert.equal(await hour(), '100%');
+  await page.locator('[data-year]').scrollIntoViewIfNeeded();
+  await scrollTo(page, '[data-year]');
+  const filled = await page.locator('[data-days] .is-on').evaluateAll(async (items) => {
+    await Promise.all(document.getAnimations().map((item) => item.finished.catch(() => {})));
+    return items.filter((item) => getComputedStyle(item).backgroundColor === 'rgb(103, 65, 196)').length;
+  });
+  assert.equal(filled, 365);
   await page.context().close();
 });
 

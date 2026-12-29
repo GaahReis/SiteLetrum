@@ -122,7 +122,6 @@ const paint = () => {
   readCovers.forEach((image, index) => { if (!image.src.endsWith(coverOf(before[index]))) image.src = coverOf(before[index]); });
   for (const bar of $$('[data-progress-bar]')) bar.style.setProperty('--fill', `${values.percent}%`);
   for (const value of $$('.mode__value')) value.classList.toggle('is-clock', String(modeValue).includes(':'));
-  $('[data-days]').style.setProperty('--hour', `${Math.round((state.minutes / 60) * 100)}%`);
 
   for (const page of $$('[data-page]')) page.hidden = page.dataset.page !== state.book;
   const phrases = $$(`[data-page="${state.book}"] input`);
