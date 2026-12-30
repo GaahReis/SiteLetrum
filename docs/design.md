@@ -53,7 +53,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Botão de loja:** fundo `--night`, texto branco e altura mínima de 60 px. Só existe com link.
 - **Botão:** pílula com altura mínima de 54 px (48 px dentro do telefone).
 - **Conquistas:** a escolhida aparece grande, e as seis ficam em uma prateleira, como os livros da abertura. É um grupo de opções nativas. Sem JavaScript, as seis aparecem com nome e critério.
-- **Opções em pílula:** grupo de opções nativas. A ativa fica escura, com texto branco. As de fundo mostram uma amostra da cor.
+- **Opções em pílula:** grupo de opções nativas. Nas partes claras, o fundo é branco. A ativa fica escura, com texto branco. As de fundo mostram uma amostra da cor.
 - **Resposta ao toque:** todo controle muda ao ser pressionado.
 - **Aviso falado:** contagem, comentário e exemplo que mudam sozinhos são anunciados ao leitor de tela.
 - **Alvo de toque:** 44 por 44 px ou mais.
