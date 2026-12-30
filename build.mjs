@@ -1,6 +1,7 @@
 // Fills src/index.html with site.config.json and writes dist/.
 // Usage: node build.mjs [config file] [output folder]
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -119,14 +120,25 @@ export function render(template, config) {
   return html.replace('<!-- structured-data -->', () => structuredData(html, config));
 }
 
+// The address of each style, script and image carries a version, so that a new release never mixes with files the browser kept.
+async function versionOf(src) {
+  const hash = createHash('sha256');
+  for (const folder of ['css', 'images', 'js']) {
+    for (const name of (await readdir(resolve(src, folder))).sort()) hash.update(name).update(await readFile(resolve(src, folder, name)));
+  }
+  return hash.digest('hex').slice(0, 10);
+}
+
 export async function build(configFile = resolve(root, 'site.config.json'), out = resolve(root, 'dist')) {
   const src = resolve(root, 'src');
   const config = JSON.parse(await readFile(configFile, 'utf8'));
   const html = render(await readFile(resolve(src, 'index.html'), 'utf8'), config);
+  const version = await versionOf(src);
+  const page = html.replace(/((?:src|href)="(?:css|images|js)\/[^"?#]+)"/g, `$1?v=${version}"`);
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   await cp(src, out, { recursive: true, filter: (path) => basename(path) !== 'index.html' });
-  await writeFile(resolve(out, 'index.html'), html);
+  await writeFile(resolve(out, 'index.html'), page);
   // While the page has noindex, robots must still let crawlers in to read it. The sitemap waits for the indexing.
   const sitemap = config.indexable ? new URL('sitemap.xml', config.siteUrl).href : '';
   await writeFile(resolve(out, 'robots.txt'), `User-agent: *\nAllow: /\n${sitemap && `Sitemap: ${sitemap}\n`}`);

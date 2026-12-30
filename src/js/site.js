@@ -83,7 +83,9 @@ const state = {
   phrase: 0, marker: 'lilac', comment: '', stars: 4.5, reactions: ['Chorei', 'Obra-prima'], share: 'session', ground: 'cream', trophy: 'first-week',
 };
 const initial = structuredClone(state);
-const coverOf = (slug, size = '') => `images/cover-${slug}${size}.webp`;
+// Covers use the version the build gave to this script.
+const version = new URL(document.currentScript.src).search;
+const coverOf = (slug, size = '') => `images/cover-${slug}${size}.webp${version}`;
 const asClock = (seconds) => [seconds / 60, seconds % 60].map((value) => String(Math.floor(value)).padStart(2, '0')).join(':');
 const pagesRead = () => Math.max(3, Math.round(state.minutes * 0.8));
 const alarmAt = () => {

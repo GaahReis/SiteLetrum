@@ -193,3 +193,13 @@ test('configuração: recusa loja inválida e indexação incompleta', () => {
   assert.throws(() => render('', { storeUrl: STORE, siteUrl: 'https://example.com/', indexable: true }));
   assert.throws(() => render('', { privacyUrl: '#' }));
 });
+
+test('estilos, script e imagens levam a versão no endereço, para o navegador não misturar publicações', async () => {
+  const page = await open('preview', { width: 1440 });
+  const files = await page.$$eval('img[src], script[src], link[rel=stylesheet]', (all) => all.map((el) => el.getAttribute('src') ?? el.getAttribute('href')));
+  const versions = new Set(files.map((file) => /\?v=([0-9a-f]{10})$/.exec(file)?.[1]));
+  assert.ok(files.length > 50);
+  assert.equal(versions.size, 1);
+  assert.ok(!versions.has(undefined));
+  await page.context().close();
+});
