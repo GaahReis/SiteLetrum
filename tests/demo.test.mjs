@@ -221,9 +221,47 @@ test('biblioteca: cada filtro mostra os livros daquele status', async () => {
   assert.equal((await titles()).length, 2);
   await filter('Abandonados');
   assert.equal(await library.getByText('Nenhum livro em “Abandonados”').isVisible(), true);
-  assert.equal(await page.locator('[data-library] button').count(), 0);
   assert.deepEqual(page.problems, []);
   await page.context().close();
+});
+
+test('biblioteca: um livro abre o painel, e salvar o leva para o filtro do novo status', async () => {
+  for (const width of [1440, 390]) {
+    const page = await open('preview', { width });
+    const library = page.locator('#biblioteca');
+    const sheet = page.getByRole('dialog');
+    const titles = () => library.locator('.shelf__title:visible').allTextContents();
+    const book = (name) => library.getByRole('button', { name: `${name}: mudar status` });
+    await book('Drácula').click();
+    assert.equal(await sheet.getByRole('heading').textContent(), 'Drácula');
+    assert.equal(await sheet.getByText('420 páginas').isVisible(), true);
+    assert.equal(await sheet.getByRole('radio', { name: 'Lido' }).isChecked(), true);
+    assert.deepEqual(await axe(page), []);
+    assert.ok(await sheet.evaluate((el) => el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth), `painel inteiro em ${width}`);
+    await sheet.getByRole('radio', { name: 'Abandonado' }).check();
+    await page.keyboard.press('Escape');
+    assert.equal((await titles()).length, 4);
+    await book('Drácula').click();
+    await sheet.getByRole('radio', { name: 'Abandonado' }).check();
+    await sheet.getByRole('radio', { name: 'E-book' }).check();
+    await sheet.getByRole('button', { name: 'Salvar' }).click();
+    assert.equal(await sheet.isVisible(), false);
+    assert.deepEqual(await titles(), ['Drácula']);
+    assert.equal(await library.getByRole('radio', { name: 'Abandonados' }).isChecked(), true);
+    assert.equal(await book('Drácula').evaluate((el) => el === document.activeElement), true);
+    await page.keyboard.press('Enter');
+    assert.equal(await sheet.getByRole('radio', { name: 'E-book' }).isChecked(), true);
+    await sheet.getByRole('radio', { name: 'Lido' }).check();
+    await page.keyboard.press('Enter');
+    assert.equal((await titles()).length, 4);
+    assert.equal(await library.getByText('Lido 2 vezes').isVisible(), true);
+    await library.getByRole('radio', { name: 'Lendo' }).check();
+    await book('Um estudo em vermelho').click();
+    await sheet.getByRole('button', { name: 'Fechar' }).click();
+    assert.equal(await sheet.isVisible(), false);
+    assert.deepEqual(page.problems, []);
+    await page.context().close();
+  }
 });
 
 test('movimento reduzido: tudo pronto, sem transição e com as partes do Ler junto', async () => {

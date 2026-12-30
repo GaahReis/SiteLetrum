@@ -97,7 +97,7 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 | Sequência | Aceita até 3 dias seguidos sem leitura. O dia de descanso não aumenta a contagem | Dizer "dias de descanso", nunca "pausa". Não chamar de "ofensiva" |
 | Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
 | Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
-| Filtros da Biblioteca | Quero ler, Lendo, Lidos, Pausados, Abandonados e Favoritos. No livro, o status é Concluído, Pausado ou Abandonado | Nunca "Concluídos" no filtro |
+| Filtros da Biblioteca | Quero ler, Lendo, Lidos, Pausados, Abandonados e Favoritos. No painel do livro, o status é Quero ler, Lendo, Pausado, Lido ou Abandonado | Nunca "Concluídos" no filtro |
 | Anotação | Texto com página opcional | Mostrar "E se o Gato for o único que fala a verdade?" com "Página 81", como na tela do app |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
