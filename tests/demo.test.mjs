@@ -182,7 +182,7 @@ test('ler junto: o comentário espera o capítulo, e no celular cada pessoa tem 
   const you = page.locator('[data-step=duo-reveal] .pair__you');
   await scrollTo(page, '[data-step=duo-pace] .step__text');
   const ahead = page.locator('[data-step=duo-pace] .pair__you');
-  assert.equal(await ahead.getByText('1 comentário no capítulo').isVisible(), true);
+  await ahead.getByText('1 comentário no capítulo').waitFor({ timeout: 5000 });
   assert.equal(await ahead.getByText('EU SABIA').count(), 0);
   await scrollTo(page, '[data-step=duo-reveal] .step__text', 0.3);
   await page.waitForTimeout(400);

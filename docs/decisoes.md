@@ -58,7 +58,8 @@
 | S-50 | Saem as capas do painel do ano. No lugar, a capivara lê embaixo de uma árvore que passa pelas quatro estações enquanto o sol cruza o céu. Muda a S-48 | 30/12/2026 |
 | S-51 | O ano volta aos 365 quadrados preenchidos, com o total em horas, depois de testar pilhas, capas e estações. Vale a S-32 e saem a S-45 e as S-48 a S-50 | 30/12/2026 |
 | S-52 | O ano vira um calendário de parede com todos os dias marcados, que passa de janeiro a dezembro ao escolher os minutos. Muda a S-51 | 30/12/2026 |
-| S-53 | O topo das páginas usa o logo oficial em vetor, em preto, no lugar do nome escrito em Literata | 30/12/2026 |
+| S-53 | O topo e o rodapé usam o logo oficial em vetor, em preto, no lugar do nome escrito em Literata | 30/12/2026 |
+| S-54 | As dúvidas ficam em duas colunas em telas largas e o menu ganha o item Contato | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 

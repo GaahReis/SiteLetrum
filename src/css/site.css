@@ -385,9 +385,6 @@ html:not(.js) .js-only { display: none; }
 .faq details p { padding: 0 2.5rem 1.5rem 0; color: var(--ink-soft); }
 
 @media (min-width: 1024px) {
-  .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(3rem, 7vw, 7rem); align-content: start; }
-  .faq h2 { grid-row: 1 / span 7; }
-  .faq details { grid-column: 2; }
 }
 
 
@@ -999,13 +996,16 @@ textarea { caret-color: var(--violet); }
   .stop .icon { display: block; width: 0.9375rem; height: 0.9375rem; }
   .stop::before { content: ''; position: absolute; inset: -0.5rem; }
   .stop::after { content: attr(data-label); position: absolute; top: calc(100% + 0.375rem); padding: 0.25rem 0.75rem; border-radius: 1rem; background: var(--ink); color: #fff; font: 600 0.875rem / 1.4 var(--sans); white-space: nowrap; opacity: 0; pointer-events: none; }
+  .stop:first-child::after { left: -0.5rem; }
+  .stop:last-child::after { right: -0.5rem; }
   .stop:hover::after { opacity: 1; }
   .stop:hover { z-index: 2; background: var(--violet-deep); color: #fff; }
 }
 
 /* Contact page */
 .faq__contact { margin-top: 2rem; }
-@media (min-width: 900px) { .faq__contact { grid-column: 2; } }
+/* Two stacks, so opening a question moves only its own column */
+@media (min-width: 900px) { .faq__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; } }
 .contact-page { background: var(--lilac); }
 .contact { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 6vw, 5rem); }
 .contact h1 { font: 560 var(--text-h1) / 1.08 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
@@ -1022,5 +1022,8 @@ textarea { caret-color: var(--violet); }
 }
 
 /* The official wordmark, in the colour of its file */
-.site-header .brand { color: #000; }
+.brand { color: #000; }
 .brand__logo { display: block; width: auto; height: 1.5rem; }
+
+/* Six items and two buttons in one row */
+@media (min-width: 768px) and (max-width: 1199px) { .menu a { padding-inline: 0.4375rem; } }
