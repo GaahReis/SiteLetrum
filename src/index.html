@@ -81,6 +81,9 @@
         </ul>
       </nav>
       <a class="button button--small header-store" href="#baixar">Baixar o app</a>
+      <!-- if:instagram -->
+      <a class="button button--icon header-instagram" href="{{instagramUrl}}" rel="me" aria-label="Instagram do Letrum"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+      <!-- endif:instagram -->
     </div>
     <div class="reading-line" aria-hidden="true"></div>
     <a class="seal js-only" href="#duo-revela" data-seal aria-label="1 comentário no capítulo 8"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg></a>
@@ -717,7 +720,6 @@
   <footer class="site-footer">
     <div class="wrap site-footer__row">
       <p class="brand" translate="no">Letrum</p>
-      <p class="site-footer__note">Thata, os comentários e os números desta página são fictícios.</p>
       <ul>
         <!-- if:instagram -->
         <li><a class="button button--icon" href="{{instagramUrl}}" rel="me" aria-label="Instagram do Letrum"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
@@ -731,7 +733,6 @@
         <!-- if:terms -->
         <li><a href="{{termsUrl}}">Termos de uso</a></li>
         <!-- endif:terms -->
-        <li><a href="#inicio">Voltar ao início</a></li>
       </ul>
     </div>
   </footer>

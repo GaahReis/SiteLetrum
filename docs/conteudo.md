@@ -24,7 +24,7 @@ Começa com **"Frankenstein"**, de Mary Shelley, 20 minutos e modo Tempo. Os liv
 - **Capas:** ilustrações próprias, enviadas pelo dono, com "Letrum" como editora. A capa de uma edição atual e a imagem dos filmes podem ter direitos. Um estudo em vermelho ainda usa o desenho antigo em SVG.
 - **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "We're all mad here. I'm mad. You're mad." é do [capítulo 6 de Alice](https://etc.usf.edu/lit2go/1/alices-adventures-in-wonderland/16/chapter-vi-pig-and-pepper). "Beware, for I am fearless and therefore powerful." é do [capítulo 20 de Frankenstein](https://etc.usf.edu/lit2go/128/frankenstein-or-the-modern-prometheus/2310/chapter-20).
 - **Páginas:** de edições de exemplo, definidas em `src/js/site.js`.
-- **Leitores:** Thata, os comentários, a resenha e os números são fictícios, e o rodapé diz isso.
+- **Leitores:** Thata, os comentários, a resenha e os números são fictícios.
 
 ## Seções
 

@@ -424,6 +424,12 @@ new IntersectionObserver(([entry]) => {
   $('.header-store').classList.toggle('is-visible', passed);
 }).observe($('.hero .actions'));
 
+// The footer has its own Instagram button, so the one in the header leaves when the footer arrives.
+const instagram = $('.header-instagram');
+if (instagram) new IntersectionObserver(([entry]) => {
+  instagram.classList.toggle('is-hidden', entry.isIntersecting);
+}).observe($('.site-footer'));
+
 // The scroll engine: one passive listener, one frame, and work only for the scenes near the screen.
 const steps = $$('.step').map((step) => ({
   step, text: $('.step__text', step), stage: $('.step__stage', step), pair: $('.pair', step),
