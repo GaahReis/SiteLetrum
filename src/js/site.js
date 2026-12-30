@@ -117,7 +117,6 @@ const paint = () => {
   write($('[data-marker-name]'), MARKERS[state.marker]);
   const session = $('[data-journey]');
   for (const name of Object.keys(MARKERS)) session.classList.toggle(`marked--${name}`, name === state.marker);
-  session.dataset.room = state.sound;
   for (const panel of $$('[data-tool]')) panel.classList.toggle('is-gone', panel.dataset.tool !== state.tool);
   for (const item of $$('[data-trophy]')) item.classList.toggle('is-gone', item.dataset.trophy !== state.trophy);
   for (const panel of $$('[data-share]')) panel.classList.toggle('is-gone', panel.dataset.share !== state.share);
@@ -474,14 +473,14 @@ const steps = $$('.step').map((step) => ({
 const wide = matchMedia('(min-width: 900px) and (min-height: 560px)');
 const wideDuo = matchMedia('(min-width: 1100px) and (min-height: 560px)');
 const journey = $('[data-journey]');
-// The light of the journey in each scene. On the way back it changes back.
-const LIGHT = { timer: 'night', tools: 'night', note: 'night', done: 'dusk', 'duo-invite': 'dusk', 'duo-pace': 'deep', 'duo-reveal': 'open', review: 'paper', share: 'paper' };
+// The reading session and Ler junto are purple. The other scenes are on the book page.
+const PURPLE = ['timer', 'tools', 'note', 'done', 'duo-invite', 'duo-pace', 'duo-reveal'];
 $('.story--deep').classList.remove('story--deep');
 const setLight = (step) => {
-  const light = LIGHT[step] ?? 'mist';
+  const light = PURPLE.includes(step) ? 'purple' : 'paper';
   if (journey.dataset.light === light) return;
   journey.dataset.light = light;
-  journey.classList.toggle('is-night', !['mist', 'paper'].includes(light));
+  journey.classList.toggle('is-night', light === 'purple');
 };
 const seal = $('[data-seal]');
 const readingLine = $('.reading-line');
