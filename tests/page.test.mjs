@@ -243,7 +243,7 @@ test('estilos, script e imagens levam a versão no endereço, para o navegador n
 });
 
 test('o menu cabe em uma linha em tablets e computadores', async () => {
-  for (const [width, height] of [[768, 130], [1024, 90], [1200, 90], [1440, 90]]) {
+  for (const [width, height] of [[768, 130], [1024, 96], [1200, 96], [1440, 96]]) {
     const page = await open('published', { width });
     assert.equal(await page.locator('.menu ul').evaluate((list) => list.offsetHeight), 44, `menu em ${width}`);
     const header = await page.locator('.site-header').evaluate((element) => element.offsetHeight);

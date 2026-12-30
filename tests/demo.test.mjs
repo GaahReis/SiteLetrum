@@ -532,3 +532,12 @@ test('nas partes roxas, a tela do telefone é clara e se destaca do fundo', asyn
   assert.deepEqual([...new Set(screens)], ['rgb(245, 241, 252)']);
   await page.context().close();
 });
+
+test('no computador, a linha do topo fica toda dentro da faixa clara', async () => {
+  const page = await open('preview');
+  await scrollTo(page, '[data-step=timer] .step__text', 0.4);
+  const bottom = await page.locator('.site-header').evaluate((header) => header.getBoundingClientRect().bottom);
+  const parts = await page.locator('.reading-line, .stop, .seal').evaluateAll((all) => all.map((el) => el.getBoundingClientRect().bottom));
+  assert.ok(parts.every((part) => part <= bottom), `${Math.max(...parts)} > ${bottom}`);
+  await page.context().close();
+});
