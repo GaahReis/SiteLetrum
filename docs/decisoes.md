@@ -48,6 +48,7 @@
 | S-40 | No celular, o Ler junto mostra as duas pessoas ao mesmo tempo, uma embaixo da outra, em vez de um telefone que troca de dono com a rolagem | 29/12/2026 |
 | S-41 | A anotação aparece na folha pautada do app: furos, linhas de caderno e fita do marcador | 29/12/2026 |
 | S-42 | O Instagram oficial, @letrum.app, entra no rodapé e nos dados estruturados. É só um link: nada do Instagram carrega na página | 30/12/2026 |
+| S-43 | Os botões das lojas usam o símbolo de cada uma, e o Instagram vira botão com o ícone dele | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 
