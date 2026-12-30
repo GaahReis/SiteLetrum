@@ -12,26 +12,6 @@ const emit = (name, detail = {}, once = false) => {
   document.dispatchEvent(new CustomEvent('letrum:demo', { detail: { name, ...detail } }));
 };
 
-// Menu on narrow screens.
-const menuButton = $('.menu-button');
-const menu = $('.menu');
-const setMenu = (open) => {
-  menuButton.setAttribute('aria-expanded', String(open));
-  menu.classList.toggle('is-open', open);
-};
-menuButton.hidden = false;
-menuButton.addEventListener('click', () => {
-  setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
-});
-menu.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || menuButton.getAttribute('aria-expanded') !== 'true') return;
-  setMenu(false);
-  menuButton.focus();
-});
-
 // What each book brings to the scenes. The excerpts are in the page itself.
 const BOOKS = {
   'dom-quixote': {
@@ -124,7 +104,6 @@ const paint = () => {
     review: state.stars && state.stars < 3 ? LOW_REVIEW : book.review,
   };
   for (const node of bound) if (node.dataset.b in values) write(node, values[node.dataset.b]);
-  openFan();
   $('[data-original]').lang = book.lang ?? 'en';
   for (const image of covers) if (!image.src.endsWith(coverOf(state.book))) image.src = coverOf(state.book);
   const before = READ_BEFORE.filter((slug) => slug !== state.book).slice(0, 3);
@@ -175,30 +154,39 @@ const set = (change) => {
   schedule();
 };
 
-// A year of reading: more minutes open more covers, with the chosen book on top.
-const FAN = { 5: 2, 10: 3, 20: 4, 30: 5, 60: 6 };
-const fan = ['moby-dick', 'dracula', 'alice', 'dom-quixote', 'orgulho-e-preconceito', 'frankenstein'].map((slug) => {
-  const image = Object.assign(new Image(560, 840), { alt: '', loading: 'lazy', src: coverOf(slug) });
-  image.dataset.slug = slug;
-  return image;
-});
-$('[data-fan]').append(...fan);
-const openFan = (count = FAN[state.minutes]) => {
-  const order = [...fan.filter((image) => image.dataset.slug !== state.book), ...fan.filter((image) => image.dataset.slug === state.book)];
-  const hidden = order.length - count;
-  $('[data-fan]').style.setProperty('--n', count);
-  order.forEach((image, index) => {
-    image.style.setProperty('--at', Math.max(0, index - hidden));
-    image.style.zIndex = index;
-    image.classList.toggle('is-out', index < hidden);
-  });
-};
-
 // Choosing the minutes makes the year go by, from January to December, while the books add up.
-const YEAR_TIME = 2400;
+const YEAR_TIME = 4200;
+// The seasons of Brazil: summer in January, autumn in April, winter in July and spring in October.
+const SEASONS = [
+  { at: 0, leaf: [79, 174, 116], hill: [61, 138, 99], crown: 1, bloom: 0 },
+  { at: 0.18, leaf: [79, 174, 116], hill: [61, 138, 99], crown: 1, bloom: 0 },
+  { at: 0.32, leaf: [236, 142, 62], hill: [176, 116, 74], crown: 1, bloom: 0 },
+  { at: 0.48, leaf: [214, 104, 62], hill: [226, 220, 246], crown: 0, bloom: 0 },
+  { at: 0.6, leaf: [240, 150, 190], hill: [226, 220, 246], crown: 0, bloom: 0.4 },
+  { at: 0.76, leaf: [240, 150, 190], hill: [104, 170, 110], crown: 1, bloom: 1 },
+  { at: 0.95, leaf: [79, 174, 116], hill: [61, 138, 99], crown: 1, bloom: 0 },
+  { at: 1, leaf: [79, 174, 116], hill: [61, 138, 99], crown: 1, bloom: 0 },
+];
+const between = (part, from, to) => Math.min(1, Math.max(0, (part - from) / (to - from)));
+const paintSeason = (part) => {
+  const next = Math.max(1, SEASONS.findIndex(({ at }) => at >= part));
+  const [a, b] = [SEASONS[next - 1], SEASONS[next]];
+  const mix = between(part, a.at, b.at);
+  const number = (key) => a[key] + (b[key] - a[key]) * mix;
+  const color = (key) => `rgb(${a[key].map((value, index) => Math.round(value + (b[key][index] - value) * mix)).join(' ')})`;
+  const set = (name, value) => year.style.setProperty(name, value);
+  set('--leaf', color('leaf'));
+  set('--hill', color('hill'));
+  set('--crown', number('crown').toFixed(3));
+  set('--bloom', number('bloom').toFixed(3));
+  set('--fall', between(part, 0.26, 0.5).toFixed(3));
+  set('--fall-on', Number(part > 0.26 && part < 0.54));
+  set('--snow', between(part, 0.42, 0.66).toFixed(3));
+  set('--snow-on', Math.min(between(part, 0.42, 0.47), 1 - between(part, 0.6, 0.66)).toFixed(3));
+};
 const year = $('[data-year]');
 const months = $$('[data-months] span');
-const sun = $('.months__sun');
+const sun = $('.scene__sun');
 let yearFrame = 0;
 const showYear = (part) => {
   const done = part >= 1;
@@ -206,10 +194,10 @@ const showYear = (part) => {
   year.style.setProperty('--day', Math.sin(Math.PI * part).toFixed(4));
   year.setAttribute('aria-busy', String(!done));
   months.forEach((month, index) => month.classList.toggle('is-past', index <= part * 11));
-  sun.classList.toggle('is-moon', part > 0.8);
+  sun.classList.toggle('is-moon', part > 0.88);
+  paintSeason(part);
   write($('[data-b=books]', year), Math.round(booksInYear() * part));
   write($('[data-b=hours]', year), Math.round((state.minutes * 365 * part) / 60));
-  openFan(Math.max(1, Math.round(FAN[state.minutes] * part)));
 };
 const passYear = () => {
   cancelAnimationFrame(yearFrame);
@@ -221,7 +209,7 @@ const passYear = () => {
   const tick = (now) => {
     start ??= now;
     const time = Math.min(1, (now - start) / YEAR_TIME);
-    showYear(time * time * (3 - 2 * time));
+    showYear(time);
     if (time < 1) yearFrame = requestAnimationFrame(tick);
   };
   showYear(0);

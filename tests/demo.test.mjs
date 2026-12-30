@@ -231,7 +231,8 @@ test('movimento reduzido: tudo pronto, sem transição e com as partes do Ler ju
   await settle(page);
   assert.equal(await page.locator('[data-goal-read]').textContent(), '20');
   assert.equal(await page.locator('.pair__one:visible').count(), 5);
-  assert.equal(await page.locator('.fan img:not(.is-out)').count(), 4);
+  await page.locator('[name=minutes][value="60"]').check();
+  assert.match(await page.locator('.time__sum').textContent(), /58 livros/);
   const moving = await page.$$eval('main *', (all) => all.filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01).length);
   assert.equal(moving, 0);
   await page.context().close();
@@ -349,18 +350,13 @@ test('ao escolher os minutos, o ano passa de janeiro a dezembro e os livros se s
   await page.context().close();
 });
 
-test('o leque abre mais capas com mais minutos, com o livro escolhido na frente', async () => {
+test('a frase do ano acompanha os minutos escolhidos', async () => {
   const page = await open('preview');
-  for (const [minutes, books, covers] of [[5, 5, 2], [10, 10, 3], [20, 19, 4], [30, 29, 5], [60, 58, 6]]) {
+  for (const [minutes, books, hours] of [[5, 5, 30], [10, 10, 61], [20, 19, 122], [30, 29, 183], [60, 58, 365]]) {
     await page.locator(`[name=minutes][value="${minutes}"]`).check();
     await page.locator('[data-year][aria-busy=false]').waitFor();
-    assert.equal(await page.locator('.fan img:not(.is-out)').count(), covers);
-    assert.equal(await page.locator('[data-months] .is-past').count(), 12);
-    assert.match(await page.locator('.time__sum').textContent(), new RegExp(`cerca de ${books} livros`));
+    assert.match(await page.locator('.time__sum').textContent(), new RegExp(`cerca de ${books} livros.*São ${hours} horas`));
   }
-  await page.locator('[name=book][value=dracula]').check({ force: true });
-  const front = await page.locator('.fan img').evaluateAll((all) => all.sort((a, b) => b.style.zIndex - a.style.zIndex)[0].dataset.slug);
-  assert.equal(front, 'dracula');
   await page.context().close();
 });
 
