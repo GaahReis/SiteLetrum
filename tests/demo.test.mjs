@@ -21,6 +21,7 @@ test('o livro e o tempo escolhidos aparecem iguais em todas as cenas', async () 
       const minutes = [5, 10, 20, 30, 60, 20][index];
       await page.locator(`[name=book][value="${book}"]`).check();
       await page.locator(`[name=minutes][value="${minutes}"]`).check();
+      await page.locator('[data-year][aria-busy=false]').waitFor();
       await settle(page);
       assert.equal((await texts(page, 'title')).length, 1, book);
       assert.deepEqual(await texts(page, 'minutes'), [String(minutes)]);
@@ -230,7 +231,9 @@ test('movimento reduzido: tudo pronto, sem transição e com as partes do Ler ju
   await settle(page);
   assert.equal(await page.locator('[data-goal-read]').textContent(), '20');
   assert.equal(await page.locator('.pair__one:visible').count(), 5);
-  assert.equal(await page.locator('.days .is-on').count(), 365);
+  await page.locator('[name=minutes][value="60"]').check();
+  assert.match(await page.locator('.time__sum').textContent(), /365 horas/);
+  assert.equal(await page.locator('.sheet__month').textContent(), 'Dezembro');
   const moving = await page.$$eval('main *', (all) => all.filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01).length);
   assert.equal(moving, 0);
   await page.context().close();
@@ -330,15 +333,24 @@ test('o menu mostra onde a pessoa está', async () => {
   await page.context().close();
 });
 
-test('o ano fica com os 365 quadrados preenchidos', async () => {
+test('o calendário vira de janeiro a dezembro e o total de horas chega ao fim', async () => {
   const page = await open('preview');
-  await page.locator('[data-year]').scrollIntoViewIfNeeded();
-  await scrollTo(page, '[data-year]');
-  const filled = await page.locator('[data-days] .is-on').evaluateAll(async (items) => {
-    await Promise.all(document.getAnimations().map((item) => item.finished.catch(() => {})));
-    return items.filter((item) => getComputedStyle(item).backgroundColor === 'rgb(90, 53, 181)').length;
+  assert.equal(await page.locator('.sheet__month').textContent(), 'Dezembro');
+  await page.evaluate(() => {
+    window.months = [];
+    new MutationObserver(() => {
+      const month = document.querySelector('.calendar__pages .sheet:last-child .sheet__month').textContent;
+      if (window.months.at(-1) !== month) window.months.push(month);
+    }).observe(document.querySelector('.calendar__pages'), { childList: true });
   });
-  assert.equal(filled, 365);
+  await page.locator('[name=minutes][value="30"]').check();
+  await page.locator('[name=minutes][value="60"]').check();
+  await page.locator('[data-year][aria-busy=false]').waitFor();
+  const months = await page.evaluate(() => window.months);
+  assert.deepEqual(months.slice(-12), ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']);
+  assert.equal(await page.locator('.sheet').count(), 1);
+  assert.equal(await page.locator('.sheet .is-read').count(), 31);
+  assert.match(await page.locator('.time__sum').textContent(), /cerca de 365 horas/);
   await page.context().close();
 });
 
