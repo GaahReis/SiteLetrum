@@ -407,7 +407,7 @@ html:not(.js) .js-only { display: none; }
   .hero .store { min-width: 8rem; }
 }
 .hero__board { margin-top: clamp(1.75rem, 4svh, 3rem); border-bottom: 0.75rem solid var(--ink); }
-.hero__scene { --shelf: min(23rem, (100vw - 2 * var(--margin)) * 0.52); position: relative; scroll-margin-top: 6rem; }
+.hero__scene { --shelf: min(23rem, (100vw - 2 * var(--margin)) * 0.76); position: relative; scroll-margin-top: 6rem; }
 .hero legend { margin-bottom: 1rem; font-weight: 600; }
 .shelf-row { display: flex; align-items: flex-end; }
 .spine { --bh: calc(var(--shelf) * var(--h) / 880); --sw: calc(var(--shelf) * var(--w) / 880); position: relative; flex: none; width: var(--sw); height: var(--bh); perspective: 70rem; cursor: pointer; }
