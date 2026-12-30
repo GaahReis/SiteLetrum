@@ -251,3 +251,17 @@ test('o menu cabe em uma linha em tablets e computadores', async () => {
     await page.context().close();
   }
 });
+
+test('no computador, a abertura cabe na primeira tela, com o livro escolhido e o botão', async () => {
+  for (const [width, height] of [[1024, 650], [1280, 640], [1366, 650], [1536, 730], [1691, 821], [1920, 950], [2030, 985], [2537, 1231]]) {
+    const page = await open('preview', { width });
+    await page.setViewportSize({ width, height });
+    const place = await page.evaluate(() => {
+      const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+      return { button: box('.hero__pick .button').bottom, stores: box('.hero .stores').bottom, note: box('.marina__says').top };
+    });
+    assert.ok(place.button <= height - 16, `Começar a ler em ${width}×${height}: ${place.button}`);
+    assert.ok(place.stores <= place.note, `lojas sobre o recado em ${width}×${height}`);
+    await page.context().close();
+  }
+});

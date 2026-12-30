@@ -64,6 +64,7 @@
 | S-56 | A abertura mantém "Toda história começa com uma página." e os dois botões. A frase ao lado passa a terminar com "leia com amigos, sem spoiler." O título "Acompanhe suas leituras e leia junto, sem spoiler." foi testado no ar e retirado | 30/12/2026 |
 | S-57 | O telefone da sessão de leitura passa a ter a tela clara. A tela escura sumia no fundo roxo | 30/12/2026 |
 | S-58 | No computador, a linha do topo e os ícones ficam dentro da faixa clara, sem encostar nas partes roxas | 30/12/2026 |
+| S-59 | No computador, a abertura cabe inteira na primeira tela: título, botões, estante, livro escolhido e "Começar a ler" | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 
