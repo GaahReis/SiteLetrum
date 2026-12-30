@@ -76,7 +76,7 @@ test('sequência: os textos do escudo são os do app e nunca aparece dia perdido
     await scrollTo(page, '[data-step=streak] .step__text', at);
     seen.add(await page.locator('[data-shield-text]').textContent());
   }
-  assert.deepEqual([...seen], ['Você tem 3 dias de pausa.', 'Restam 2 dias de pausa.', 'Resta 1 dia de pausa.', 'Você tem 3 dias de pausa.'].filter((text, index, all) => all.indexOf(text) === index));
+  assert.deepEqual([...seen], ['Você tem 3 dias de descanso.', 'Restam 2 dias de descanso.', 'Resta 1 dia de descanso.', 'Você tem 3 dias de descanso.'].filter((text, index, all) => all.indexOf(text) === index));
   assert.equal(await page.locator('[data-streak-count]').textContent(), '6');
   await page.context().close();
 });

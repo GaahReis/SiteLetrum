@@ -250,7 +250,7 @@ const scenes = {
     const left = last.contains('day--rest') ? 3 - visible.filter((day) => day.classList.contains('day--rest')).length : 3;
     write($('[data-streak-count]'), read);
     write($('[data-streak-count]').nextSibling, read === 1 ? ' dia de leitura' : ' dias seguidos de leitura');
-    write($('[data-shield-text]'), { 3: 'Você tem 3 dias de pausa.', 2: 'Restam 2 dias de pausa.', 1: 'Resta 1 dia de pausa.' }[left]);
+    write($('[data-shield-text]'), { 3: 'Você tem 3 dias de descanso.', 2: 'Restam 2 dias de descanso.', 1: 'Resta 1 dia de descanso.' }[left]);
     [...$('[data-meter]').children].forEach((part, index) => part.classList.toggle('is-on', index < left));
   },
   timer(progress) {
