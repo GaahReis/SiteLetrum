@@ -181,7 +181,7 @@ test('o Instagram do cabeçalho some quando o do rodapé aparece, e volta ao sub
   assert.equal(await top.isVisible(), true);
   await page.locator('.site-footer').scrollIntoViewIfNeeded();
   await top.waitFor({ state: 'hidden' });
-  assert.equal(await page.locator('.site-footer .button--icon').isVisible(), true);
+  assert.equal(await page.locator('.site-footer [aria-label^=Instagram]').isVisible(), true);
   await page.locator('#biblioteca').scrollIntoViewIfNeeded();
   await top.waitFor({ state: 'visible' });
   await page.context().close();
@@ -189,7 +189,7 @@ test('o Instagram do cabeçalho some quando o do rodapé aparece, e volta ao sub
 
 test('contato: a mensagem chega pronta ao e-mail, sem o site guardar nada', async () => {
   const page = await open('published', { width: 390 });
-  await page.getByRole('contentinfo').getByRole('link', { name: 'Contato' }).click();
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Fale conosco' }).click();
   await page.getByRole('heading', { level: 1, name: 'Fale conosco' }).waitFor();
   await page.getByRole('button', { name: 'Menu' }).click();
   assert.deepEqual(await page.locator('.menu a:visible').allTextContents(), ['Como funciona', 'Sessão', 'Ler junto', 'Biblioteca', 'Dúvidas', 'Baixar o app']);
