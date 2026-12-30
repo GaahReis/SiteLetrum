@@ -117,8 +117,7 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 
 | Papel | Texto |
 |---|---|
-| Principal | Escolher um livro |
-| Secundária | Conhecer o Letrum |
+| Abertura | Só os botões das lojas e, junto da estante, Começar a ler |
 | Final | Experimentar novamente |
 | Disponibilidade | Em breve na Google Play e Em breve na App Store. Ao tocar: O Letrum ainda não está na Google Play. Chega em breve. |
 

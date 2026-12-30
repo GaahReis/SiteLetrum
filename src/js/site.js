@@ -457,7 +457,7 @@ const resetLibrary = () => {
 new IntersectionObserver(([entry]) => {
   const passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
   $('.header-store').classList.toggle('is-visible', passed);
-}).observe($('.hero .actions'));
+}).observe($('.hero .stores'));
 
 // The footer has its own Instagram button, so the one in the header leaves when the footer arrives.
 const instagram = $('.header-instagram');
@@ -591,11 +591,11 @@ const restart = () => {
   resetLibrary();
 };
 
-// "Escolher um livro" goes to the shelf and puts the focus on the chosen book.
-for (const link of $$('[data-pick-book], [data-again]')) {
+// "Experimentar novamente" starts over, goes to the shelf and puts the focus on the chosen book.
+for (const link of $$('[data-again]')) {
   link.addEventListener('click', (event) => {
     event.preventDefault();
-    if ('again' in link.dataset) restart();
+    restart();
     $('#estante').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
     const books = $$('[name="book"]');
     books.find((input) => input.checked).focus({ preventScroll: true });

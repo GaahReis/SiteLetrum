@@ -392,13 +392,12 @@ html:not(.js) .js-only { display: none; }
 .soon { width: 100%; font-size: 0.9375rem; font-weight: 550; }
 .soon:empty { position: absolute; }
 .wrap > .stores { margin-top: 2.5rem; }
-.hero .stores { margin-top: 1.25rem; }
+.hero .stores { margin-top: 1.5rem; }
 @media (min-width: 900px) and (max-width: 1199px) {
   .hero .stores { flex-wrap: nowrap; }
   .hero .store { flex: 1 1 auto; gap: 0.5rem; padding-inline: 0.75rem; font-size: 1rem; white-space: nowrap; }
   .hero .stores:has(.soon:not(:empty)) { flex-wrap: wrap; }
   .hero .store { min-width: 8rem; }
-  .hero .actions { column-gap: 1rem; }
 }
 .hero__board { margin-top: clamp(1.75rem, 4svh, 3rem); border-bottom: 0.75rem solid var(--ink); }
 .hero__scene { --shelf: min(23rem, (100vw - 2 * var(--margin)) * 0.76); position: relative; scroll-margin-top: 6rem; }
