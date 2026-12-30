@@ -489,7 +489,6 @@ const update = () => {
     const progress = sticky ? clamp((height * 0.62 - box.top) / (height * 0.6)) : clamp((height * (item.pair ? 0.7 : 0.8) - box.top) / (height * 0.5));
     if (redraw) item.progress = -1;
     drawStep(item, calm.matches ? 1 : progress);
-    if (item.pair) item.pair.classList.toggle('is-second', !sticky && box.top < height * 0.16);
     if (progress > 0.9 && box.top < height && box.bottom > 0) {
       const event = DONE[item.step.dataset.step];
       if (event) emit(event, {}, true);

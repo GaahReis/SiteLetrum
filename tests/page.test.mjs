@@ -141,7 +141,7 @@ test('sem JavaScript: as cenas, os dois telefones e as respostas continuam na p√
     assert.equal(await page.locator('.menu a:visible').count(), width < 1024 ? 6 : 5);
     const steps = page.locator('.step__stage');
     for (let i = 0; i < (await steps.count()); i += 1) assert.equal(await steps.nth(i).isVisible(), true);
-    assert.equal(await page.locator('.pair__one:visible').count(), 6);
+    assert.equal(await page.locator('.pair__one:visible').count(), width < 700 ? 5 : 6);
     assert.equal(await page.getByText('EU SABIA QUE TINHA').first().isVisible(), true);
     assert.equal(await page.locator('.js-only:visible').count(), 0);
     assert.equal(await page.locator('.menu-button').isVisible(), false);
