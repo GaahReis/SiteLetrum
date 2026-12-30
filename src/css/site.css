@@ -849,6 +849,8 @@ html:not(.js) .phrases input { display: none; }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .site-footer li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--violet-deep); font-size: 1rem; text-underline-offset: 0.3em; }
 .site-footer li a:hover, .site-footer li a:active { color: var(--ink); }
+.site-footer li .button, .site-footer li .button:is(:hover, :active) { color: #fff; font-weight: 600; }
+.site-footer ul { align-items: center; margin-block: 0.5rem; }
 
 /* Motion follows the scroll or a choice. With reduced motion, every step shows its final state. */
 @media (prefers-reduced-motion: no-preference) {

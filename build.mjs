@@ -16,9 +16,11 @@ const isStoreUrl = (value) =>
 const isAppStoreUrl = (value) =>
   /^https:\/\/apps\.apple\.com\/(?:[\w-]+\/)*id\d+/.test(value);
 
+const STORE_ICONS = { 'Google Play': 'i-google-play', 'App Store': 'i-app-store' };
+
 // The links come from site.config.json. Before them, each store has a button that answers "em breve".
 const storeLink = (name, url) =>
-  `<a class="store" href="${escapeHtml(url)}"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span><small>Baixar na</small> ${name}</span></a>`;
+  `<a class="store" href="${escapeHtml(url)}"><svg class="icon" aria-hidden="true"><use href="#${STORE_ICONS[name]}"/></svg><span><small>Baixar na</small> ${name}</span></a>`;
 
 // The same features the page shows, for search and answer engines.
 const FEATURES = [
@@ -32,7 +34,7 @@ const FEATURES = [
 ];
 
 const soonButton = (name) =>
-  `<button class="store" type="button" data-soon="${name}"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span><small>Em breve na</small> ${name}</span></button>`;
+  `<button class="store" type="button" data-soon="${name}"><svg class="icon" aria-hidden="true"><use href="#${STORE_ICONS[name]}"/></svg><span><small>Em breve na</small> ${name}</span></button>`;
 
 // Search engines read the app and the questions from here. No price, rating or download count.
 const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl, instagramUrl }) => {
