@@ -1020,3 +1020,7 @@ textarea { caret-color: var(--violet); }
   .contact { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 7vw, 7rem); }
   .contact__intro img { display: block; }
 }
+
+/* The official wordmark, in the colour of its file */
+.site-header .brand { color: #000; }
+.brand__logo { display: block; width: auto; height: 1.5rem; }
