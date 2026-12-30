@@ -15,13 +15,44 @@ const isStoreUrl = (value) =>
 const isAppStoreUrl = (value) =>
   /^https:\/\/apps\.apple\.com\/(?:[\w-]+\/)*id\d+/.test(value);
 
-// A store without a public link shows a disabled button.
-const storeButton = (name, url) => {
-  const label = (text) =>
-    `<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span><small>${text}</small> ${name}</span>`;
-  return url
-    ? `<a class="store" href="${escapeHtml(url)}">${label('Baixar na')}</a>`
-    : `<button class="store" type="button" disabled>${label('Em breve na')}</button>`;
+// Only real links become buttons: Google Play, App Store and the beta, in site.config.json.
+const storeLink = (name, url) =>
+  `<a class="store" href="${escapeHtml(url)}"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span><small>Baixar na</small> ${name}</span></a>`;
+
+// The same features the page shows, for search and answer engines.
+const FEATURES = [
+  'Biblioteca com status de leitura e releituras',
+  'Cronômetro com Tempo, Pomodoro, Páginas, Livre e Despertador',
+  'Meta do dia e meta anual',
+  'Anotações e citações',
+  'Avaliação com estrelas, resenha e reações',
+  'Ler junto, com comentários por capítulo e sem spoiler',
+  'Conquistas de leitura',
+];
+
+// Search engines read the app and the questions from here. No price, rating or download count.
+const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl }) => {
+  const plain = (value) => value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const description = /<meta name="description" content="([^"]+)"/.exec(html)?.[1];
+  const site = { '@type': 'WebSite', name: 'Letrum', description, inLanguage: 'pt-BR', url: siteUrl };
+  const app = {
+    '@type': 'MobileApplication',
+    name: 'Letrum',
+    description,
+    applicationCategory: 'LifestyleApplication',
+    featureList: FEATURES,
+    operatingSystem: 'Android, iOS',
+    inLanguage: 'pt-BR',
+    ...(siteUrl && { url: siteUrl }),
+    ...(shareImage && { image: shareImage }),
+    ...((storeUrl || appStoreUrl) && { installUrl: storeUrl || appStoreUrl }),
+  };
+  const questions = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(
+    ([, name, text]) => ({ '@type': 'Question', name: plain(name), acceptedAnswer: { '@type': 'Answer', text: plain(text) } }),
+  );
+  const graph = [...(siteUrl ? [site] : []), app, ...(questions.length ? [{ '@type': 'FAQPage', mainEntity: questions }] : [])];
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+  return `<script type="application/ld+json">${json}</script>`;
 };
 
 export function render(template, config) {
@@ -32,7 +63,7 @@ export function render(template, config) {
   if (appStoreUrl && !isAppStoreUrl(appStoreUrl)) {
     throw new Error('appStoreUrl precisa ser a ficha pública da App Store.');
   }
-  for (const key of ['privacyUrl', 'termsUrl', 'siteUrl', 'shareImage']) {
+  for (const key of ['betaUrl', 'privacyUrl', 'termsUrl', 'siteUrl', 'shareImage']) {
     if (config[key] && !config[key].startsWith('https://')) {
       throw new Error(`${key} precisa começar com https://`);
     }
@@ -40,8 +71,11 @@ export function render(template, config) {
   if (supportUrl && !/^(https:\/\/|mailto:)/.test(supportUrl)) {
     throw new Error('supportUrl precisa começar com https:// ou mailto:');
   }
-  if (config.indexable && !((storeUrl || appStoreUrl) && siteUrl && config.privacyUrl && config.termsUrl)) {
-    throw new Error('Para indexar, preencha a loja, o endereço do site e as páginas legais.');
+  if (config.indexable && !siteUrl) {
+    throw new Error('Para indexar, preencha o endereço do site.');
+  }
+  if (config.indexable && (storeUrl || appStoreUrl) && !(config.privacyUrl && config.termsUrl)) {
+    throw new Error('Para indexar com link de loja, preencha as páginas legais.');
   }
 
   const values = {
@@ -49,19 +83,29 @@ export function render(template, config) {
     supportLabel: supportUrl.startsWith('mailto:') ? 'Enviar e-mail ao suporte' : 'Ajuda',
   };
   const flags = {
-    store: Boolean(storeUrl || appStoreUrl),
+    store: Boolean(storeUrl || appStoreUrl || config.betaUrl),
+    nostore: !(storeUrl || appStoreUrl || config.betaUrl),
     support: Boolean(supportUrl),
     privacy: Boolean(config.privacyUrl),
     terms: Boolean(config.termsUrl),
     site: Boolean(siteUrl),
     share: Boolean(siteUrl && shareImage),
     noindex: !config.indexable,
+    index: Boolean(config.indexable),
+    verified: Boolean(config.googleVerification),
   };
 
-  const stores = `<div class="stores">${storeButton('Google Play', storeUrl)}${storeButton('App Store', appStoreUrl)}</div>`;
+  const links = [
+    config.betaUrl && `<a class="button" href="${escapeHtml(config.betaUrl)}" data-beta>Participar do beta</a>`,
+    storeUrl && storeLink('Google Play', storeUrl),
+    appStoreUrl && storeLink('App Store', appStoreUrl),
+  ].filter(Boolean);
+  const stores = links.length ? `<div class="stores">${links.join('')}</div>` : '';
+  const soon = '<p class="soon">Em breve para Android e iPhone</p>';
 
-  return template
-    .replaceAll('<!-- stores -->', stores)
+  const html = template
+    .replaceAll('<!-- stores -->', stores || soon)
+    .replaceAll('<!-- stores-live -->', stores)
     .replace(/[ \t]*<!-- if:(\w+) -->\n([\s\S]*?)[ \t]*<!-- endif:\1 -->\n/g, (_, flag, body) => {
       if (!(flag in flags)) throw new Error(`Condição desconhecida: ${flag}`);
       return flags[flag] ? body : '';
@@ -70,6 +114,7 @@ export function render(template, config) {
       if (!values[key]) throw new Error(`Valor ausente na configuração: ${key}`);
       return escapeHtml(values[key]);
     });
+  return html.replace('<!-- structured-data -->', () => structuredData(html, config));
 }
 
 export async function build(configFile = resolve(root, 'site.config.json'), out = resolve(root, 'dist')) {
@@ -80,6 +125,15 @@ export async function build(configFile = resolve(root, 'site.config.json'), out 
   await mkdir(out, { recursive: true });
   await cp(src, out, { recursive: true, filter: (path) => basename(path) !== 'index.html' });
   await writeFile(resolve(out, 'index.html'), html);
+  // While the page has noindex, robots must still let crawlers in to read it. The sitemap waits for the indexing.
+  const sitemap = config.indexable ? new URL('sitemap.xml', config.siteUrl).href : '';
+  await writeFile(resolve(out, 'robots.txt'), `User-agent: *\nAllow: /\n${sitemap && `Sitemap: ${sitemap}\n`}`);
+  if (sitemap) {
+    await writeFile(
+      resolve(out, 'sitemap.xml'),
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escapeHtml(config.siteUrl)}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url></urlset>\n`,
+    );
+  }
   return out;
 }
 

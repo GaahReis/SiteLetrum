@@ -1,14 +1,15 @@
 # Conteúdo
 
-> **Resumo:** a página convida a abrir o livro e continuar de onde parou. A leitura de "Frankenstein" atravessa a página: começa na 84, é comentada em dupla, ganha resenha e termina na estante. As anotações são de "Alice no País das Maravilhas", e a imagem para compartilhar é de "Drácula".
+> **Resumo:** a pessoa escolhe um livro na estante, e ele atravessa a página: tempo do dia, sessão, anotação, Ler junto, avaliação e Biblioteca. Na abertura, Thata avisa que deixou um comentário no capítulo 8. Ele só abre quando a história chega lá.
 
 ```mermaid
 flowchart LR
-  A["Abertura<br/>página 84"] --> B["Modos<br/>até a página 96"] --> C["Anotação<br/>página 81"] --> M["Metas<br/>dia e ano"] --> D["Sequência<br/>14 dias"]
-  D --> E["Ler junto<br/>capítulo 5"] --> R["Avaliação<br/>estrelas e resenha"] --> F["Stories<br/>sessão ou resenha"] --> G["Biblioteca<br/>em Lidos"] --> H["Recursos e dúvidas"] --> I["Fechamento"]
+  A["Estante<br/>escolher o livro"] --> B["Tempo<br/>minutos do dia"] --> C["Sessão<br/>meta a anotação"]
+  C --> D["Ler junto<br/>capítulo 8"] --> E["Memória<br/>avaliar e compartilhar"] --> I["Conquistas"] --> F["Biblioteca"] --> G["Recursos e dúvidas"] --> H["Recomeçar"]
+  A -. "comentário da Thata" .-> D
 ```
 
-O livro de exemplo é **"Frankenstein"**, de Mary Shelley. Os livros da página são famosos no mundo todo e estão em domínio público no Brasil: o prazo é de 70 anos a partir de 1º de janeiro do ano seguinte à morte do autor ([Lei 9.610, art. 41](https://legis.senado.leg.br/norma/551486/publicacao/15716667)).
+Começa com **"Frankenstein"**, de Mary Shelley, 20 minutos e modo Tempo. Os livros são famosos no mundo todo e estão em domínio público no Brasil: o prazo é de 70 anos a partir de 1º de janeiro do ano seguinte à morte do autor ([Lei 9.610, art. 41](https://legis.senado.leg.br/norma/551486/publicacao/15716667)).
 
 | Livro | Autor | Morte |
 |---|---|---|
@@ -17,34 +18,39 @@ O livro de exemplo é **"Frankenstein"**, de Mary Shelley. Os livros da página 
 | Alice no País das Maravilhas | Lewis Carroll | 1898 |
 | Orgulho e preconceito | Jane Austen | 1817 |
 | Um estudo em vermelho | Arthur Conan Doyle | 1930 |
+| Dom Quixote | Miguel de Cervantes | 1616 |
+| Moby Dick | Herman Melville | 1891 |
 
 - **Capas:** desenhos próprios. A capa de uma edição atual e a imagem dos filmes podem ter direitos. A criatura de Frankenstein segue a descrição do livro (pele amarelada, cabelo preto e comprido), não a maquiagem do cinema, com cabeça reta e parafusos.
 - **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "We're all mad here. I'm mad. You're mad." é do [capítulo 6 de Alice](https://etc.usf.edu/lit2go/1/alices-adventures-in-wonderland/16/chapter-vi-pig-and-pepper). "Beware, for I am fearless and therefore powerful." é do [capítulo 20 de Frankenstein](https://etc.usf.edu/lit2go/128/frankenstein-or-the-modern-prometheus/2310/chapter-20).
-- **Páginas:** de edições de exemplo: "Frankenstein" com 240 páginas e "Drácula" com 420.
-- **Leitores:** as anotações, a resenha e o comentário são fictícios.
+- **Páginas:** de edições de exemplo, definidas em `src/js/site.js`.
+- **Leitores:** Thata, os comentários, a resenha e os números são fictícios, e o rodapé diz isso.
 
 ## Seções
 
-| Seção | Âncora | Título | Texto |
-|---|---|---|---|
-| Abertura | `#inicio` | Abra o livro e continue de onde parou. | O Letrum é um app que guarda sua página, marca seu tempo de leitura e reúne suas anotações sobre cada livro. |
-| Modos | `#como-funciona` | Leia do jeito que couber no seu dia. | Escolha um tempo, um número de páginas ou uma hora para parar. Se preferir, só comece a ler. |
-| Anotações | `#anotacoes` | Guarde o que você pensou enquanto lia. | Anote uma teoria, salve uma citação e use cores para encontrar tudo depois. O que tem spoiler pode ficar escondido. |
-| Metas | `#metas` | Defina uma meta para o dia e outra para o ano. | A meta do dia soma todas as suas leituras e também pode ser em páginas. Mude quando quiser ou leia sem meta. |
-| Sequência | `#sequencia` | Todo leitor merece uma pausa. | Você pode ficar até 3 dias seguidos sem ler e manter sua sequência. Os dias de pausa não aumentam a contagem. Ao registrar uma nova leitura, você recupera suas 3 pausas. No quarto dia seguido sem ler, sua sequência é encerrada. |
-| Ler junto | `#ler-junto` | Leia com alguém, sem receber spoiler. | Convide uma pessoa para ler o mesmo livro. O comentário de cada capítulo só aparece depois que você também termina. |
-| Avaliação | `#avaliacao` | Avalie o livro e escreva sua resenha. | Dê até 5 estrelas, com meia estrela se quiser, e conte o que achou. |
-| Stories | `#stories` | Compartilhe sua leitura nas redes sociais. | O Letrum cria a imagem com a capa do livro. Você escolhe o que mostrar, publica nos stories ou salva na galeria. |
-| Biblioteca | `#biblioteca` | Encontre todos os seus livros na Biblioteca. | Veja o que está lendo, o que já leu e quais são seus favoritos. Cada livro concluído conta para a meta do ano. |
-| Outros recursos | sem âncora | O que mais você pode fazer | Releituras, empréstimos, Goodreads, código de barras, dicionário, tradutor, sons e retrospectiva |
-| Dúvidas | `#duvidas` | Dúvidas frequentes | Perguntas abaixo |
-| Fechamento | sem âncora | Qual livro você vai abrir hoje? | Muda com o estado de publicação |
+A ordem é a da leitura: ler junto vem antes de terminar e avaliar o livro.
 
-O menu leva a Como funciona, Metas, Sequência, Ler junto, Biblioteca e Dúvidas.
+| Seção | Âncora | Título |
+|---|---|---|
+| Abertura | `#inicio`, `#estante` | Toda história começa com uma página. |
+| Tempo | `#tempo` | Quanto tempo você tem hoje? |
+| Meta | `#rotina` | Use esse tempo como meta do dia. |
+| Sequência | sem âncora | Todo leitor merece uma pausa. |
+| Modos | sem âncora | Leia do jeito que couber no seu dia. |
+| Cronômetro e sons | `#sessao` | Abra o livro. O Letrum marca o tempo. |
+| Dicionário e tradutor | sem âncora | Apareceu uma palavra estranha? Procure ali mesmo. |
+| Anotação | sem âncora | Guarde a frase que fez você parar. |
+| Fim da sessão | sem âncora | 20 minutos depois, veja quanto você avançou. |
+| Ler junto | `#ler-junto` | O mesmo livro, dois ritmos. · Já quis comentar uma cena sem dar spoiler? · Capítulo 8. Agora você pode ler. |
+| Avaliação | `#memoria` | Um dia, chega a última página. E aí, o que achou? |
+| Compartilhar | sem âncora | Quem ia gostar desse livro? |
+| Conquistas | `#conquistas` | Suas leituras viram conquistas. |
+| Biblioteca | `#biblioteca` | Organize o que você já leu e o que ainda quer ler. |
+| Outros recursos | sem âncora | O que mais você pode fazer |
+| Dúvidas | `#duvidas` | Dúvidas frequentes |
+| Fechamento | `#baixar` | Com quem você leria este livro? |
 
 ### Modos de leitura
-
-Grupo de opções nativas com a legenda "Experimente os modos de leitura". Começa em Tempo e não avança sozinho. Sem JavaScript, os cinco exemplos aparecem em sequência.
 
 - **Tempo:** Escolha quantos minutos quer ler e acompanhe quanto falta.
 - **Pomodoro:** Leia por 25 minutos e descanse por 5. É só ligar o Pomodoro no modo Tempo.
@@ -54,22 +60,19 @@ Grupo de opções nativas com a legenda "Experimente os modos de leitura". Come�
 
 ### Reações
 
-Junto da avaliação, depois do fim do livro. Título "Como foi essa leitura?" e texto "Você também pode escolher reações na ficha do livro.". Exemplos com os nomes do app: Chorei, Surtei, Me apaixonei e Obra-prima. As reações de exemplo dizem como foi a leitura inteira.
+Junto da avaliação, com a pergunta do app: "Como foi a leitura?". Doze opções para marcar, com os nomes do app: Chorei, Surtei, Me apaixonei, Obra-prima, Suei frio, Me destruiu, Refleti, Ri demais, Genial, Que raiva, Fui trouxa e Que tédio. Dizem como foi a leitura inteira.
 
-### Exemplos
+### Demonstração
 
-- **Telefone:** sessão de "Frankenstein", página 84 de 240, com meta de 25 minutos. O cronômetro e o anel andam de verdade. Os ícones do topo abrem Dicionário ("lúgubre", com definição escrita para o site), Tradutor (uma frase do inglês para o português) e Som ambiente, com Lo-fi marcado. O site não toca som nem consulta serviço.
-- **Anotações:** três cartões de "Alice no País das Maravilhas". O primeiro tem spoiler, e o texto só aparece ao tocar em "Ver conteúdo com spoiler", como no app. O bebê vira um porco no mesmo capítulo 6 da citação. A pergunta da página 81 é a mesma da frase grande.
-- **Metas:** a diária aparece em minutos, num anel que soma as leituras da manhã, do almoço e da noite ("23 de 30 min hoje"). Não repete os modos, que tratam de uma sessão só. A anual aparece numa estante, com um lugar por livro ("4 de 12 livros no ano") e os mesmos quatro livros lidos da Biblioteca. Os valores das opções são sugestões do app.
-- **Sequência:** 14 dias. "Registrar leitura de hoje" leva a 15 e pode ser desfeito.
-- **Avaliação:** estrelas para escolher e uma resenha fictícia de "Frankenstein".
-- **Stories:** começa na sessão (25 min 10 s, "Drácula", página 168 de 420, 40%) e troca para a resenha, com 5 estrelas. A nota escolhida na seção anterior é de outro livro e não muda esta. Aceita os fundos Creme, Noite e Areia.
-- **Ler junto:** Nina, pessoa fictícia, comentou no capítulo 5, em que a criatura ganha vida. O comentário aparece ao tocar em "Terminei o capítulo 5".
-- **Biblioteca:** começa em Lidos, com "Frankenstein" recém-concluído, "Drácula", "Alice no País das Maravilhas" e "Orgulho e preconceito", os 4 de 12 livros da meta. "Drácula" tem uma releitura e "Orgulho e preconceito" está emprestado para Lia, pessoa fictícia. Lendo tem "Um estudo em vermelho" (27 de 180, 15%).
-- **Fechamento:** estante com seis lombadas de colecionador, da maior para a menor, cada uma com título, autor, um símbolo da história e "Letrum" no pé, como o nome da editora: "Dom Quixote", "Moby Dick", "Drácula", "Orgulho e preconceito", "Frankenstein" e "Alice no País das Maravilhas". A lombada abre o livro em papel, fora do telefone, porque o Letrum não é leitor de e-book. A pessoa toca numa frase, anota, escolhe o marcador, salva e avalia, com os rótulos do app. O que ela escreve não sai da página nem fica guardado.
-- **Trechos do fechamento:** traduções próprias, feitas do texto original em domínio público. Não copie tradução publicada: ela tem direitos próprios. "[…]" marca o corte. Capítulos: 1 de "Dom Quixote", "Moby Dick", "Orgulho e preconceito" e "Alice", 2 de "Drácula" e 5 de "Frankenstein".
+- **Um estado só:** livro, minutos, modo, meta do ano, som, frase anotada, comentário, marcador, nota, reações e fundo do story valem na página inteira, inclusive ao voltar. "Experimentar novamente" recomeça.
+- **Ano de leitura:** um quadrado por dia, todo preenchido. O total é minutos por dia vezes 365, arredondado em horas ("cerca de 122 horas" com 20 minutos). O texto diz "pode chegar a".
+- **Sons:** os seis do app. Só tocam depois do toque em "Ouvir", e a página carrega o arquivo nesse momento.
+- **Ler junto:** a pessoa lê até o capítulo 8, Thata já passou dele. O comentário fica fechado até "Terminei o capítulo 8".
+- **Anotações pessoais** nunca aparecem no telefone da Thata nem na imagem de compartilhar.
+- **Trechos dos livros:** traduções próprias, feitas do texto original em domínio público. "[…]" marca o corte.
+- **O que a pessoa escreve** não sai da página nem fica guardado.
 
-Sem JavaScript, os exemplos aparecem completos e os botões somem.
+Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem.
 
 ### Dúvidas
 
@@ -77,6 +80,13 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 - **Funciona com livro de papel, e-book e audiolivro?** Sim. Marque onde parou pela página, pela porcentagem ou pelo minuto.
 - **Preciso usar o cronômetro?** Não. Você pode só atualizar a página em que parou.
 - **Posso ler mais de um livro ao mesmo tempo?** Sim. O Letrum guarda onde você parou em cada um.
+
+- **O que é o Letrum?** O Letrum é um aplicativo de leitura em português, para Android e iPhone. Você organiza sua estante, controla o progresso, cronometra a leitura, define metas e mantém um diário com anotações e citações.
+- **Como criar o hábito de leitura?** Comece com pouco tempo e um livro que você queira abrir. Cinco minutos já contam, e o Letrum guarda onde você parou para o dia seguinte.
+- **Como ler o mesmo livro com um amigo, sem spoiler?** Com o Ler junto, cada pessoa marca o capítulo que terminou. Um comentário só abre para quem já chegou naquele capítulo.
+- **Dá para trazer meus livros do Goodreads?** Sim. Exporte sua biblioteca no Goodreads e abra o arquivo no Letrum. O status, as datas, as estrelas e as resenhas vêm junto.
+- **Funciona sem internet?** Sim. Sessões, anotações e progresso ficam guardados no celular. Para buscar livros novos e ler junto, você precisa de conexão.
+- **Já posso baixar o Letrum?** Ainda não. O aplicativo chega em breve para Android e iPhone. Sai sozinha quando houver link de loja ou do beta.
 
 "Quanto custa?" e "Quem pode ver minhas anotações?" só entram com o texto confirmado pelo dono.
 
@@ -87,7 +97,7 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 | Sequência | Aceita até 3 dias seguidos sem leitura. A pausa não aumenta a contagem | Usar o texto da tela Proteção da sequência, sem mudar. Não chamar de "ofensiva" |
 | Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
 | Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
-| Filtros da Biblioteca | Lendo, Lidos, Favoritos | Nunca "Concluídos" |
+| Filtros da Biblioteca | Quero ler, Lendo, Lidos, Pausados, Abandonados e Favoritos. No livro, o status é Concluído, Pausado ou Abandonado | Nunca "Concluídos" no filtro |
 | Anotação | Texto com página opcional | Mostrar "E se o Gato for o único que fala a verdade?" com "Página 81", como na tela do app |
 | Reações | Pertencem à leitura e ficam na ficha do livro | Apresentar separadas da anotação |
 | Pomodoro | É um interruptor dentro de Tempo, com 25 minutos de leitura e 5 de pausa | Dizer que ele se liga no modo Tempo |
@@ -105,16 +115,14 @@ Sem JavaScript, os exemplos aparecem completos e os botões somem.
 
 ## Ações por estado de publicação
 
-Os dois botões de loja aparecem na abertura, em Como funciona, Sequência, Biblioteca, no fechamento e depois de avaliar o livro da estante. No computador, "Baixar o app" surge no cabeçalho depois da abertura e leva ao fechamento. No celular, ele fica no menu.
-
-| Loja | Botão |
+| Papel | Texto |
 |---|---|
-| **Sem link** (atual) | "Em breve na Google Play" e "Em breve na App Store", desabilitados |
-| **Com link** | "Baixar na Google Play" e "Baixar na App Store" |
+| Principal | Escolher um livro |
+| Secundária | Conhecer o Letrum |
+| Final | Experimentar novamente |
+| Disponibilidade | Em breve para Android e iPhone (texto, nunca botão desabilitado) |
 
-O fechamento ganha "Baixe o Letrum e marque a página em que parou." quando houver uma loja com link.
-
-A URL da loja só vale se abrir a ficha pública, sem convite. Na prévia não há lista de espera, formulário, contagem regressiva nem promessa de data.
+Quando `site.config.json` recebe `betaUrl`, `storeUrl` ou `appStoreUrl`, o texto "Em breve" vira o botão "Participar do beta", "Baixar na Google Play" ou "Baixar na App Store". A URL da loja só vale se abrir a ficha pública. Sem lista de espera, formulário, contagem regressiva nem data.
 
 ## Voz
 
@@ -127,3 +135,7 @@ Quem lê decide baixar o app porque entendeu a utilidade dele, não por pressão
 - O título diz o que a pessoa consegue fazer, em ordem natural e sem trocadilho. O texto abaixo explica como, sem repetir o título.
 - Prefira verbo de ação e a palavra que se usa na conversa. Leia em voz alta: se soar estranho, reescreva.
 - Repita "Biblioteca" quando for a Biblioteca. Não troque por sinônimo.
+
+## Conquistas
+
+A seção mostra uma conquista de cada raridade, com nome, raridade e critério iguais aos do app: Primeira anotação (Comum), Primeira semana (Incomum), 1.000 páginas (Rara), 25 livros concluídos (Épica), Um ano de leituras (Lendária) e Primeira Travessia (Cósmica). As imagens são as do app, sem a margem transparente. Conquista ligada ao beta fica fora.

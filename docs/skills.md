@@ -39,7 +39,7 @@ npx skills@1.12.2 add pbakaus/impeccable --skill impeccable -a claude-code --cop
 Os arquivos vão para `.claude/skills/`, que o Git ignora. Para rodar só o detector do Impeccable, com a página aberta por `npm start`:
 
 ```bash
-IMPECCABLE_OFFLINE=1 DO_NOT_TRACK=1 npx impeccable@4.13.21 detect http://localhost:4173
+IMPECCABLE_OFFLINE=1 DO_NOT_TRACK=1 npx impeccable@4.13.22 detect http://localhost:4173
 ```
 
 ## Cuidados ao instalar

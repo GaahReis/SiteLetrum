@@ -23,7 +23,7 @@ npm install
 npm test
 ```
 
-Cobrem os dois estados de loja nas seis larguras com o axe, além de menu, exemplos interativos, teclado, JavaScript desligado, imagens ausentes, zoom, movimento reduzido e configuração. O leitor de tela continua sendo teste manual.
+`page.test.mjs` cobre a página e `demo.test.mjs`, a história. Juntos, passam pelos estados de loja nas seis larguras com o axe, menu, escolhas que valem na página inteira, luz, Ler junto, teclado, JavaScript desligado, imagens ausentes, zoom, movimento reduzido e configuração. O leitor de tela continua sendo teste manual.
 
 ## Metas
 
@@ -40,6 +40,9 @@ LCP, INP e CLS reais dependem de visitas. Antes da publicação, o Lighthouse d�
 ## O que testar
 
 - [ ] Larguras de 320, 360, 390, 768, 1024 e 1440 px, sem rolagem lateral
+- [ ] 1920 e 2560 px, e telas baixas (1280 por 720)
+- [ ] A história nos dois sentidos da rolagem
+- [ ] Todos os livros com 5 e 60 minutos, sem texto cortado no telefone
 - [ ] Zoom de 200%
 - [ ] Só com o teclado, inclusive "Pular para o conteúdo", menu, opções e dúvidas
 - [ ] Leitor de tela
@@ -51,11 +54,14 @@ LCP, INP e CLS reais dependem de visitas. Antes da publicação, o Lighthouse d�
 
 ## Metadados
 
-- **Título:** Letrum | Acompanhe suas leituras e anote ideias
-- **Descrição:** Marque onde parou em cada livro, escolha como acompanhar a leitura e guarde suas anotações no Letrum.
+- Título e descrição ficam em `src/index.html`. `robots.txt` e `sitemap.xml` saem do `build.mjs`.
 - `lang="pt-BR"`, um H1 e títulos em ordem.
-- A prévia usa `noindex`. A produção usa URL canônica e imagem de compartilhamento aprovadas.
-- Dados estruturados não trazem preço nem avaliação sem confirmação.
+- O site no ar pode ser indexado (`indexable` em `site.config.json`). Com link de loja, a indexação exige as páginas de privacidade e termos.
+- Título com até 60 caracteres e descrição entre 110 e 160.
+- Buscadores com IA leem a mesma página: cada dúvida é uma pergunta que alguém faria, e a primeira frase da resposta funciona sozinha. Não há `llms.txt`, porque os buscadores não confirmam usá-lo.
+- O endereço fica em uma subpasta do GitHub Pages, onde os buscadores não leem o `robots.txt`. Por isso, o mapa do site é enviado pelo Google Search Console. O código de verificação vai em `googleVerification`.
+- Imagem de compartilhamento: `src/images/share.png`, 1200 por 630.
+- Os dados estruturados descrevem o app e as dúvidas. Não trazem preço nem avaliação sem confirmação.
 
 ## Hospedagem
 
@@ -76,8 +82,9 @@ Em Settings, Pages, a opção Source precisa ser "GitHub Actions".
 
 ## Antes de divulgar
 
-- [ ] O dono aprovou a prévia
+- [x] O dono aprovou a prévia
 - [ ] A URL da loja abre a ficha pública correta
 - [ ] As páginas de privacidade e termos são as versões finais
 - [ ] O canal de suporte foi confirmado
-- [ ] O `noindex` saiu
+- [x] O `noindex` saiu
+- [ ] O endereço foi verificado no Google Search Console e o mapa do site foi enviado

@@ -1,0 +1,419 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { axe, open, overflow, settle } from './browser.mjs';
+
+// Moves the middle of a scene to a height of the window (0 is the top, 1 the bottom).
+const scrollTo = async (page, selector, at = 0.5) => {
+  await page.evaluate(([target, place]) => {
+    const box = document.querySelector(target).getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + box.top + box.height / 2 - window.innerHeight * place, behavior: 'instant' });
+  }, [selector, at]);
+  await settle(page);
+};
+const texts = (page, name) => page.locator(`[data-b="${name}"]`).evaluateAll((all) => [...new Set(all.map((el) => el.textContent))]);
+
+test('o livro e o tempo escolhidos aparecem iguais em todas as cenas', async () => {
+  for (const width of [390, 1440]) {
+    const page = await open('preview', { width });
+    const books = await page.locator('[name=book]').evaluateAll((all) => all.map((el) => el.value));
+    assert.equal(books.length, 6);
+    for (const [index, book] of books.entries()) {
+      const minutes = [5, 10, 20, 30, 60, 20][index];
+      await page.locator(`[name=book][value="${book}"]`).check();
+      await page.locator(`[name=minutes][value="${minutes}"]`).check();
+      await settle(page);
+      assert.equal((await texts(page, 'title')).length, 1, book);
+      assert.deepEqual(await texts(page, 'minutes'), [String(minutes)]);
+      assert.deepEqual(await texts(page, 'hours'), [String(Math.round((minutes * 365) / 60))]);
+      const [start, now, total] = [await texts(page, 'page'), await texts(page, 'pageNow'), await texts(page, 'total')].map(([text]) => Number(text));
+      assert.equal(now - start, Number((await texts(page, 'pagesRead'))[0]));
+      assert.ok(now < total);
+      const covers = await page.locator('[data-cover]').evaluateAll((all) => [...new Set(all.map((el) => el.getAttribute('src')))]);
+      assert.equal(covers.length, 1);
+      assert.match(covers[0], new RegExp(`-${book}\\.svg$`));
+      assert.equal(await page.locator('.phrases:visible').count(), 1);
+      assert.equal(await page.locator('.hero .book__face').nth(index).evaluate((el) => el.checkVisibility()), true);
+      const finished = await page.locator(`#biblioteca [data-slug="${book}"]`).getAttribute('data-status');
+      assert.equal(finished, 'finished');
+      assert.equal(await page.locator('#biblioteca .shelf__title:visible').count(), 4);
+      assert.equal(await overflow(page), 0);
+    }
+    const missing = await page.$$eval('img', (all) => all.filter((el) => el.complete && !el.naturalWidth).map((el) => el.src));
+    assert.deepEqual(missing, []);
+    assert.deepEqual(page.problems, []);
+    await page.context().close();
+  }
+});
+
+test('voltar a rolagem desfaz a cena, e o telefone acompanha o texto', async () => {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    const page = await open('preview', { width, height });
+    const on = () => page.locator('#rotina .step.is-on').getAttribute('data-step');
+    const goal = page.locator('[data-goal-read]');
+    const target = width > 900 ? '.step__text' : '.step__stage';
+    await scrollTo(page, `[data-step=goal] ${target}`, 0.5);
+    const middle = Number(await goal.textContent());
+    if (width > 900) assert.equal(await on(), 'goal');
+    await scrollTo(page, `[data-step=streak] ${target}`, 0.4);
+    assert.equal(await goal.textContent(), '20');
+    if (width > 900) {
+      assert.equal(await on(), 'streak');
+      assert.equal(await page.locator('#rotina .step__stage:visible').count() <= 2, true);
+    }
+    await scrollTo(page, `[data-step=goal] ${target}`, 0.5);
+    assert.equal(Number(await goal.textContent()), middle);
+    await scrollTo(page, `[data-step=goal] ${target}`, 1.3);
+    assert.equal(await goal.textContent(), '0');
+    await page.context().close();
+  }
+});
+
+test('sequência: os textos do escudo são os do app e nunca aparece dia perdido', async () => {
+  const page = await open('preview');
+  const seen = new Set();
+  for (let at = 1.4; at > 0.1; at -= 0.04) {
+    await scrollTo(page, '[data-step=streak] .step__text', at);
+    seen.add(await page.locator('[data-shield-text]').textContent());
+  }
+  assert.deepEqual([...seen], ['Você tem 3 dias de pausa.', 'Restam 2 dias de pausa.', 'Resta 1 dia de pausa.', 'Você tem 3 dias de pausa.'].filter((text, index, all) => all.indexOf(text) === index));
+  assert.equal(await page.locator('[data-streak-count]').textContent(), '6');
+  await page.context().close();
+});
+
+test('modalidades, metas e cronômetro respondem', async () => {
+  const page = await open('preview', { width: 390 });
+  const start = page.locator('[data-b=modeStart]');
+  for (const [mode, label] of [['Pomodoro', 'Iniciar Pomodoro'], ['Páginas', 'Ler 16 páginas'], ['Livre', 'Iniciar leitura'], ['Despertador', 'Ler até 22:00'], ['Tempo', 'Ler por 20 min']]) {
+    await page.getByRole('radio', { name: mode, exact: true }).check();
+    assert.equal(await start.textContent(), label);
+  }
+  await page.getByRole('radio', { name: '24 livros' }).check();
+  assert.equal(await page.locator('[data-case] li').count(), 24);
+  assert.equal(await page.locator('[data-year-goal]').textContent(), '3 de 24 livros no ano');
+  assert.equal(await page.locator('[data-year-goal-done]').textContent(), '4 de 24 livros no ano');
+  await page.getByRole('radio', { name: '6 livros' }).check();
+  assert.equal(await page.locator('[data-case] li').count(), 6);
+
+  await page.getByRole('button', { name: 'Iniciar leitura' }).click();
+  await page.waitForFunction(() => document.querySelector('[data-clock]').textContent === '00:01');
+  await page.getByRole('button', { name: 'Pausar' }).click();
+  const clock = await page.locator('[data-clock]').textContent();
+  await scrollTo(page, '[data-step=done] .step__stage');
+  await scrollTo(page, '[data-step=timer] .step__stage');
+  assert.equal(await page.locator('[data-clock]').textContent(), clock);
+  assert.equal(await page.getByRole('button', { name: 'Retomar' }).count(), 1);
+  await page.context().close();
+});
+
+test('som: só carrega depois do clique, toca, pausa e avisa quando falha', async () => {
+  const page = await open('preview');
+  const requests = [];
+  page.on('request', (request) => requests.push(request.url()));
+  await scrollTo(page, '[data-step=done] .step__text');
+  await page.getByRole('radio', { name: 'Lareira' }).check();
+  assert.deepEqual(requests.filter((url) => url.endsWith('.mp3')), []);
+  await page.getByRole('button', { name: 'Ouvir Lareira' }).click();
+  await page.locator('[data-now]', { hasText: 'Lareira, tocando' }).waitFor();
+  await page.getByRole('radio', { name: 'Piano' }).check();
+  await page.locator('[data-now]', { hasText: 'Piano, tocando' }).waitFor();
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('[data-sound-error]').textContent(), '');
+  await page.getByRole('button', { name: 'Pausar Piano' }).click();
+  assert.equal(await page.locator('[data-play]').getAttribute('aria-pressed'), 'false');
+  assert.deepEqual([...new Set(requests.filter((url) => url.endsWith('.mp3')).map((url) => url.split('/').pop()))], ['fireplace.mp3', 'piano.mp3']);
+  await page.context().close();
+
+  const offline = await open('preview', { block: /\.mp3$/ });
+  await offline.getByRole('button', { name: 'Ouvir Chuva' }).click();
+  await offline.getByText('Não foi possível tocar o som. Tente de novo.').waitFor();
+  assert.equal(await offline.locator('[data-play]').getAttribute('aria-pressed'), 'false');
+  await offline.context().close();
+});
+
+test('anotação, avaliação e compartilhamento usam as mesmas escolhas', async () => {
+  const page = await open('preview', { width: 390 });
+  await page.locator('.phrases:visible label').nth(1).click();
+  const phrase = await page.locator('.phrases:visible label').nth(1).textContent();
+  assert.equal((await page.locator('[data-quote]').textContent()).trim(), phrase.trim());
+  await page.getByLabel('Seu comentário').fill('<b>Que medo!</b>');
+  assert.equal(await page.locator('[data-comment]').textContent(), '<b>Que medo!</b>');
+  await page.getByRole('radio', { name: 'Azul' }).check();
+  assert.equal(await page.locator('[data-marker-name]').textContent(), 'Azul');
+
+  await page.getByRole('radio', { name: 'Tradutor' }).check();
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator('[data-original]').isVisible(), true);
+  assert.equal(await page.locator('[data-b=word]').isVisible(), false);
+
+  const review = page.locator('[data-step=review]');
+  const rating = review.locator('[data-rating-value]');
+  assert.equal(await rating.textContent(), '4,5 de 5 estrelas');
+  for (const [star, value] of [[5, '5'], [5, '4,5'], [3, '3'], [3, '2,5'], [3, '3'], [1, '1'], [1, '1']]) {
+    await review.locator(`[name=rating][value="${star}"]`).click();
+    assert.equal(await rating.textContent(), `${value} de 5 estrelas`);
+    assert.equal(await review.locator('[data-stars]').getAttribute('aria-label'), `${value} de 5 estrelas`);
+  }
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Space');
+  assert.equal(await rating.textContent(), '1,5 de 5 estrelas');
+  assert.match((await texts(page, 'review')).join(), /^Não me pegou desta vez/);
+  await review.getByRole('checkbox', { name: 'Surtei' }).check();
+  await review.getByRole('checkbox', { name: 'Chorei' }).uncheck();
+  assert.match(await page.locator('[data-reactions]').textContent(), /Surtei/);
+  assert.doesNotMatch(await page.locator('[data-reactions]').textContent(), /Chorei/);
+  const chosen = review.getByRole('checkbox', { checked: true });
+  while (await chosen.count()) await chosen.first().uncheck();
+  assert.equal(await page.locator('[data-reactions]').textContent(), 'Nenhuma reação escolhida');
+
+  const story = page.locator('.phone--story');
+  await page.getByRole('radio', { name: 'Resenha' }).check();
+  await page.getByRole('radio', { name: 'Noite', exact: true }).check();
+  await page.waitForTimeout(400);
+  assert.equal(await story.getByText('Onde parei').isVisible(), false);
+  assert.equal(await story.getByText(/^Não me pegou/).isVisible(), true);
+  assert.equal(await story.getAttribute('data-ground'), 'night');
+  assert.deepEqual(await axe(page), []);
+  await page.context().close();
+});
+
+test('ler junto: o comentário espera o capítulo, e o celular troca de pessoa', async () => {
+  const page = await open('preview');
+  const you = page.locator('[data-step=duo-reveal] .pair__you');
+  await scrollTo(page, '[data-step=duo-pace] .step__text');
+  const ahead = page.locator('[data-step=duo-pace] .pair__you');
+  assert.equal(await ahead.getByText('1 comentário no capítulo').isVisible(), true);
+  assert.equal(await ahead.getByText('EU SABIA').count(), 0);
+  await scrollTo(page, '[data-step=duo-reveal] .step__text', 0.3);
+  await page.waitForTimeout(400);
+  assert.equal(await you.getByText('EU SABIA QUE TINHA ALGUMA COISA ERRADA COM ELE!').isVisible(), true);
+  assert.equal(await you.getByText('PRECISO CONVERSAR COM VOCÊ AGORA!').isVisible(), true);
+  await page.context().close();
+
+  const phone = await open('preview', { width: 390, height: 844 });
+  const pair = '[data-step=duo-reveal] .pair';
+  await scrollTo(phone, pair, 0.6);
+  await phone.waitForTimeout(400);
+  assert.equal(await phone.locator(`${pair} .pair__one:visible`).count(), 1);
+  const first = await phone.locator(`${pair} .pair__one:visible .pair__who`).textContent();
+  await scrollTo(phone, pair, 0.3);
+  await phone.waitForTimeout(400);
+  assert.equal(await phone.locator(`${pair} .pair__one:visible`).count(), 1);
+  assert.notEqual(await phone.locator(`${pair} .pair__one:visible .pair__who`).textContent(), first);
+  await phone.context().close();
+});
+
+test('biblioteca: cada filtro mostra os livros daquele status', async () => {
+  const page = await open('preview', { width: 390 });
+  const library = page.locator('#biblioteca');
+  const filter = (name) => library.getByRole('radio', { name }).check();
+  const titles = () => library.locator('.shelf__title:visible').allTextContents();
+  assert.equal((await titles()).length, 4);
+  assert.equal(await library.getByText('Concluído hoje').isVisible(), true);
+  assert.equal(await library.getByText('Lido 2 vezes').isVisible(), true);
+  await filter('Pausados');
+  assert.deepEqual(await titles(), ['Moby Dick']);
+  await filter('Lendo');
+  assert.deepEqual(await titles(), ['Um estudo em vermelho']);
+  await filter('Favoritos');
+  assert.equal((await titles()).length, 2);
+  await filter('Abandonados');
+  assert.equal(await library.getByText('Nenhum livro em “Abandonados”').isVisible(), true);
+  assert.equal(await library.getByRole('button').count(), 0);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
+test('movimento reduzido: tudo pronto, sem transição e com os dois telefones', async () => {
+  const page = await open('preview', { width: 390, reducedMotion: 'reduce' });
+  await settle(page);
+  assert.equal(await page.locator('[data-goal-read]').textContent(), '20');
+  assert.equal(await page.locator('.pair__one:visible').count(), 6);
+  assert.equal(await page.locator('.days .is-on').count(), 365);
+  const moving = await page.$$eval('main *', (all) => all.filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01).length);
+  assert.equal(moving, 0);
+  await page.context().close();
+});
+
+test('eventos: nunca levam o que a pessoa escreveu, e nada sai da página', async () => {
+  const page = await open('preview', { width: 390 });
+  await page.evaluate(() => {
+    window.events = [];
+    document.addEventListener('letrum:demo', ({ detail }) => window.events.push(detail));
+  });
+  const posts = [];
+  page.on('request', (request) => { if (request.method() !== 'GET') posts.push(request.url()); });
+  await page.locator('[name=book][value=dracula]').check({ force: true });
+  await page.locator('[name=minutes][value="30"]').check();
+  await page.getByRole('radio', { name: 'Livre', exact: true }).check();
+  await page.getByRole('button', { name: 'Iniciar leitura' }).click();
+  await page.locator('.phrases:visible label').nth(1).click();
+  await page.getByLabel('Seu comentário').fill('segredo');
+  await page.getByRole('radio', { name: 'Resenha' }).check();
+  const events = await page.evaluate(() => window.events);
+  for (const name of ['book_select', 'time_select', 'mode_select', 'session_start', 'note_create', 'share_preview']) {
+    assert.ok(events.some((event) => event.name === name), name);
+  }
+  assert.doesNotMatch(JSON.stringify(events), /segredo|noite|filhos/i);
+  assert.deepEqual(posts, []);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
+test('a luz acompanha a história, nos dois sentidos da rolagem', async () => {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    const page = await open('preview', { width, height });
+    const light = () => page.locator('[data-journey]').getAttribute('data-light');
+    const scenes = [['goal', 'mist'], ['timer', 'night'], ['duo-pace', 'deep'], ['duo-reveal', 'open'], ['review', 'paper']];
+    for (const [scene, expected] of [...scenes, ...scenes.toReversed()]) {
+      await scrollTo(page, `[data-step=${scene}] .step__text`);
+      assert.equal(await light(), expected, `${width}px, ${scene}`);
+    }
+    await page.context().close();
+  }
+});
+
+test('o selo do comentário abre no capítulo 8 e fecha na volta', async () => {
+  const page = await open('preview');
+  const isOpen = () => page.locator('[data-seal]').evaluate((el) => el.classList.contains('is-open'));
+  assert.equal(await isOpen(), false);
+  await scrollTo(page, '[data-step=review] .step__text');
+  assert.equal(await isOpen(), true);
+  await scrollTo(page, '[data-step=duo-invite] .step__text');
+  assert.equal(await isOpen(), false);
+  await page.context().close();
+});
+
+test('escolher um livro leva o foco à estante, e experimentar novamente recomeça', async () => {
+  const page = await open('preview');
+  await page.getByRole('link', { name: 'Escolher um livro' }).first().click();
+  const focused = () => page.evaluate(() => document.activeElement.value);
+  assert.equal(await focused(), 'frankenstein');
+  await page.keyboard.press('ArrowRight');
+  assert.equal((await texts(page, 'title')).join(), 'Alice no País das Maravilhas');
+  await page.locator('[name=minutes][value="60"]').check();
+  await page.getByLabel('Seu comentário').fill('teste');
+  await page.getByRole('link', { name: 'Experimentar novamente' }).click();
+  await page.waitForFunction(() => window.scrollY < 300);
+  assert.equal(await focused(), 'frankenstein');
+  assert.deepEqual(await texts(page, 'minutes'), ['20']);
+  assert.equal(await page.locator('[data-comment]').textContent(), '');
+  await page.context().close();
+});
+
+test('o menu mostra onde a pessoa está', async () => {
+  const page = await open('preview');
+  const current = () => page.locator('.menu [aria-current]').allTextContents();
+  assert.deepEqual(await current(), []);
+  await scrollTo(page, '[data-step=note] .step__text');
+  assert.deepEqual(await current(), ['Sessão']);
+  await scrollTo(page, '[data-step=duo-pace] .step__text');
+  assert.deepEqual(await current(), ['Ler junto']);
+  await scrollTo(page, '[data-step=share] .step__text');
+  assert.deepEqual(await current(), []);
+  await page.context().close();
+});
+
+test('o ano fica com os 365 quadrados preenchidos', async () => {
+  const page = await open('preview');
+  await page.locator('[data-year]').scrollIntoViewIfNeeded();
+  await scrollTo(page, '[data-year]');
+  const filled = await page.locator('[data-days] .is-on').evaluateAll(async (items) => {
+    await Promise.all(document.getAnimations().map((item) => item.finished.catch(() => {})));
+    return items.filter((item) => getComputedStyle(item).backgroundColor === 'rgb(90, 53, 181)').length;
+  });
+  assert.equal(filled, 365);
+  await page.context().close();
+});
+
+test('modos: o número fica em uma linha e o botão cabe no telefone', async () => {
+  for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1280, 640], [1440, 900], [1920, 1080]]) {
+    const page = await open('preview', { width, height });
+    await scrollTo(page, '[data-step=mode] .step__stage');
+    for (const minutes of [5, 60]) {
+      await page.locator(`[name=minutes][value="${minutes}"]`).check();
+      for (const mode of await page.locator('[name=mode]').evaluateAll((items) => items.map((item) => item.value))) {
+        await page.locator(`[name=mode][value=${mode}]`).check();
+        const problem = await page.locator('[data-step=mode] .phone').evaluate(async (phone) => {
+          await Promise.all(document.getAnimations().map((item) => item.finished.catch(() => {})));
+          const app = phone.querySelector('.app').getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(phone.querySelector('.mode__value'));
+          const lines = new Set([...range.getClientRects()].map((box) => Math.round(box.bottom / 40)));
+          const value = range.getBoundingClientRect();
+          const button = phone.querySelector('.button').getBoundingClientRect();
+          const inside = phone.getBoundingClientRect();
+          if (value.left < app.left + 8 || value.right > app.right - 8) return 'número largo demais';
+          if (button.bottom > inside.bottom - 12) return 'botão cortado';
+          return lines.size > 2 ? 'número em mais de uma linha' : '';
+        });
+        assert.equal(problem, '', `${width}px, ${mode}, ${minutes} min`);
+      }
+    }
+    await page.context().close();
+  }
+});
+
+test('troca de cena: nunca há duas telas visíveis no mesmo telefone', async () => {
+  const page = await open('preview');
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 900; y < height; y += 150) {
+    const screens = await page.evaluate((top) => {
+      scrollTo({ top, behavior: 'instant' });
+      return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => {
+        done([...document.querySelectorAll('.story')].map((story) => [...story.querySelectorAll('.step__stage')]
+          .filter((stage) => getComputedStyle(stage).visibility === 'visible').length));
+      })));
+    }, y);
+    for (const count of screens) assert.ok(count <= 1, `${count} telas em ${y}px`);
+  }
+  await page.context().close();
+});
+
+test('selecionar o texto não cobre as linhas vizinhas', async () => {
+  const page = await open('preview');
+  for (const selector of ['h1', '[data-step=timer] .step__text :is(h2, h3)', '[data-step=duo-pace] .step__text :is(h2, h3)']) {
+    const color = await page.locator(selector).first().evaluate((el) => getComputedStyle(el, '::selection').backgroundColor);
+    assert.match(color, /^rgba\(.+, 0\.\d+\)$/, selector);
+  }
+  await page.context().close();
+});
+
+test('conquistas: escolher mostra nome, raridade e critério, em qualquer largura', async () => {
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    const page = await open('preview', { width });
+    await scrollTo(page, '#conquistas');
+    assert.equal(await page.locator('.trophy:visible').count(), 1);
+    await page.locator('[name=trophy]:checked').focus();
+    const seen = new Set();
+    for (let i = 0; i < 6; i += 1) {
+      await page.keyboard.press('ArrowRight');
+      await settle(page);
+      assert.equal(await page.locator('.trophy:visible').count(), 1);
+      const text = await page.locator('.trophy:visible figcaption').innerText();
+      assert.match(text, /(Comum|Incomum|Rara|Épica|Lendária|Cósmica)\. .+/);
+      seen.add(text);
+      assert.equal(await overflow(page), 0);
+    }
+    assert.equal(seen.size, 6);
+    const small = await page.locator('.trophies__shelf label').evaluateAll((all) => all.map((el) => el.getBoundingClientRect()).filter((box) => box.width < 44 || box.height < 44).length);
+    assert.equal(small, 0, `${width}px`);
+    await page.context().close();
+  }
+});
+
+test('conquistas: sem JavaScript, as seis aparecem com o critério', async () => {
+  const page = await open('preview', { width: 390, javaScriptEnabled: false });
+  assert.equal(await page.locator('.trophy:visible').count(), 6);
+  assert.equal(await page.locator('.trophies__shelf:visible').count(), 0);
+  await page.context().close();
+});
+
+test('nenhum fundo de seção é branco ou quase branco', async () => {
+  const page = await open('preview', { width: 1440 });
+  const colors = await page.locator('body, header, section, .journey, footer').evaluateAll((all) => all.map((el) => getComputedStyle(el).backgroundColor));
+  for (const color of colors) {
+    const [r, g, b, a = 1] = color.match(/[\d.]+/g).map(Number);
+    assert.ok(a === 0 || Math.min(r, g, b) <= 225, color);
+  }
+  await page.context().close();
+});

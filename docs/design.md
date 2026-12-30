@@ -1,26 +1,25 @@
 # Design
 
-> **Resumo:** uma cor chapada por momento, números e frases grandes no lugar de cartões e um livro que atravessa a página. O lilás é a cor da marca no site. Os ícones e as fontes são os do app. Sem mascotes por enquanto.
+> **Resumo:** o livro escolhido na estante e o mesmo telefone seguem a pessoa pela página, e a luz do fundo muda com a história. O lilás é a cor da marca no site. Ícones, fontes e mascotes são os do app.
 
 ```mermaid
 flowchart LR
-  A["Lilás<br/>telefone"] --> B["Branco<br/>modos"] --> C["Lilás claro<br/>anotação"] --> M["Lilás<br/>metas"] --> D["Branco<br/>sequência"]
-  D --> E["Noite<br/>dupla"] --> R["Branco<br/>avaliação"] --> F["Lilás<br/>stories"] --> G["Branco<br/>estante"] --> H["Cinza claro<br/>recursos e dúvidas"] --> I["Lilás<br/>fechamento"]
+  A["Lilás<br/>estante"] --> B["Lilás claro<br/>tempo e meta"] --> C["Noite<br/>sessão"] --> D["Roxo profundo<br/>Ler junto"] --> E["Violeta<br/>comentário abre"] --> F["Lilás claro<br/>avaliação"] --> H["Noite<br/>conquistas"] --> I["Lilás claro<br/>Biblioteca"] --> G["Lilás<br/>fechamento"]
 ```
 
 ## Cores
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--paper`, `--soft` | `#FFFFFF`, `#F6F4FA` | Fundos neutros |
-| `--lilac` | `#D8CBF6` | Abertura, stories e fechamento |
-| `--mist` | `#EFEAFB` | Fundo de Anotações |
-| `--butter` | `#F9DC6B` | Só o marcador da dupla. Nunca fundo de seção: o dono não gostou |
-| `--night` | `#2A2140` | Leitura em dupla |
-| `--ink`, `--ink-soft` | `#26222E`, `#5B5666` | Texto e texto de apoio |
-| `--violet`, `--violet-deep` | `#6741C4`, `#4D2BA3` | Botões, progresso, links e foco |
+| `--paper`, `--soft` | `#DFD4F6`, `#E6DDF8` | Fundo claro da página e cartões. Branco puro não é fundo de seção |
+| `--screen` | `#F5F1FC` | Tela do telefone |
+| `--lilac` | `#D8CBF6` | Abertura e fechamento |
+| `--mist` | `#D3C6F1` | Tempo, meta, modos e dúvidas |
+| `--night`, `--deep` | `#2A2140`, `#38236B` | Sessão e Ler junto. A sala muda de tom com o som escolhido |
+| `--ink`, `--ink-soft` | `#26222E`, `#4A4456` | Texto e texto de apoio |
+| `--violet`, `--violet-deep` | `#5A35B5`, `#4D2BA3` | Botões, progresso, links e foco |
 | `--violet-tint` | `#E4DBF8` | Trilho, descanso e botão secundário |
-| `--line-strong` | `#8B8598` | Contorno de controles |
+| `--line-strong` | `#736B85` | Contorno de controles |
 
 Texto branco no botão tem mais de 4,5:1. Os três fundos do story repetem os do app: Creme, Noite e Areia. Sem gradiente, brilho ou sombra colorida. Cor nova precisa de medição de contraste e de aprovação.
 
@@ -43,16 +42,18 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 ## Layout
 
 - **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
-- **Cada seção tem uma forma própria:** telefone, número gigante, frase com os cartões de anotação, anel do dia e estante do ano nas metas, semana, linha de capítulos, estrelas grandes, imagem do story, estante e lombadas que abrem um livro ao lado do telefone no fechamento. Não repita texto e cartão lado a lado em sequência.
-- **Um elemento domina cada seção.** O controle fica junto do resultado que ele muda.
-- **No celular:** título, texto e ação vêm antes do telefone. As opções do story ficam logo acima da imagem.
+- **Telas largas** (900 por 560 px ou mais): o texto rola, e o telefone fica parado e troca de tela. No Ler junto, dois telefones ficam lado a lado a partir de 1100 px.
+- **Telas estreitas:** texto, controle e telefone em sequência. No Ler junto, um telefone por vez, que troca de pessoa.
+- **O comentário da Thata** é o envelope na linha de leitura do cabeçalho. Fica na posição exata em que o comentário abre.
+- **Um elemento domina cada cena.** O controle fica junto do resultado que ele muda.
 - **Entre seções:** 72 a 136 px.
 
 ## Componentes
 
-- **Botão de loja:** fundo `--night`, texto branco, altura mínima de 60 px e ícone próprio de download, sem o logo das lojas. Desabilitado, continua sólido e diz "Em breve".
+- **Botão de loja:** fundo `--night`, texto branco e altura mínima de 60 px. Só existe com link.
 - **Botão:** pílula com altura mínima de 54 px (48 px dentro do telefone).
-- **Opções em pílula:** grupo de opções nativas. A ativa fica escura, com texto branco. As de fundo mostram uma amostra da cor.
+- **Conquistas:** a escolhida aparece grande, e as seis ficam em uma prateleira, como os livros da abertura. É um grupo de opções nativas. Sem JavaScript, as seis aparecem com nome e critério.
+- **Opções em pílula:** grupo de opções nativas. Nas partes claras, o fundo é branco. A ativa fica escura, com texto branco. As de fundo mostram uma amostra da cor.
 - **Resposta ao toque:** todo controle muda ao ser pressionado.
 - **Aviso falado:** contagem, comentário e exemplo que mudam sozinhos são anunciados ao leitor de tela.
 - **Alvo de toque:** 44 por 44 px ou mais.
@@ -60,19 +61,24 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Dúvidas:** `details` e `summary` independentes.
 - **Menu estreito:** botão "Menu" com estado expandido. Fecha ao escolher um link. Esc fecha e devolve o foco ao botão.
 - **Ícones:** só os desenhos próprios do Letrum.
-- **Telefone:** reto, sombra neutra e nada encostado nele. É uma composição, sem legenda, e o botão de iniciar e as três ferramentas do topo funcionam. A ferramenta aberta cobre o anel sem mudar a altura do telefone.
-- **Cartão de anotação:** fundo branco, faixa colorida à esquerda e leve inclinação a partir de 640 px. O spoiler começa escondido.
-- **Captura do app:** na moldura do telefone, cortada pelo fim da seção. Pode ser recortada, nunca retocada. Use uma só por seção, para o site não virar cópia do app.
+- **Telefone:** composição, sem legenda, com sombra neutra. Só o cartão do comentário aberto passa da borda.
+- **Lombada:** opção nativa do grupo "Qual livro você quer começar?". A escolhida gira e mostra a capa.
+- **Meta do dia:** mostrador com 60 traços, um por minuto.
 - **Sem legenda de exemplo:** nenhuma imagem ou demonstração leva "Exemplo de…" na página. O nome de cada figura fica em `aria-label`, para o leitor de tela.
 - **Rótulo de seção:** não use etiqueta acima do título. O título já apresenta a seção.
 
 ## Movimento
 
-O movimento só responde a uma escolha: cor, opacidade e deslocamento de até 260 ms, sem mola. Tudo é desligado com `prefers-reduced-motion`. Sem rolagem controlada por script, avanço automático ou animação na abertura.
+- A rolagem é a do navegador, sem prender nem acelerar. O script só lê a posição e escreve `--p` (0 a 1) em cada cena.
+- Tudo anda para a frente e para trás. `data-at` e `data-until` marcam o ponto em que um elemento aparece ou some.
+- Escreva variáveis no elemento que as usa, nunca no `body`: lá, cada quadro recalcula a página inteira.
+- O que sai some na hora e só o que entra se move. Dois textos nunca dividem o mesmo lugar, nem durante a troca.
+- A cor da seleção é transparente: as linhas dos títulos se encostam, e uma cor sólida cobriria a de cima.
+- Com `prefers-reduced-motion`, cada cena aparece no estado final, sem transição.
 
 ## Imagens
 
-- As capas e as lombadas são desenhos próprios em SVG, com o título convertido em traço. As lombadas seguem as encadernações clássicas: nervuras, tecido estampado, filetes dourados e o nome da editora no pé. Fotos e capturas usam WebP; captura de tela, sem perda.
+- As capas e as lombadas são desenhos próprios em SVG, com o título convertido em traço. As lombadas seguem as encadernações clássicas: nervuras, tecido estampado, filetes dourados e o nome da editora no pé. Todas ficam na mesma base, da maior para a menor, com "Letrum" do mesmo tamanho e na mesma linha. A escolhida mostra a capa. Fotos e capturas usam WebP; captura de tela, sem perda.
 - Tamanhos responsivos e dimensões reservadas.
 - A primeira imagem carrega sem atraso; as demais, sob demanda.
 - Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro Frankenstein".

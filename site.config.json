@@ -1,10 +1,12 @@
 {
+  "betaUrl": "",
   "storeUrl": "",
   "appStoreUrl": "",
   "supportUrl": "",
   "privacyUrl": "",
   "termsUrl": "",
-  "siteUrl": "",
-  "shareImage": "",
-  "indexable": false
+  "siteUrl": "https://gaahreis.github.io/SiteLetrum/",
+  "shareImage": "https://gaahreis.github.io/SiteLetrum/images/share.png",
+  "googleVerification": "",
+  "indexable": true
 }
