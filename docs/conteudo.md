@@ -81,6 +81,13 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 - **Preciso usar o cronômetro?** Não. Você pode só atualizar a página em que parou.
 - **Posso ler mais de um livro ao mesmo tempo?** Sim. O Letrum guarda onde você parou em cada um.
 
+- **O que é o Letrum?** O Letrum é um aplicativo de leitura em português, para Android e iPhone. Você organiza sua estante, controla o progresso, cronometra a leitura, define metas e mantém um diário com anotações e citações.
+- **Como criar o hábito de leitura?** Comece com pouco tempo e um livro que você queira abrir. Cinco minutos já contam, e o Letrum guarda onde você parou para o dia seguinte.
+- **Como ler o mesmo livro com um amigo, sem spoiler?** Com o Ler junto, cada pessoa marca o capítulo que terminou. Um comentário só abre para quem já chegou naquele capítulo.
+- **Dá para trazer meus livros do Goodreads?** Sim. Exporte sua biblioteca no Goodreads e abra o arquivo no Letrum. O status, as datas, as estrelas e as resenhas vêm junto.
+- **Funciona sem internet?** Sim. Sessões, anotações e progresso ficam guardados no celular. Para buscar livros novos e ler junto, você precisa de conexão.
+- **Já posso baixar o Letrum?** Ainda não. O aplicativo chega em breve para Android e iPhone. Sai sozinha quando houver link de loja ou do beta.
+
 "Quanto custa?" e "Quem pode ver minhas anotações?" só entram com o texto confirmado pelo dono.
 
 ## Fidelidade ao app

@@ -56,7 +56,10 @@ LCP, INP e CLS reais dependem de visitas. Antes da publicação, o Lighthouse d�
 
 - Título e descrição ficam em `src/index.html`. `robots.txt` e `sitemap.xml` saem do `build.mjs`.
 - `lang="pt-BR"`, um H1 e títulos em ordem.
-- A prévia usa `noindex`. A produção usa URL canônica e imagem de compartilhamento aprovadas.
+- O site no ar pode ser indexado (`indexable` em `site.config.json`). Com link de loja, a indexação exige as páginas de privacidade e termos.
+- Título com até 60 caracteres e descrição entre 110 e 160.
+- Buscadores com IA leem a mesma página: cada dúvida é uma pergunta que alguém faria, e a primeira frase da resposta funciona sozinha. Não há `llms.txt`, porque os buscadores não confirmam usá-lo.
+- O endereço fica em uma subpasta do GitHub Pages, onde os buscadores não leem o `robots.txt`. Por isso, o mapa do site é enviado pelo Google Search Console. O código de verificação vai em `googleVerification`.
 - Imagem de compartilhamento: `src/images/share.png`, 1200 por 630.
 - Os dados estruturados descrevem o app e as dúvidas. Não trazem preço nem avaliação sem confirmação.
 
@@ -79,8 +82,9 @@ Em Settings, Pages, a opção Source precisa ser "GitHub Actions".
 
 ## Antes de divulgar
 
-- [ ] O dono aprovou a prévia
+- [x] O dono aprovou a prévia
 - [ ] A URL da loja abre a ficha pública correta
 - [ ] As páginas de privacidade e termos são as versões finais
 - [ ] O canal de suporte foi confirmado
-- [ ] O `noindex` saiu
+- [x] O `noindex` saiu
+- [ ] O endereço foi verificado no Google Search Console e o mapa do site foi enviado

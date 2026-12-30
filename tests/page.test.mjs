@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { describe, test } from 'node:test';
 import { render } from '../build.mjs';
 import { APP_STORE, axe, open, overflow, states, STORE } from './browser.mjs';
@@ -46,7 +47,7 @@ for (const state of Object.keys(states)) {
 test('prévia: noindex, sem loja, sem botão desabilitado e sem links ausentes', async () => {
   const page = await open('preview');
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
-  assert.equal(await page.getByText('Em breve para Android e iPhone').count(), 2);
+  assert.equal(await page.locator('.soon').count(), 2);
   assert.equal(await page.locator('button:disabled').count(), 0);
   assert.equal(await page.locator('a.store').count(), 0);
   assert.equal(await page.getByText(/exemplo/i).count(), 0);
@@ -56,17 +57,32 @@ test('prévia: noindex, sem loja, sem botão desabilitado e sem links ausentes',
   await page.context().close();
 });
 
+test('site no ar: indexável antes da loja, com título, descrição e respostas', async () => {
+  const config = JSON.parse(await readFile(new URL('../site.config.json', import.meta.url), 'utf8'));
+  const html = render(await readFile(new URL('../src/index.html', import.meta.url), 'utf8'), config);
+  assert.equal(config.indexable, true);
+  assert.doesNotMatch(html, /noindex/);
+  assert.match(html, new RegExp(`<link rel="canonical" href="${config.siteUrl}">`));
+  const title = /<title>(.*?)<\/title>/.exec(html)[1];
+  const description = /<meta name="description" content="(.*?)">/.exec(html)[1];
+  assert.ok(title.length <= 60, `${title.length}`);
+  assert.ok(description.length >= 110 && description.length <= 160, `${description.length}`);
+  const graph = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)[1])['@graph'];
+  assert.deepEqual(graph.map((item) => item['@type']), ['WebSite', 'MobileApplication', 'FAQPage']);
+  assert.ok(graph[2].mainEntity.every(({ acceptedAnswer }) => acceptedAnswer.text.length > 20));
+});
+
 test('publicado: indexável, com loja, rodapé, mapa do site e dados estruturados', async () => {
   const page = await open('published');
-  assert.equal(await page.locator('meta[name=robots]').count(), 0);
+  assert.equal(await page.locator('meta[name=robots][content*=noindex]').count(), 0);
   assert.equal(await page.locator(`main a[href="${STORE}"]`).count(), 4);
   assert.equal(await page.locator(`main a[href="${APP_STORE}"]`).count(), 4);
   assert.equal(await page.getByRole('link', { name: 'Enviar e-mail ao suporte' }).count(), 1);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://example.com/');
   const file = async (name) => (await page.request.get(new URL(name, page.url()).href)).text();
   assert.match(await file('robots.txt'), /Sitemap: https:\/\/example\.com\/sitemap\.xml/);
-  assert.match(await file('sitemap.xml'), /<loc>https:\/\/example\.com\/<\/loc>/);
-  const [app, faq] = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+  assert.match(await file('sitemap.xml'), /<loc>https:\/\/example\.com\/<\/loc><lastmod>\d{4}-\d\d-\d\d</);
+  const [, app, faq] = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
   assert.equal(app['@type'], 'MobileApplication');
   assert.equal(app.installUrl, STORE);
   assert.equal(app.aggregateRating ?? app.offers, undefined);
@@ -170,6 +186,7 @@ test('beta: um link em site.config.json vira o botão da página', () => {
 test('configuração: recusa loja inválida e indexação incompleta', () => {
   assert.throws(() => render('', { storeUrl: 'https://play.google.com/apps/testing/exemplo' }));
   assert.throws(() => render('', { appStoreUrl: 'https://testflight.apple.com/join/exemplo' }));
-  assert.throws(() => render('', { storeUrl: STORE, indexable: true }));
+  assert.throws(() => render('', { indexable: true }));
+  assert.throws(() => render('', { storeUrl: STORE, siteUrl: 'https://example.com/', indexable: true }));
   assert.throws(() => render('', { privacyUrl: '#' }));
 });

@@ -42,6 +42,7 @@
 | S-34 | Nenhuma seção usa fundo branco ou quase branco: os fundos claros são lilases | 29/12/2026 |
 | S-35 | A pessoa do Ler junto se chama Thata | 29/12/2026 |
 | S-36 | A Biblioteca mostra só a estante e os filtros, sem o painel de status e releitura do livro. Substitui a S-27 | 29/12/2026 |
+| S-37 | A versão guiada pela rolagem vai ao ar, com indexação, dados estruturados e dúvidas escritas para busca. Substitui o `noindex` da S-02 e da S-20 | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 

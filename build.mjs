@@ -19,23 +19,38 @@ const isAppStoreUrl = (value) =>
 const storeLink = (name, url) =>
   `<a class="store" href="${escapeHtml(url)}"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span><small>Baixar na</small> ${name}</span></a>`;
 
+// The same features the page shows, for search and answer engines.
+const FEATURES = [
+  'Biblioteca com status de leitura e releituras',
+  'Cronômetro com Tempo, Pomodoro, Páginas, Livre e Despertador',
+  'Meta do dia e meta anual',
+  'Anotações e citações',
+  'Avaliação com estrelas, resenha e reações',
+  'Ler junto, com comentários por capítulo e sem spoiler',
+  'Conquistas de leitura',
+];
+
 // Search engines read the app and the questions from here. No price, rating or download count.
-const structuredData = (html, { siteUrl, storeUrl, appStoreUrl }) => {
+const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl }) => {
   const plain = (value) => value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const description = /<meta name="description" content="([^"]+)"/.exec(html)?.[1];
+  const site = { '@type': 'WebSite', name: 'Letrum', description, inLanguage: 'pt-BR', url: siteUrl };
   const app = {
     '@type': 'MobileApplication',
     name: 'Letrum',
-    description: /<meta name="description" content="([^"]+)"/.exec(html)?.[1],
-    applicationCategory: 'BookApplication',
+    description,
+    applicationCategory: 'LifestyleApplication',
+    featureList: FEATURES,
     operatingSystem: 'Android, iOS',
     inLanguage: 'pt-BR',
     ...(siteUrl && { url: siteUrl }),
+    ...(shareImage && { image: shareImage }),
     ...((storeUrl || appStoreUrl) && { installUrl: storeUrl || appStoreUrl }),
   };
   const questions = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(
     ([, name, text]) => ({ '@type': 'Question', name: plain(name), acceptedAnswer: { '@type': 'Answer', text: plain(text) } }),
   );
-  const graph = [app, ...(questions.length ? [{ '@type': 'FAQPage', mainEntity: questions }] : [])];
+  const graph = [...(siteUrl ? [site] : []), app, ...(questions.length ? [{ '@type': 'FAQPage', mainEntity: questions }] : [])];
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
   return `<script type="application/ld+json">${json}</script>`;
 };
@@ -56,8 +71,11 @@ export function render(template, config) {
   if (supportUrl && !/^(https:\/\/|mailto:)/.test(supportUrl)) {
     throw new Error('supportUrl precisa começar com https:// ou mailto:');
   }
-  if (config.indexable && !((storeUrl || appStoreUrl) && siteUrl && config.privacyUrl && config.termsUrl)) {
-    throw new Error('Para indexar, preencha a loja, o endereço do site e as páginas legais.');
+  if (config.indexable && !siteUrl) {
+    throw new Error('Para indexar, preencha o endereço do site.');
+  }
+  if (config.indexable && (storeUrl || appStoreUrl) && !(config.privacyUrl && config.termsUrl)) {
+    throw new Error('Para indexar com link de loja, preencha as páginas legais.');
   }
 
   const values = {
@@ -73,6 +91,8 @@ export function render(template, config) {
     site: Boolean(siteUrl),
     share: Boolean(siteUrl && shareImage),
     noindex: !config.indexable,
+    index: Boolean(config.indexable),
+    verified: Boolean(config.googleVerification),
   };
 
   const links = [
@@ -111,7 +131,7 @@ export async function build(configFile = resolve(root, 'site.config.json'), out 
   if (sitemap) {
     await writeFile(
       resolve(out, 'sitemap.xml'),
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escapeHtml(config.siteUrl)}</loc></url></urlset>\n`,
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escapeHtml(config.siteUrl)}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url></urlset>\n`,
     );
   }
   return out;
