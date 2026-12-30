@@ -35,37 +35,37 @@ document.addEventListener('keydown', (event) => {
 // What each book brings to the scenes. The excerpts are in the page itself.
 const BOOKS = {
   'dom-quixote': {
-    title: 'Dom Quixote', author: 'Miguel de Cervantes', cover: 'front', page: 23, total: 960,
+    title: 'Dom Quixote', author: 'Miguel de Cervantes', page: 23, total: 960,
     word: 'fidalgo', meaning: 'Homem da pequena nobreza, muitas vezes sem dinheiro.',
     lang: 'es', language: 'espanhol para português', original: 'El que lee mucho y anda mucho, ve mucho y sabe mucho.', translation: 'Quem lê muito e anda muito vê muito e sabe muito.',
     review: 'Ri dele no começo. No fim, já estava torcendo por ele.',
   },
   'moby-dick': {
-    title: 'Moby Dick', author: 'Herman Melville', cover: 'front', page: 21, total: 640,
+    title: 'Moby Dick', author: 'Herman Melville', page: 21, total: 640,
     word: 'arpão', meaning: 'Lança presa a uma corda, usada na caça de baleias.',
     original: 'It is not down in any map; true places never are.', translation: 'Não está em mapa nenhum. Os lugares de verdade nunca estão.',
     review: 'Entrei pela baleia e fiquei pelo mar.',
   },
   dracula: {
-    title: 'Drácula', author: 'Bram Stoker', cover: 'cover', page: 32, total: 420,
+    title: 'Drácula', author: 'Bram Stoker', page: 32, total: 420,
     word: 'aldrava', meaning: 'Peça de metal presa à porta, usada para bater.',
     original: 'Listen to them, the children of the night. What music they make!', translation: 'Escute só: os filhos da noite. Que música eles fazem!',
     review: 'Li de luz acesa e dormi com a janela fechada.',
   },
   'orgulho-e-preconceito': {
-    title: 'Orgulho e preconceito', author: 'Jane Austen', cover: 'cover', page: 11, total: 424,
+    title: 'Orgulho e preconceito', author: 'Jane Austen', page: 11, total: 424,
     word: 'dote', meaning: 'Bens que a família da noiva entregava no casamento.',
     original: 'I could easily forgive his pride, if he had not mortified mine.', translation: 'Eu perdoaria fácil o orgulho dele, se ele não tivesse ferido o meu.',
     review: 'Passei metade do livro com raiva do Darcy. A outra metade, não.',
   },
   frankenstein: {
-    title: 'Frankenstein', author: 'Mary Shelley', cover: 'cover', page: 47, total: 240,
+    title: 'Frankenstein', author: 'Mary Shelley', page: 47, total: 240,
     word: 'lúgubre', meaning: 'Triste e sombrio, a ponto de dar medo.',
     original: 'Beware, for I am fearless and therefore powerful.', translation: 'Cuidado: não tenho medo de nada, e por isso sou poderoso.',
     review: 'Comecei com medo da criatura e terminei com pena dela.',
   },
   alice: {
-    title: 'Alice no País das Maravilhas', author: 'Lewis Carroll', cover: 'cover', page: 13, total: 176,
+    title: 'Alice no País das Maravilhas', author: 'Lewis Carroll', page: 13, total: 176,
     word: 'toca', meaning: 'Buraco onde vivem animais como coelhos e raposas.',
     original: 'It’s no use going back to yesterday, because I was a different person then.', translation: 'Não adianta voltar a ontem, porque ontem eu era outra pessoa.',
     review: 'Não entendi tudo e adorei mesmo assim.',
@@ -83,7 +83,7 @@ const state = {
   phrase: 0, marker: 'lilac', comment: '', stars: 4.5, reactions: ['Chorei', 'Obra-prima'], share: 'session', ground: 'cream', trophy: 'first-week',
 };
 const initial = structuredClone(state);
-const coverOf = (slug) => `images/${BOOKS[slug].cover}-${slug}.svg`;
+const coverOf = (slug, size = '') => `images/cover-${slug}${size}.webp`;
 const asClock = (seconds) => [seconds / 60, seconds % 60].map((value) => String(Math.floor(value)).padStart(2, '0')).join(':');
 const pagesRead = () => Math.max(3, Math.round(state.minutes * 0.8));
 const alarmAt = () => {
@@ -101,6 +101,10 @@ const modeOf = {
 const bound = $$('[data-b]');
 const covers = $$('[data-cover]');
 const readCovers = $$('[data-read-cover]');
+// The books that wait on the shelf start with a small cover. The full ones come after the page is ready.
+addEventListener('load', () => {
+  for (const face of $$('.book__face')) face.src = face.src.replace('-small', '');
+}, { once: true });
 const write = (node, text) => {
   if (node.textContent !== String(text)) node.textContent = text;
 };
@@ -119,7 +123,7 @@ const paint = () => {
   $('[data-original]').lang = book.lang ?? 'en';
   for (const image of covers) if (!image.src.endsWith(coverOf(state.book))) image.src = coverOf(state.book);
   const before = READ_BEFORE.filter((slug) => slug !== state.book).slice(0, 3);
-  readCovers.forEach((image, index) => { if (!image.src.endsWith(coverOf(before[index]))) image.src = coverOf(before[index]); });
+  readCovers.forEach((image, index) => { if (!image.src.endsWith(coverOf(before[index], '-small'))) image.src = coverOf(before[index], '-small'); });
   for (const bar of $$('[data-progress-bar]')) bar.style.setProperty('--fill', `${values.percent}%`);
   for (const value of $$('.mode__value')) value.classList.toggle('is-clock', String(modeValue).includes(':'));
 

@@ -78,7 +78,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 
 ## Imagens
 
-- As capas e as lombadas são desenhos próprios em SVG, com o título convertido em traço. As lombadas seguem as encadernações clássicas: nervuras, tecido estampado, filetes dourados e o nome da editora no pé. Todas ficam na mesma base, da maior para a menor, com "Letrum" do mesmo tamanho e na mesma linha. A escolhida mostra a capa. Fotos e capturas usam WebP; captura de tela, sem perda.
+- As capas são ilustrações em WebP: `cover-<livro>.webp` (560 por 840) e `cover-<livro>-small.webp` (200 por 300), usada nas miniaturas e antes de a página terminar de carregar. As lombadas são SVG, com o título convertido em traço e a cor da capa. As lombadas seguem as encadernações clássicas: nervuras, tecido estampado, filetes dourados e o nome da editora no pé. Todas ficam na mesma base, da maior para a menor, com "Letrum" do mesmo tamanho e na mesma linha. A escolhida mostra a capa. Fotos e capturas usam WebP; captura de tela, sem perda.
 - Tamanhos responsivos e dimensões reservadas.
 - A primeira imagem carrega sem atraso; as demais, sob demanda.
 - Imagem que repete o texto ao lado leva `alt=""`. As outras descrevem o que mostram, como "Capa do livro Frankenstein".

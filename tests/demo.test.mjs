@@ -30,7 +30,7 @@ test('o livro e o tempo escolhidos aparecem iguais em todas as cenas', async () 
       assert.ok(now < total);
       const covers = await page.locator('[data-cover]').evaluateAll((all) => [...new Set(all.map((el) => el.getAttribute('src')))]);
       assert.equal(covers.length, 1);
-      assert.match(covers[0], new RegExp(`-${book}\\.svg$`));
+      assert.match(covers[0], new RegExp(`-${book}\\.webp$`));
       assert.equal(await page.locator('.phrases:visible').count(), 1);
       assert.equal(await page.locator('.hero .book__face').nth(index).evaluate((el) => el.checkVisibility()), true);
       const finished = await page.locator(`#biblioteca [data-slug="${book}"]`).getAttribute('data-status');

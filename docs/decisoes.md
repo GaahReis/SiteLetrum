@@ -44,13 +44,13 @@
 | S-36 | A Biblioteca mostra só a estante e os filtros, sem o painel de status e releitura do livro. Substitui a S-27 | 29/12/2026 |
 | S-37 | A versão guiada pela rolagem vai ao ar, com indexação, dados estruturados e dúvidas escritas para busca. Substitui o `noindex` da S-02 e da S-20 | 29/12/2026 |
 | S-38 | Botões de download em seis pontos da página e no cabeçalho, mesmo sem link. O toque responde que o app ainda não está na loja, e nenhum fica desabilitado. Muda a S-29 | 29/12/2026 |
+| S-39 | Seis capas ilustradas, enviadas pelo dono, substituem os desenhos em SVG. As lombadas seguem a cor de cada capa. Muda a P-07 | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
 | # | Proposta | Motivo |
 |---|---|---|
 | P-04 | Um script sem dependências (`build.mjs`) monta a página | Mantém os links em `site.config.json` e gera os dois estados de loja sem depender de JavaScript no navegador |
-| P-07 | Capas próprias em SVG para os cinco livros | Não dependem de autorização de editora e ficam nítidas em qualquer tamanho |
 | P-09 | Paleta e componentes de [`design.md`](design.md) | Seguem as referências do dono, com o lilás mais escuro nos botões para o texto branco ficar legível |
 | P-10 | Título "Abra o livro e continue de onde parou." e a história de um livro só: página 84, anotação feita na 81, capítulo 8, resenha e estante | Cada seção continua a anterior, em vez de listar recursos soltos |
 | P-12 | Telefone da abertura no formato da sessão do app, com Dicionário, Tradutor e Som ambiente para abrir | O dono pediu as três ferramentas, e elas ficam nesse lugar no app |
