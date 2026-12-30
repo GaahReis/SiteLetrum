@@ -591,11 +591,11 @@ const restart = () => {
   resetLibrary();
 };
 
-// "Escolher um livro" goes to the shelf and puts the focus on the chosen book.
-for (const link of $$('[data-pick-book], [data-again]')) {
+// "Experimentar novamente" starts over, goes to the shelf and puts the focus on the chosen book.
+for (const link of $$('[data-again]')) {
   link.addEventListener('click', (event) => {
     event.preventDefault();
-    if ('again' in link.dataset) restart();
+    restart();
     $('#estante').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
     const books = $$('[name="book"]');
     books.find((input) => input.checked).focus({ preventScroll: true });

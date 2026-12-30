@@ -32,7 +32,7 @@ A ordem é a da leitura: ler junto vem antes de terminar e avaliar o livro.
 
 | Seção | Âncora | Título |
 |---|---|---|
-| Abertura | `#inicio`, `#estante` | Toda história começa com uma página. |
+| Abertura | `#inicio`, `#estante` | Acompanhe suas leituras e leia junto, sem spoiler. |
 | Tempo | `#tempo` | Quanto tempo você tem hoje? |
 | Meta | `#rotina` | Use esse tempo como meta do dia. |
 | Sequência | sem âncora | Todo leitor merece uma pausa. |
@@ -117,8 +117,7 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 
 | Papel | Texto |
 |---|---|
-| Principal | Escolher um livro |
-| Secundária | Conhecer o Letrum |
+| Principal | Ver como funciona |
 | Final | Experimentar novamente |
 | Disponibilidade | Em breve na Google Play e Em breve na App Store. Ao tocar: O Letrum ainda não está na Google Play. Chega em breve. |
 
