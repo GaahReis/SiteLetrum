@@ -622,33 +622,15 @@
             <label class="pill"><input type="radio" name="shelf" value="favorites" autocomplete="off"><span>Favoritos</span></label>
           </fieldset>
           <ul class="shelf">
-            <li data-slug="dom-quixote" data-status="want" data-times="0"><button class="shelf__book" type="button" aria-label="Dom Quixote" aria-pressed="false" disabled><img class="cover" src="images/front-dom-quixote.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Dom Quixote</p><p data-book-note>Quero ler</p></div></li>
-            <li data-slug="um-estudo-em-vermelho" data-status="reading" data-times="0"><button class="shelf__book" type="button" aria-label="Um estudo em vermelho" aria-pressed="false" disabled><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Um estudo em vermelho</p><p data-book-note>Página&nbsp;27 de 180 ·&nbsp;15%</p></div></li>
-            <li data-slug="frankenstein" data-status="finished" data-times="1" data-favorite><button class="shelf__book" type="button" aria-label="Frankenstein" aria-pressed="false" disabled><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Frankenstein</p><p data-book-note>Concluído hoje</p></div></li>
-            <li data-slug="dracula" data-status="finished" data-times="2" data-favorite><button class="shelf__book" type="button" aria-label="Drácula" aria-pressed="false" disabled><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Drácula</p><p data-book-note>Concluído</p></div></li>
-            <li data-slug="alice" data-status="finished" data-times="1"><button class="shelf__book" type="button" aria-label="Alice no País das Maravilhas" aria-pressed="false" disabled><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Alice no País das Maravilhas</p><p data-book-note>Concluído</p></div></li>
-            <li data-slug="orgulho-e-preconceito" data-status="finished" data-times="1"><button class="shelf__book" type="button" aria-label="Orgulho e preconceito" aria-pressed="false" disabled><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Orgulho e preconceito</p><p data-book-note>Emprestado para Lia</p></div></li>
-            <li data-slug="moby-dick" data-status="paused" data-times="0"><button class="shelf__book" type="button" aria-label="Moby Dick" aria-pressed="false" disabled><img class="cover" src="images/front-moby-dick.svg" width="320" height="480" alt="" loading="lazy"></button><div><p class="shelf__title">Moby Dick</p><p data-book-note>Página&nbsp;112 de 640</p></div></li>
+            <li data-slug="dom-quixote" data-status="want"><img class="cover" src="images/front-dom-quixote.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Dom Quixote</p><p data-book-note>Quero ler</p></div></li>
+            <li data-slug="um-estudo-em-vermelho" data-status="reading"><img class="cover" src="images/cover-um-estudo-em-vermelho.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Um estudo em vermelho</p><p data-book-note>Página&nbsp;27 de 180 ·&nbsp;15%</p></div></li>
+            <li data-slug="frankenstein" data-status="finished" data-favorite><img class="cover" src="images/cover-frankenstein.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Frankenstein</p><p data-book-note>Concluído hoje</p></div></li>
+            <li data-slug="dracula" data-status="finished" data-favorite><img class="cover" src="images/cover-dracula.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Drácula</p><p data-book-note>Lido 2 vezes</p></div></li>
+            <li data-slug="alice" data-status="finished"><img class="cover" src="images/cover-alice.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Alice no País das Maravilhas</p><p data-book-note>Concluído</p></div></li>
+            <li data-slug="orgulho-e-preconceito" data-status="finished"><img class="cover" src="images/cover-orgulho-e-preconceito.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Orgulho e preconceito</p><p data-book-note>Emprestado para Lia</p></div></li>
+            <li data-slug="moby-dick" data-status="paused"><img class="cover" src="images/front-moby-dick.svg" width="320" height="480" alt="" loading="lazy"><div><p class="shelf__title">Moby Dick</p><p data-book-note>Página&nbsp;112 de 640</p></div></li>
           </ul>
           <p class="shelf__empty" data-shelf-empty hidden></p>
-          <div class="manage js-only" data-manage>
-            <div>
-              <h3 data-manage-title>Frankenstein</h3>
-              <p role="status" data-manage-count>Lido 1 vez</p>
-            </div>
-            <fieldset class="pills">
-              <legend>Mudar status</legend>
-              <label class="pill"><input type="radio" name="status" value="want" autocomplete="off"><span>Quero ler</span></label>
-              <label class="pill"><input type="radio" name="status" value="reading" autocomplete="off"><span>Lendo</span></label>
-              <label class="pill"><input type="radio" name="status" value="finished" autocomplete="off" checked><span>Concluído</span></label>
-              <label class="pill"><input type="radio" name="status" value="paused" autocomplete="off"><span>Pausado</span></label>
-              <label class="pill"><input type="radio" name="status" value="abandoned" autocomplete="off"><span>Abandonado</span></label>
-            </fieldset>
-            <div class="manage__actions" data-manage-actions>
-              <button class="button button--small" type="button" data-reread>Iniciar releitura</button>
-              <button class="button button--small button--quiet" type="button" data-prior>Registrar leitura anterior</button>
-            </div>
-          </div>
         </figure>
       </div>
     </section>

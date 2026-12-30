@@ -41,6 +41,7 @@
 | S-33 | A página mostra as conquistas com as imagens novas do app | 29/12/2026 |
 | S-34 | Nenhuma seção usa fundo branco ou quase branco: os fundos claros são lilases | 29/12/2026 |
 | S-35 | A pessoa do Ler junto se chama Thata | 29/12/2026 |
+| S-36 | A Biblioteca mostra só a estante e os filtros, sem o painel de status e releitura do livro. Substitui a S-27 | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 

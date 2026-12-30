@@ -375,81 +375,18 @@ document.addEventListener('click', ({ target }) => {
   if (store) emit('store_click', { store: store.textContent.includes('Google') ? 'google_play' : 'app_store' });
 });
 
-// Library: the chosen book changes status, and the shelf follows it.
+// Library: a filter shows the books with that status.
 const library = $('[data-library]');
 const shelfBooks = [...library.querySelectorAll('.shelf li')];
-const ORDINALS = ['Segunda', 'Terceira', 'Quarta', 'Quinta', 'Sexta', 'Sétima', 'Oitava', 'Nona', 'Décima'];
-let picked;
-// A book being read again stays among the finished ones, as in the app.
-const isOnShelf = ({ dataset }, filter) => dataset.status === filter
-  || (filter === 'finished' && 'rereading' in dataset)
-  || (filter === 'favorites' && 'favorite' in dataset);
-const paintBook = () => {
-  const { status, times, note } = picked.dataset;
-  const count = Number(times);
-  const rereading = 'rereading' in picked.dataset;
-  const ordinal = ORDINALS[count - 1];
-  for (const item of shelfBooks) item.querySelector('button').setAttribute('aria-pressed', String(item === picked));
-  picked.querySelector('[data-book-note]').textContent = rereading ? 'Relendo agora' : note;
-  $('[data-manage-title]').textContent = picked.querySelector('.shelf__title').textContent;
-  let reading = '';
-  if (rereading) reading = ordinal ? `${ordinal} leitura deste livro` : `Leitura número ${count + 1} deste livro`;
-  else if (count) reading = `Lido ${count} ${count > 1 ? 'vezes' : 'vez'}`;
-  $('[data-manage-count]').textContent = reading;
-  library.querySelector(`[name="status"][value="${status}"]`).checked = true;
-  $('[data-manage-actions]').hidden = status !== 'finished';
-};
-const showShelf = (filter, keep) => {
-  const shown = shelfBooks.filter((item) => isOnShelf(item, filter));
-  for (const item of shelfBooks) item.hidden = !shown.includes(item);
+const showShelf = (filter) => {
+  for (const item of shelfBooks) item.hidden = filter === 'favorites' ? !('favorite' in item.dataset) : item.dataset.status !== filter;
   const option = library.querySelector(`[name="shelf"][value="${filter}"]`);
   option.checked = true;
-  $('[data-shelf-empty]').hidden = shown.length > 0;
-  $('[data-shelf-empty]').textContent = `Nenhum livro em “${option.nextElementSibling.textContent}”`;
-  $('[data-manage]').hidden = !shown.length;
-  if (!shown.length) return;
-  picked = shown.includes(keep) ? keep : shown[0];
-  paintBook();
+  const empty = $('[data-shelf-empty]');
+  empty.hidden = shelfBooks.some((item) => !item.hidden);
+  empty.textContent = `Nenhum livro em “${option.nextElementSibling.textContent}”`;
 };
-const setStatus = (status, rereading = false) => {
-  const data = picked.dataset;
-  if (status === 'finished' && data.status !== 'finished') {
-    data.times = Number(data.times) + 1;
-    data.note = 'Concluído hoje';
-  } else if (status !== data.status) {
-    data.note = status === 'reading' ? 'Lendo agora' : '';
-  }
-  data.status = status;
-  if (rereading) data.rereading = '';
-  else delete data.rereading;
-  showShelf(status, picked);
-  picked.scrollIntoView({ block: 'nearest' });
-};
-for (const item of shelfBooks) {
-  const note = item.querySelector('[data-book-note]').textContent;
-  item.dataset.note = ['Quero ler', 'Concluído'].includes(note) ? '' : note;
-  item.querySelector('[data-book-note]').textContent = item.dataset.note;
-  item.querySelector('button').disabled = false;
-  item.querySelector('button').addEventListener('click', () => {
-    picked = item;
-    paintBook();
-    $('[data-manage]').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
-  });
-}
-library.addEventListener('change', ({ target }) => {
-  if (target.name === 'shelf') showShelf(target.value);
-  else setStatus(target.value);
-});
-$('[data-reread]').addEventListener('click', () => {
-  setStatus('reading', true);
-  // The button leaves with the new status, so the focus moves to the option it chose.
-  library.querySelector('[name="status"]:checked').focus({ preventScroll: true });
-});
-$('[data-prior]').addEventListener('click', () => {
-  picked.dataset.times = Number(picked.dataset.times) + 1;
-  paintBook();
-});
-
+library.addEventListener('change', ({ target }) => showShelf(target.value));
 
 // The library agrees with the story: the chosen book is the one just finished.
 const resetLibrary = () => {
@@ -458,17 +395,15 @@ const resetLibrary = () => {
     const { slug } = item.dataset;
     if (slug === 'um-estudo-em-vermelho') continue;
     const done = finished.has(slug);
-    const again = slug === 'dracula' && slug !== state.book;
-    delete item.dataset.rereading;
     item.dataset.status = done ? 'finished' : slug === 'moby-dick' ? 'paused' : 'want';
-    item.dataset.times = again ? 2 : Number(done);
-    item.dataset.note = '';
-    if (slug === state.book) item.dataset.note = 'Concluído hoje';
-    else if (slug === 'orgulho-e-preconceito') item.dataset.note = 'Emprestado para Lia';
-    else if (slug === 'moby-dick') item.dataset.note = 'Página 112 de 640';
-    $('[data-book-note]', item).textContent = item.dataset.note;
+    let note = '';
+    if (slug === state.book) note = 'Concluído hoje';
+    else if (slug === 'dracula' && done) note = 'Lido 2 vezes';
+    else if (slug === 'orgulho-e-preconceito') note = 'Emprestado para Lia';
+    else if (slug === 'moby-dick') note = 'Página 112 de 640';
+    $('[data-book-note]', item).textContent = note;
   }
-  showShelf('finished', shelfBooks.find((item) => item.dataset.slug === state.book));
+  showShelf('finished');
 };
 
 // Store action in the header, only after the one in the opening leaves by the top.

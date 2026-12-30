@@ -202,28 +202,23 @@ test('ler junto: o comentário espera o capítulo, e o celular troca de pessoa',
   await phone.context().close();
 });
 
-test('biblioteca: status, releitura e leitura anterior', async () => {
+test('biblioteca: cada filtro mostra os livros daquele status', async () => {
   const page = await open('preview', { width: 390 });
-  const button = (name) => page.getByRole('button', { name });
   const library = page.locator('#biblioteca');
+  const filter = (name) => library.getByRole('radio', { name }).check();
   const titles = () => library.locator('.shelf__title:visible').allTextContents();
-  const count = library.locator('[data-manage-count]');
   assert.equal((await titles()).length, 4);
   assert.equal(await library.getByText('Concluído hoje').isVisible(), true);
-  await button('Drácula').first().click();
-  assert.equal(await count.textContent(), 'Lido 2 vezes');
-  await button('Registrar leitura anterior').click();
-  assert.equal(await count.textContent(), 'Lido 3 vezes');
-  await button('Iniciar releitura').click();
-  assert.equal(await count.textContent(), 'Quarta leitura deste livro');
-  assert.equal(await library.getByText('Relendo agora').isVisible(), true);
-  await library.getByRole('radio', { name: 'Lidos' }).check();
-  assert.equal((await titles()).length, 4);
-  await button('Drácula').first().click();
-  await library.getByRole('radio', { name: 'Concluído' }).check();
-  assert.equal(await count.textContent(), 'Lido 4 vezes');
-  await library.getByRole('radio', { name: 'Abandonados' }).check();
+  assert.equal(await library.getByText('Lido 2 vezes').isVisible(), true);
+  await filter('Pausados');
+  assert.deepEqual(await titles(), ['Moby Dick']);
+  await filter('Lendo');
+  assert.deepEqual(await titles(), ['Um estudo em vermelho']);
+  await filter('Favoritos');
+  assert.equal((await titles()).length, 2);
+  await filter('Abandonados');
   assert.equal(await library.getByText('Nenhum livro em “Abandonados”').isVisible(), true);
+  assert.equal(await library.getByRole('button').count(), 0);
   assert.deepEqual(page.problems, []);
   await page.context().close();
 });
