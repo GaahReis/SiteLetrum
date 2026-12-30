@@ -69,17 +69,15 @@ HTML semântico e CSS responsivo, com JavaScript só na interação que precisar
 - [ ] Decisão nova entrou em [`docs/decisoes.md`](docs/decisoes.md).
 - [ ] Documentação nova ou alterada usa Mermaid quando um desenho explica melhor que o texto.
 
-
 <!-- roteamento-modelos:inicio -->
 ## Roteamento de modelos por complexidade
 
-Antes de começar uma tarefa, classifique a complexidade e use o modelo indicado.
-Um agente não troca o próprio modelo no meio da sessão: para usar outro nível,
-delegue a parte da tarefa a um subagente ou a um comando com o modelo certo.
+Antes de começar uma tarefa, classifique a complexidade e prefira o modelo indicado se ele estiver disponível.
+A sessão mantém o modelo ativo. Só delegue uma subtarefa a outro modelo ou CLI quando houver autorização para delegar, suporte da ferramenta e permissão para usar o provedor com os dados envolvidos. Se a troca não for possível, continue com o modelo disponível e informe a limitação. Evite delegação quando o custo de passar o contexto superar a economia prevista. Não envie arquivos privados a outros provedores sem autorização.
 
 ### 1. Classifique a tarefa
 
-| Nível | Quando usar | Exemplos no Letrum |
+| Nível | Quando usar | Exemplos no projeto |
 |---|---|---|
 | **Leve** | Mudança pequena, local, com resposta óbvia. Até ~1 arquivo, sem decisão de arquitetura. | Renomear variável, ajustar texto de tela, corrigir lint, formatar, gerar dados de teste simples. |
 | **Médio** | Trabalho normal de desenvolvimento. Alguns arquivos, lógica clara, testes conhecidos. | Nova tela, novo endpoint no Supabase, corrigir bug com causa já encontrada, escrever testes. |
@@ -126,5 +124,9 @@ No Gemini, rode `agy models` para ver os IDs exatos do seu plano. O Neon exige p
 
 ### 4. Registre a escolha
 
-No começo da resposta, escreva em uma linha: `Nível: Médio → sonnet` (ou o equivalente no GPT) e o motivo em poucas palavras.
+No começo da resposta, indique o nível e o motivo em uma linha. Registre o modelo efetivamente usado quando ele for conhecido. Não apresente uma recomendação como se a troca tivesse ocorrido.
+
+### 5. Perfis do Codex neste projeto
+
+Os três arquivos de perfil estão em [codex-perfis](codex-perfis/). Para usá-los no terminal, copie apenas os arquivos ausentes para `$CODEX_HOME` (por padrão, `~/.codex`). Se já existir um perfil com o mesmo nome, compare antes de substituir. Os perfis são locais. O merge no GitHub não muda as configurações pessoais nem seleciona o modelo de uma sessão aberta.
 <!-- roteamento-modelos:fim -->
