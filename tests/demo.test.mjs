@@ -303,12 +303,11 @@ test('a linha do tempo tem um ponto para cada parte, e cada um acende quando ela
   await page.context().close();
 });
 
-test('a abertura leva a como funciona, e experimentar novamente recomeça na estante', async () => {
+test('escolher um livro leva o foco à estante, e experimentar novamente recomeça', async () => {
   const page = await open('preview');
-  await page.getByRole('link', { name: 'Ver como funciona' }).click();
-  assert.equal(new URL(page.url()).hash, '#tempo');
+  await page.getByRole('link', { name: 'Escolher um livro' }).first().click();
   const focused = () => page.evaluate(() => document.activeElement.value);
-  await page.locator('[name=book][value=frankenstein]').focus();
+  assert.equal(await focused(), 'frankenstein');
   await page.keyboard.press('ArrowRight');
   assert.equal((await texts(page, 'title')).join(), 'Alice no País das Maravilhas');
   await page.locator('[name=minutes][value="60"]').check();
