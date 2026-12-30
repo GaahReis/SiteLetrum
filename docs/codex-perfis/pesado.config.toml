@@ -1,0 +1,4 @@
+# Perfil "pesado" do Codex. Fica em ~/.codex/pesado.config.toml
+# Use: codex exec --profile pesado "tarefa"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"

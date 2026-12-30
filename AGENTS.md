@@ -100,7 +100,7 @@ Regras de desempate:
 | Pesado | `opus` | `gpt-6.3-astra`, esforço `high` | Gemini Neon, esforço `xhigh` |
 
 Use os apelidos (`haiku`, `sonnet`, `opus`) no Claude para sempre pegar a versão mais nova.
-No Codex, os modelos ficam nos perfis `leve`, `medio` e `pesado` do `~/.codex/config.toml`, para trocar num lugar só quando a OpenAI lançar versões novas.
+No Codex, os modelos ficam nos perfis `~/.codex/leve.config.toml`, `medio.config.toml` e `pesado.config.toml` (um arquivo por perfil), para trocar num lugar só quando a OpenAI lançar versões novas.
 Para tarefas repetitivas em grande volume (ex.: gerar muitos dados de teste), o `gpt-6-luna` é o mais econômico.
 Se o `gpt-6.3-astra` não aparecer no seu `/model`, use `gpt-6.2-sol` com esforço `high` no nível Pesado.
 No Gemini, rode `agy models` para ver os IDs exatos do seu plano. O Neon exige plano pago; sem ele, use o Helium em todos os níveis, mudando só o esforço (`low`, `medium`, `xhigh`).

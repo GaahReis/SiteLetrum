@@ -1,0 +1,4 @@
+# Perfil "leve" do Codex. Fica em ~/.codex/leve.config.toml
+# Use: codex exec --profile leve "tarefa"
+model = "gpt-6.1-terra"
+model_reasoning_effort = "low"
