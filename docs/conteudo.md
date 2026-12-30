@@ -17,11 +17,10 @@ Começa com **"Frankenstein"**, de Mary Shelley, 20 minutos e modo Tempo. Os liv
 | Drácula | Bram Stoker | 1912 |
 | Alice no País das Maravilhas | Lewis Carroll | 1898 |
 | Orgulho e preconceito | Jane Austen | 1817 |
-| Um estudo em vermelho | Arthur Conan Doyle | 1930 |
 | Dom Quixote | Miguel de Cervantes | 1616 |
 | Moby Dick | Herman Melville | 1891 |
 
-- **Capas:** ilustrações próprias, enviadas pelo dono, com "Letrum" como editora. A capa de uma edição atual e a imagem dos filmes podem ter direitos. Um estudo em vermelho ainda usa o desenho antigo em SVG.
+- **Capas:** ilustrações próprias, enviadas pelo dono, com "Letrum" como editora. A capa de uma edição atual e a imagem dos filmes podem ter direitos.
 - **Citações:** a tradução é nossa, feita do original em inglês, porque uma tradução publicada pode ter direitos. "We're all mad here. I'm mad. You're mad." é do [capítulo 6 de Alice](https://etc.usf.edu/lit2go/1/alices-adventures-in-wonderland/16/chapter-vi-pig-and-pepper). "Beware, for I am fearless and therefore powerful." é do [capítulo 20 de Frankenstein](https://etc.usf.edu/lit2go/128/frankenstein-or-the-modern-prometheus/2310/chapter-20).
 - **Páginas:** de edições de exemplo, definidas em `src/js/site.js`.
 - **Leitores:** Thata, os comentários, a resenha e os números são fictícios.

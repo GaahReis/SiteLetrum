@@ -213,10 +213,10 @@ test('biblioteca: cada filtro mostra os livros daquele status', async () => {
   assert.equal((await titles()).length, 4);
   assert.equal(await library.getByText('Concluído hoje').isVisible(), true);
   assert.equal(await library.getByText('Lido 2 vezes').isVisible(), true);
-  await filter('Pausados');
-  assert.deepEqual(await titles(), ['Moby Dick']);
   await filter('Lendo');
-  assert.deepEqual(await titles(), ['Um estudo em vermelho']);
+  assert.deepEqual(await titles(), ['Moby Dick']);
+  await filter('Quero ler');
+  assert.deepEqual(await titles(), ['Dom Quixote']);
   await filter('Favoritos');
   assert.equal((await titles()).length, 2);
   await filter('Abandonados');
@@ -256,7 +256,7 @@ test('biblioteca: um livro abre o painel, e salvar o leva para o filtro do novo 
     assert.equal((await titles()).length, 4);
     assert.equal(await library.getByText('Lido 2 vezes').isVisible(), true);
     await library.getByRole('radio', { name: 'Lendo' }).check();
-    await book('Um estudo em vermelho').click();
+    await book('Moby Dick').click();
     await sheet.getByRole('button', { name: 'Fechar' }).click();
     assert.equal(await sheet.isVisible(), false);
     assert.deepEqual(page.problems, []);

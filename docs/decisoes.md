@@ -71,6 +71,7 @@
 | S-63 | No computador, cada parte cabe em uma tela. O espaço entre as seções acompanha a altura da janela, e "O que mais você pode fazer" vira uma linha acima das dúvidas | 30/12/2026 |
 | S-64 | A Biblioteca fica sem os botões das lojas, que continuam nas outras partes | 30/12/2026 |
 | S-65 | Na Biblioteca, clicar em um livro abre um painel como o do app, com status e formato de leitura. Ao salvar, o livro vai para o filtro do novo status. Nada fica guardado | 30/12/2026 |
+| S-66 | "Um estudo em vermelho" sai da Biblioteca por ainda usar a capa antiga. Só entram livros com capa ilustrada. "Lendo" passa a mostrar Moby Dick | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 
