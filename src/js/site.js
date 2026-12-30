@@ -465,25 +465,23 @@ for (const item of shelfBooks) {
     $('[data-sheet-pages]').textContent = `${book.total} páginas`;
     $(`[name="status"][value="${status}"]`, sheet).checked = true;
     $(`[name="format"][value="${format}"]`, sheet).checked = true;
-    sheet.returnValue = '';
     sheet.showModal();
     $('[name="status"]:checked', sheet).focus();
   });
 }
 // Esc, the close button and a click outside leave everything as it was.
-sheet.addEventListener('click', ({ target }) => { if (target === sheet) sheet.close('close'); });
-sheet.addEventListener('close', () => {
-  if (sheet.returnValue === 'save') {
-    const status = $('[name="status"]:checked', sheet).value;
-    const moved = status !== opened.dataset.status;
-    opened.dataset.status = status;
-    opened.dataset.format = $('[name="format"]:checked', sheet).value;
-    paintBook(opened);
-    if (moved) showShelf(status);
-    emit('book_status', { status });
-  }
-  $('.shelf__open', opened).focus();
+sheet.addEventListener('click', ({ target }) => { if (target === sheet) sheet.close(); });
+$('form', sheet).addEventListener('submit', ({ submitter }) => {
+  if (submitter.value !== 'save') return;
+  const status = $('[name="status"]:checked', sheet).value;
+  const moved = status !== opened.dataset.status;
+  opened.dataset.status = status;
+  opened.dataset.format = $('[name="format"]:checked', sheet).value;
+  paintBook(opened);
+  if (moved) showShelf(status);
+  emit('book_status', { status });
 });
+sheet.addEventListener('close', () => $('.shelf__open', opened).focus());
 
 // The library agrees with the story: the chosen book is the one just finished.
 const resetLibrary = () => {
