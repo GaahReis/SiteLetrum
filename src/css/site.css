@@ -456,9 +456,9 @@ html:not(.js) .hero__pick { display: none; }
 .range { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--violet); cursor: pointer; }
 .time .range { max-width: 28rem; margin-top: 1rem; }
 /* A wall calendar. Its pages turn from January to December, with every day of reading marked. */
-.calendar { position: relative; max-width: 34rem; padding-top: 0.875rem; perspective: 70rem; }
-.calendar::before { content: ''; position: absolute; top: 0; left: 8%; z-index: 3; width: 84%; height: 1.75rem; background: radial-gradient(circle at 50% 50%, var(--ink) 0 0.1875rem, transparent 0.2188rem) 0 100% / 2.25rem 0.75rem round no-repeat, linear-gradient(90deg, transparent calc(50% - 0.125rem), #8d84a3 0 calc(50% + 0.125rem), transparent 0) 0 0 / 2.25rem 1.375rem round no-repeat; }
-.calendar__pages { position: relative; display: grid; border-radius: 1.25rem; box-shadow: 0 0.375rem 0 -0.0625rem #e3daf6, 0 0.4375rem 0 0 #b3a3da, 0 0.8125rem 0 -0.125rem #e3daf6, 0 0.875rem 0 -0.0625rem #b3a3da, 0 2rem 3rem -1rem rgb(56 35 107 / 0.4); }
+.wall { position: relative; max-width: 34rem; padding-top: 0.875rem; perspective: 70rem; }
+.wall::before { content: ''; position: absolute; top: 0; left: 8%; z-index: 3; width: 84%; height: 1.75rem; background: radial-gradient(circle at 50% 50%, var(--ink) 0 0.1875rem, transparent 0.2188rem) 0 100% / 2.25rem 0.75rem round no-repeat, linear-gradient(90deg, transparent calc(50% - 0.125rem), #8d84a3 0 calc(50% + 0.125rem), transparent 0) 0 0 / 2.25rem 1.375rem round no-repeat; }
+.wall__pages { position: relative; display: grid; border-radius: 1.25rem; box-shadow: 0 0.375rem 0 -0.0625rem #e3daf6, 0 0.4375rem 0 0 #b3a3da, 0 0.8125rem 0 -0.125rem #e3daf6, 0 0.875rem 0 -0.0625rem #b3a3da, 0 2rem 3rem -1rem rgb(56 35 107 / 0.4); }
 .sheet { grid-area: 1 / 1; overflow: hidden; border-radius: 1.25rem; background: var(--screen); transform-origin: 50% 0; backface-visibility: hidden; }
 .sheet__month { padding: 1.75rem 1.5rem 0.875rem; background: var(--violet); color: #fff; font: 560 clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem) / 1.1 var(--serif); letter-spacing: -0.015em; }
 .sheet__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto repeat(6, 2.125rem); row-gap: 0.3125rem; padding: 0.875rem 1.25rem 1rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; text-align: center; }
@@ -469,8 +469,8 @@ html:not(.js) .hero__pick { display: none; }
 .sheet__grid .is-last { border-radius: 0 2rem 2rem 0; }
 .sheet__grid .is-first.is-last { border-radius: 2rem; }
 @media (max-width: 599px) {
-  .calendar { max-width: 17rem; }
-  .calendar__pages, .sheet { border-radius: 1rem; }
+  .wall { max-width: 17rem; }
+  .wall__pages, .sheet { border-radius: 1rem; }
   .sheet__month { padding: 1.125rem 1rem 0.5rem; font-size: 1.375rem; }
   .sheet__grid { grid-template-rows: auto repeat(6, 1.5rem); row-gap: 0.1875rem; padding: 0.5rem 0.75rem 0.625rem; font-size: 0.8125rem; }
   .sheet__grid b { padding-bottom: 0.125rem; font-size: 0.6875rem; }
@@ -924,7 +924,7 @@ html:not(.js) .phrases input { display: none; }
 .mode__value b { font-size: 4.25em; }
 /* A clock is wider than a number of minutes. */
 .mode__value.is-clock b { font-size: 3.25em; }
-.mode, .calendar { margin-block: auto; }
+.mode, .calendar, .wall { margin-block: auto; }
 .mode { padding-block: 0; border: 0; }
 /* The marker heading sits on the same line as the comment heading. */
 .note-form .markers { margin-top: 0; padding-top: 0; }
