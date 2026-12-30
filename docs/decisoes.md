@@ -50,6 +50,7 @@
 | S-42 | O Instagram oficial, @letrum.app, entra no rodapé e nos dados estruturados. É só um link: nada do Instagram carrega na página | 30/12/2026 |
 | S-43 | Os botões das lojas usam o símbolo de cada uma, e o Instagram vira botão só com o ícone, com o nome para leitores de tela | 30/12/2026 |
 | S-44 | O Instagram aparece também no canto direito do cabeçalho e some quando o rodapé chega. O rodapé perde o aviso de exemplos fictícios e o "Voltar ao início" | 30/12/2026 |
+| S-45 | Os quadrados do ano dão lugar a pilhas de livros com as lombadas ilustradas e os companheiros em cima. A pilha muda com os minutos. Muda a S-32 | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 
