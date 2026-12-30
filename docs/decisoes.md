@@ -72,6 +72,7 @@
 | S-64 | A Biblioteca fica sem os botões das lojas, que continuam nas outras partes | 30/12/2026 |
 | S-65 | Na Biblioteca, clicar em um livro abre um painel como o do app, com status e formato de leitura. Ao salvar, o livro vai para o filtro do novo status. Nada fica guardado | 30/12/2026 |
 | S-66 | "Um estudo em vermelho" sai da Biblioteca por ainda usar a capa antiga. Só entram livros com capa ilustrada. "Lendo" passa a mostrar Moby Dick | 30/12/2026 |
+| S-67 | Os agentes de IA escolhem o modelo pelo tamanho da tarefa, como descreve o fim do [`AGENTS.md`](../AGENTS.md). Os perfis do Codex ficam em [`codex-config.toml`](codex-config.toml) | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 

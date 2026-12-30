@@ -68,3 +68,63 @@ HTML semântico e CSS responsivo, com JavaScript só na interação que precisar
 - [ ] As verificações de [`docs/qualidade.md`](docs/qualidade.md) que a mudança afeta foram feitas, e o que falhou foi relatado.
 - [ ] Decisão nova entrou em [`docs/decisoes.md`](docs/decisoes.md).
 - [ ] Documentação nova ou alterada usa Mermaid quando um desenho explica melhor que o texto.
+
+
+<!-- roteamento-modelos:inicio -->
+## Roteamento de modelos por complexidade
+
+Antes de começar uma tarefa, classifique a complexidade e use o modelo indicado.
+Um agente não troca o próprio modelo no meio da sessão: para usar outro nível,
+delegue a parte da tarefa a um subagente ou a um comando com o modelo certo.
+
+### 1. Classifique a tarefa
+
+| Nível | Quando usar | Exemplos no Letrum |
+|---|---|---|
+| **Leve** | Mudança pequena, local, com resposta óbvia. Até ~1 arquivo, sem decisão de arquitetura. | Renomear variável, ajustar texto de tela, corrigir lint, formatar, gerar dados de teste simples. |
+| **Médio** | Trabalho normal de desenvolvimento. Alguns arquivos, lógica clara, testes conhecidos. | Nova tela, novo endpoint no Supabase, corrigir bug com causa já encontrada, escrever testes. |
+| **Pesado** | Ambíguo, arriscado ou que cruza o projeto todo. | Arquitetura, migração de banco, bug sem causa conhecida, segurança/RLS, refatoração grande, plano de feature nova. |
+
+Regras de desempate:
+- Na dúvida entre dois níveis, escolha o maior.
+- Se tocar em dados do usuário, autenticação, pagamentos ou migração de banco, é **Pesado**.
+- Se uma tarefa Leve ou Média falhar duas vezes, suba um nível.
+- Tarefas grandes: planeje no nível Pesado e execute as partes no nível que cada uma pedir.
+
+### 2. Modelo por nível
+
+| Nível | Claude (Claude Code) | GPT (Codex) | Gemini (Antigravity CLI) |
+|---|---|---|---|
+| Leve | `haiku` | `gpt-6.1-terra`, esforço `low` | Gemini Helium, esforço `low` |
+| Médio | `sonnet` | `gpt-6.2-sol`, esforço `medium` | Gemini Neon, esforço `medium` |
+| Pesado | `opus` | `gpt-6.3-astra`, esforço `high` | Gemini Neon, esforço `xhigh` |
+
+Use os apelidos (`haiku`, `sonnet`, `opus`) no Claude para sempre pegar a versão mais nova.
+No Codex, os modelos ficam nos perfis `leve`, `medio` e `pesado` do `~/.codex/config.toml`, para trocar num lugar só quando a OpenAI lançar versões novas.
+Para tarefas repetitivas em grande volume (ex.: gerar muitos dados de teste), o `gpt-6-luna` é o mais econômico.
+Se o `gpt-6.3-astra` não aparecer no seu `/model`, use `gpt-6.2-sol` com esforço `high` no nível Pesado.
+No Gemini, rode `agy models` para ver os IDs exatos do seu plano. O Neon exige plano pago; sem ele, use o Helium em todos os níveis, mudando só o esforço (`low`, `medium`, `xhigh`).
+
+### 3. Como trocar
+
+**Claude Code**
+- Subagente com modelo próprio (preferido): ao delegar, passe `model: "haiku" | "sonnet" | "opus"`
+  na ferramenta Agent/Task, ou use os agentes de `.claude/agents/` que já têm `model:` no cabeçalho.
+- Pelo terminal: `claude -p --model sonnet "descrição da subtarefa"`
+- Manual (pela pessoa): `/model opus`
+
+**Codex (GPT)**
+- Pelo terminal: `codex exec --profile leve "descrição da subtarefa"`
+  (perfis `leve`, `medio`, `pesado`)
+- Manual (pela pessoa): `/model` dentro do Codex
+
+**Gemini (Antigravity CLI, comando `agy`)**
+- Pelo terminal: `agy -p "descrição da subtarefa" --model gemini-helium --effort low`
+  (o esforço também pode ir no fim do ID, como `gemini-4-neon-xhigh`)
+- Tarefas grandes: `agy --model gemini-pro-orchestrator` planeja com o Neon e executa com o Helium sozinho.
+- Manual (pela pessoa): `/model` e `/effort` dentro do Antigravity
+
+### 4. Registre a escolha
+
+No começo da resposta, escreva em uma linha: `Nível: Médio → sonnet` (ou o equivalente no GPT) e o motivo em poucas palavras.
+<!-- roteamento-modelos:fim -->

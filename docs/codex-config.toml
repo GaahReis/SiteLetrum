@@ -1,0 +1,15 @@
+# Acrescente ao ~/.codex/config.toml
+# Modelos recomendados pela OpenAI para o Codex em dezembro de 2026.
+# Se algum não aparecer no /model do seu Codex, troque pelo mais próximo da lista.
+
+[profiles.leve]
+model = "gpt-6.1-terra"          # rápido e econômico (precisa do Codex CLI 0.159.0 ou mais novo)
+model_reasoning_effort = "low"
+
+[profiles.medio]
+model = "gpt-6.2-sol"            # modelo do dia a dia
+model_reasoning_effort = "medium"
+
+[profiles.pesado]
+model = "gpt-6.3-astra"          # o mais forte; só se aparecer no seu /model
+model_reasoning_effort = "high"
