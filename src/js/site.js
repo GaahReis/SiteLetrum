@@ -88,6 +88,8 @@ const version = new URL(document.currentScript.src).search;
 const coverOf = (slug, size = '') => `images/cover-${slug}${size}.webp${version}`;
 const asClock = (seconds) => [seconds / 60, seconds % 60].map((value) => String(Math.floor(value)).padStart(2, '0')).join(':');
 const pagesRead = () => Math.max(3, Math.round(state.minutes * 0.8));
+// At the same pace, with books of 300 pages.
+const booksInYear = () => Math.round((state.minutes * 0.8 * 365) / 300);
 const alarmAt = () => {
   const total = 21 * 60 + 40 + state.minutes;
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
@@ -116,12 +118,13 @@ const paint = () => {
   const now = book.page + read;
   const [modeValue, modeUnit, modeNote, modeStart] = modeOf[state.mode]();
   const values = {
-    ...book, minutes: state.minutes, hours: Math.round((state.minutes * 365) / 60), pagesRead: read, pageNow: now,
+    ...book, minutes: state.minutes, hours: Math.round((state.minutes * 365) / 60), books: booksInYear(), pagesRead: read, pageNow: now,
     percent: Math.round((now / book.total) * 100), language: book.language ?? 'inglês para português',
     modeName: MODES[state.mode], modeValue, modeUnit, modeNote, modeStart, toolClock: asClock(state.minutes * 24),
     review: state.stars && state.stars < 3 ? LOW_REVIEW : book.review,
   };
   for (const node of bound) if (node.dataset.b in values) write(node, values[node.dataset.b]);
+  pileBooks();
   $('[data-original]').lang = book.lang ?? 'en';
   for (const image of covers) if (!image.src.endsWith(coverOf(state.book))) image.src = coverOf(state.book);
   const before = READ_BEFORE.filter((slug) => slug !== state.book).slice(0, 3);
@@ -172,10 +175,40 @@ const set = (change) => {
   schedule();
 };
 
-// The year, one square for each day.
-const days = $('[data-days]');
-days.append(...Array.from({ length: 365 }, () => document.createElement('i')));
-let daysOn = 0;
+// A year of reading, in piles of books. Each pile with books has a companion on top.
+const PILE = 15;
+const SPINES = [['frankenstein', 1002], ['dom-quixote', 1065], ['orgulho-e-preconceito', 1034], ['moby-dick', 1065], ['alice', 970], ['dracula', 1065]];
+const picture = (name, width, height) => Object.assign(new Image(width, height), { alt: '', src: `images/${name}.webp${version}` });
+const piles = ['capybara', 'bird', 'owl', 'panda'].map((friend, column) => {
+  const pile = document.createElement('div');
+  pile.className = 'pile';
+  for (let at = 0; at < PILE; at += 1) {
+    const book = document.createElement('i');
+    const [slug, size] = SPINES[(at + column * 2) % SPINES.length];
+    book.style.cssText = `--at: ${at}; --size: ${(size / 1065).toFixed(3)}; --off: ${((at * 7 + column * 3) % 5) * 1.4}%`;
+    book.append(picture(`spine-${slug}`, 132, size));
+    pile.append(book);
+  }
+  pile.append(picture(`companion-${friend}`, 238, 289));
+  return pile;
+});
+$('[data-piles]').append(...piles);
+let pilesSeen = calm.matches;
+const pileBooks = () => {
+  const total = pilesSeen ? booksInYear() : 0;
+  piles.forEach((pile, column) => {
+    const count = Math.min(PILE, Math.max(0, total - column * PILE));
+    pile.style.setProperty('--count', count);
+    pile.classList.toggle('has-books', count > 0);
+    [...pile.children].slice(0, PILE).forEach((book, at) => book.classList.toggle('is-in', at < count));
+  });
+};
+new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  observer.disconnect();
+  pilesSeen = true;
+  pileBooks();
+}, { threshold: 0.2 }).observe($('[data-piles]'));
 
 // The menu shows where the reader is.
 const places = $$('.menu li a[href^="#"]').map((link) => [link, $(link.hash)]).filter(([link]) => !['#estante', '#baixar'].includes(link.hash));
@@ -186,12 +219,6 @@ const markPlace = (line) => {
     if (link === current) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
-};
-
-const fillDays = (progress) => {
-  const target = Math.round(progress * 365);
-  for (; daysOn < target; daysOn += 1) days.children[daysOn].classList.add('is-on');
-  for (; daysOn > target; daysOn -= 1) days.children[daysOn - 1].classList.remove('is-on');
 };
 
 // Scenes tied to the scroll. Each one is drawn from its progress, so going back undoes it.
@@ -477,8 +504,6 @@ const update = () => {
   const height = innerHeight;
   const root = document.documentElement;
   readingLine.style.setProperty('--read', clamp(scrollY / Math.max(1, root.scrollHeight - height)).toFixed(4));
-  const year = $('[data-year]').getBoundingClientRect();
-  fillDays(calm.matches ? 1 : clamp((height * 0.95 - year.top) / (height * 0.6)));
 
   const measures = steps.map((item) => {
     const sticky = item.pair ? wideDuo.matches : wide.matches;

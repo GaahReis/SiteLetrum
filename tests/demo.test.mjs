@@ -230,7 +230,7 @@ test('movimento reduzido: tudo pronto, sem transição e com as partes do Ler ju
   await settle(page);
   assert.equal(await page.locator('[data-goal-read]').textContent(), '20');
   assert.equal(await page.locator('.pair__one:visible').count(), 5);
-  assert.equal(await page.locator('.days .is-on').count(), 365);
+  assert.equal(await page.locator('.pile .is-in').count(), 19);
   const moving = await page.$$eval('main *', (all) => all.filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01).length);
   assert.equal(moving, 0);
   await page.context().close();
@@ -315,15 +315,17 @@ test('o menu mostra onde a pessoa está', async () => {
   await page.context().close();
 });
 
-test('o ano fica com os 365 quadrados preenchidos', async () => {
+test('a pilha tem os livros do ano que a frase diz, e muda com os minutos', async () => {
   const page = await open('preview');
-  await page.locator('[data-year]').scrollIntoViewIfNeeded();
-  await scrollTo(page, '[data-year]');
-  const filled = await page.locator('[data-days] .is-on').evaluateAll(async (items) => {
-    await Promise.all(document.getAnimations().map((item) => item.finished.catch(() => {})));
-    return items.filter((item) => getComputedStyle(item).backgroundColor === 'rgb(90, 53, 181)').length;
-  });
-  assert.equal(filled, 365);
+  assert.equal(await page.locator('.pile .is-in').count(), 0);
+  await page.locator('[data-piles]').scrollIntoViewIfNeeded();
+  await page.locator('.pile .is-in').first().waitFor();
+  for (const [minutes, books, friends] of [[5, 5, 1], [10, 10, 1], [20, 19, 2], [30, 29, 2], [60, 58, 4]]) {
+    await page.locator(`[name=minutes][value="${minutes}"]`).check();
+    assert.equal(await page.locator('.pile .is-in').count(), books);
+    assert.equal(await page.locator('.pile.has-books').count(), friends);
+    assert.match(await page.locator('.time__sum').textContent(), new RegExp(`cerca de ${books} livros`));
+  }
   await page.context().close();
 });
 
