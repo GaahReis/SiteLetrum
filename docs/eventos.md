@@ -26,6 +26,7 @@ sequenceDiagram
 | `coreading_view` | O comentário da Thata abre | nenhum |
 | `experience_complete` | Chega à imagem para compartilhar | nenhum |
 | `share_preview` | Muda a imagem para compartilhar | conteúdo ou fundo |
+| `book_status` | Salva o status de um livro da Biblioteca | `status` |
 | `store_click` | Abre uma loja | `store` |
 | `store_interest` | Toca em um botão "Em breve" | `store` |
 

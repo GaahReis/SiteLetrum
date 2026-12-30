@@ -51,6 +51,8 @@ const BOOKS = {
     review: 'Não entendi tudo e adorei mesmo assim.',
   },
 };
+// The shelf has one book that is not part of the story.
+const SHELF_BOOKS = { ...BOOKS, 'um-estudo-em-vermelho': { title: 'Um estudo em vermelho', author: 'Arthur Conan Doyle', total: 180 } };
 const LOW_REVIEW = 'Não me pegou desta vez. Talvez eu volte a ele um dia.';
 const READ_BEFORE = ['dracula', 'alice', 'orgulho-e-preconceito', 'frankenstein'];
 const MODES = { time: 'Tempo', pomodoro: 'Pomodoro', pages: 'Páginas', free: 'Livre', alarm: 'Despertador' };
@@ -435,20 +437,69 @@ const showShelf = (filter) => {
 };
 library.addEventListener('change', ({ target }) => showShelf(target.value));
 
+// A book opens a sheet, as in the app: status and format. Saving moves it to the filter of its new status.
+const sheet = $('[data-book-sheet]');
+let opened;
+$('[data-library-hint]').textContent = 'Toque em um livro para mudar o status.';
+const paintBook = (item) => {
+  const { status, savedStatus, savedNote = '', format } = item.dataset;
+  const note = status === savedStatus ? savedNote : status === 'finished' ? 'Concluído hoje' : '';
+  $('[data-book-note]', item).textContent = format === 'audiobook' && note.startsWith('Página') ? '' : note;
+};
+for (const item of shelfBooks) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'shelf__open';
+  button.setAttribute('aria-haspopup', 'dialog');
+  button.setAttribute('aria-label', `${$('.shelf__title', item).textContent}: mudar status`);
+  item.append(button);
+  item.dataset.format = 'physical';
+  button.addEventListener('click', () => {
+    opened = item;
+    const { slug, status, format } = item.dataset;
+    const book = SHELF_BOOKS[slug];
+    const image = $('img', item);
+    $('[data-sheet-cover]').src = image.getAttribute('src');
+    $('[data-sheet-title]').textContent = book.title;
+    $('[data-sheet-author]').textContent = book.author;
+    $('[data-sheet-pages]').textContent = `${book.total} páginas`;
+    $(`[name="status"][value="${status}"]`, sheet).checked = true;
+    $(`[name="format"][value="${format}"]`, sheet).checked = true;
+    sheet.returnValue = '';
+    sheet.showModal();
+    $('[name="status"]:checked', sheet).focus();
+  });
+}
+// Esc, the close button and a click outside leave everything as it was.
+sheet.addEventListener('click', ({ target }) => { if (target === sheet) sheet.close('close'); });
+sheet.addEventListener('close', () => {
+  if (sheet.returnValue === 'save') {
+    const status = $('[name="status"]:checked', sheet).value;
+    const moved = status !== opened.dataset.status;
+    opened.dataset.status = status;
+    opened.dataset.format = $('[name="format"]:checked', sheet).value;
+    paintBook(opened);
+    if (moved) showShelf(status);
+    emit('book_status', { status });
+  }
+  $('.shelf__open', opened).focus();
+});
+
 // The library agrees with the story: the chosen book is the one just finished.
 const resetLibrary = () => {
   const finished = new Set([state.book, ...READ_BEFORE.filter((slug) => slug !== state.book).slice(0, 3)]);
   for (const item of shelfBooks) {
     const { slug } = item.dataset;
-    if (slug === 'um-estudo-em-vermelho') continue;
     const done = finished.has(slug);
-    item.dataset.status = done ? 'finished' : slug === 'moby-dick' ? 'paused' : 'want';
+    item.dataset.status = done ? 'finished' : { 'moby-dick': 'paused', 'um-estudo-em-vermelho': 'reading' }[slug] ?? 'want';
     let note = '';
     if (slug === state.book) note = 'Concluído hoje';
     else if (slug === 'dracula' && done) note = 'Lido 2 vezes';
     else if (slug === 'orgulho-e-preconceito') note = 'Emprestado para Lia';
     else if (slug === 'moby-dick') note = 'Página 112 de 640';
-    $('[data-book-note]', item).textContent = note;
+    else if (slug === 'um-estudo-em-vermelho') note = 'Página 27 de 180 · 15%';
+    Object.assign(item.dataset, { savedStatus: item.dataset.status, savedNote: note, format: 'physical' });
+    paintBook(item);
   }
   showShelf('finished');
 };
