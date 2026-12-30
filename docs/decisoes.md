@@ -43,6 +43,7 @@
 | S-35 | A pessoa do Ler junto se chama Thata | 29/12/2026 |
 | S-36 | A Biblioteca mostra só a estante e os filtros, sem o painel de status e releitura do livro. Substitui a S-27 | 29/12/2026 |
 | S-37 | A versão guiada pela rolagem vai ao ar, com indexação, dados estruturados e dúvidas escritas para busca. Substitui o `noindex` da S-02 e da S-20 | 29/12/2026 |
+| S-38 | Botões de download em seis pontos da página e no cabeçalho, mesmo sem link. O toque responde que o app ainda não está na loja, e nenhum fica desabilitado. Muda a S-29 | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 

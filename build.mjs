@@ -15,7 +15,7 @@ const isStoreUrl = (value) =>
 const isAppStoreUrl = (value) =>
   /^https:\/\/apps\.apple\.com\/(?:[\w-]+\/)*id\d+/.test(value);
 
-// Only real links become buttons: Google Play, App Store and the beta, in site.config.json.
+// The links come from site.config.json. Before them, each store has a button that answers "em breve".
 const storeLink = (name, url) =>
   `<a class="store" href="${escapeHtml(url)}"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span><small>Baixar na</small> ${name}</span></a>`;
 
@@ -29,6 +29,9 @@ const FEATURES = [
   'Ler junto, com comentários por capítulo e sem spoiler',
   'Conquistas de leitura',
 ];
+
+const soonButton = (name) =>
+  `<button class="store" type="button" data-soon="${name}"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span><small>Em breve na</small> ${name}</span></button>`;
 
 // Search engines read the app and the questions from here. No price, rating or download count.
 const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl }) => {
@@ -100,12 +103,11 @@ export function render(template, config) {
     storeUrl && storeLink('Google Play', storeUrl),
     appStoreUrl && storeLink('App Store', appStoreUrl),
   ].filter(Boolean);
-  const stores = links.length ? `<div class="stores">${links.join('')}</div>` : '';
-  const soon = '<p class="soon">Em breve para Android e iPhone</p>';
+  const soon = [soonButton('Google Play'), soonButton('App Store'), '<p class="soon" role="status"></p>'];
+  const stores = `<div class="stores">${(links.length ? links : soon).join('')}</div>`;
 
   const html = template
-    .replaceAll('<!-- stores -->', stores || soon)
-    .replaceAll('<!-- stores-live -->', stores)
+    .replaceAll('<!-- stores -->', stores)
     .replace(/[ \t]*<!-- if:(\w+) -->\n([\s\S]*?)[ \t]*<!-- endif:\1 -->\n/g, (_, flag, body) => {
       if (!(flag in flags)) throw new Error(`Condição desconhecida: ${flag}`);
       return flags[flag] ? body : '';

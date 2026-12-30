@@ -218,7 +218,7 @@ test('biblioteca: cada filtro mostra os livros daquele status', async () => {
   assert.equal((await titles()).length, 2);
   await filter('Abandonados');
   assert.equal(await library.getByText('Nenhum livro em “Abandonados”').isVisible(), true);
-  assert.equal(await library.getByRole('button').count(), 0);
+  assert.equal(await page.locator('[data-library] button').count(), 0);
   assert.deepEqual(page.problems, []);
   await page.context().close();
 });
