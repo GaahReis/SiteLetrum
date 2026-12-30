@@ -68,6 +68,8 @@
 | S-60 | No computador, a Biblioteca cabe em uma tela: as capas acompanham a altura da janela e o texto fica ao lado do título | 30/12/2026 |
 | S-61 | A abertura fica sem "Escolher um livro" e "Conhecer o Letrum": a estante e o menu já levam aos mesmos lugares. Muda a S-29 e a S-56 | 30/12/2026 |
 | S-62 | A parte da sequência fala em "dias de descanso", e não em "pausa", com o texto do dono do produto. "Pausa" fica para o cronômetro e o Pomodoro | 30/12/2026 |
+| S-63 | No computador, cada parte cabe em uma tela. O espaço entre as seções acompanha a altura da janela, e "O que mais você pode fazer" vira uma linha acima das dúvidas | 30/12/2026 |
+| S-64 | A Biblioteca fica sem os botões das lojas, que continuam nas outras partes | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 

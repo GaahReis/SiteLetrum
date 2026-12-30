@@ -47,10 +47,10 @@ for (const state of Object.keys(states)) {
 test('prévia: noindex, botões de download sem link, nenhum desabilitado', async () => {
   const page = await open('preview');
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
-  assert.equal(await page.locator('main .stores').count(), 6);
-  assert.equal(await page.locator('main button.store').count(), 12);
-  await page.locator('#biblioteca').getByRole('button', { name: 'Em breve na App Store' }).click();
-  assert.equal(await page.locator('#biblioteca .soon').textContent(), 'O Letrum ainda não está na App Store. Chega em breve.');
+  assert.equal(await page.locator('main .stores').count(), 5);
+  assert.equal(await page.locator('main button.store').count(), 10);
+  await page.locator('#baixar').getByRole('button', { name: 'Em breve na App Store' }).click();
+  assert.equal(await page.locator('#baixar .soon').textContent(), 'O Letrum ainda não está na App Store. Chega em breve.');
   assert.equal((await page.locator('.soon').allTextContents()).filter(Boolean).length, 1);
   assert.equal(await page.locator('button:disabled').count(), 0);
   assert.equal(await page.locator('a.store').count(), 0);
@@ -79,8 +79,8 @@ test('site no ar: indexável antes da loja, com título, descrição e respostas
 test('publicado: indexável, com loja, rodapé, mapa do site e dados estruturados', async () => {
   const page = await open('published');
   assert.equal(await page.locator('meta[name=robots][content*=noindex]').count(), 0);
-  assert.equal(await page.locator(`main a[href="${STORE}"]`).count(), 6);
-  assert.equal(await page.locator(`main a[href="${APP_STORE}"]`).count(), 6);
+  assert.equal(await page.locator(`main a[href="${STORE}"]`).count(), 5);
+  assert.equal(await page.locator(`main a[href="${APP_STORE}"]`).count(), 5);
   assert.equal(await page.getByRole('link', { name: 'Enviar e-mail ao suporte' }).count(), 1);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://example.com/');
   const file = async (name) => (await page.request.get(new URL(name, page.url()).href)).text();
@@ -282,6 +282,26 @@ test('no computador, a Biblioteca mostra título, filtros e capas inteiras em um
     });
     assert.ok(place.title >= place.header, `título em ${width}×${height}`);
     assert.ok(place.books <= height, `livros em ${width}×${height}: ${place.books}`);
+    await page.context().close();
+  }
+});
+
+test('no computador, avaliação, conquistas, dúvidas e fechamento cabem em uma tela', async () => {
+  for (const [width, height] of [[1366, 700], [1536, 730], [1691, 821], [2030, 860], [2030, 985]]) {
+    const page = await open('preview', { width });
+    await page.setViewportSize({ width, height });
+    const sizes = await page.evaluate(() => {
+      const room = innerHeight - document.querySelector('.site-header').offsetHeight;
+      const tall = (first, last = first) => last.getBoundingClientRect().bottom - first.getBoundingClientRect().top;
+      const $ = (selector) => document.querySelector(selector);
+      return [
+        ['avaliação', tall($('[data-step=review] .step__text').firstElementChild, $('[data-step=review] .step__text').lastElementChild)],
+        ['conquistas', tall($('#conquistas'))],
+        ['dúvidas', tall($('#titulo-duvidas'), $('.faq__contact') ?? $('.faq__columns'))],
+        ['fechamento', tall($('#baixar'))],
+      ].map(([name, size]) => ({ name, size, room }));
+    });
+    for (const { name, size, room } of sizes) assert.ok(size <= room, `${name} em ${width}×${height}: ${size} de ${room}`);
     await page.context().close();
   }
 });

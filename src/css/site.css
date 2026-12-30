@@ -352,12 +352,13 @@ html:not(.js) .js-only { display: none; }
 }
 
 @media (min-width: 1024px) {
-  .extras { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 7rem); }
+  .extras { gap: 1.5rem; }
+  .extras dl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
 }
 
 /* Questions */
 #duvidas { padding-top: 0; }
-.faq h2 { margin-bottom: 1.5rem; }
+.faq h2 { margin-bottom: 1rem; }
 .faq details { border-bottom: 1px solid var(--line-strong); }
 
 .faq summary {
@@ -365,8 +366,8 @@ html:not(.js) .js-only { display: none; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: 4.25rem;
-  padding-block: 0.75rem;
+  min-height: 3.5rem;
+  padding-block: 0.625rem;
   font-weight: 600;
   line-height: 1.4;
   cursor: pointer;
@@ -446,11 +447,17 @@ html:not(.js) .hero__pick { display: none; }
   .marina__says { max-width: 15rem; margin-bottom: calc(var(--shelf) * 0.22); }
 }
 
+/* On a computer the empty space between sections follows the window height, so each part fits in one screen. */
+@media (min-width: 900px) {
+  :root { --section: clamp(3.5rem, 10svh, 6rem); }
+}
+
 /* Library: title, filters and whole covers share one screen; the covers follow the window height. */
 @media (min-width: 900px) {
   .library__text > div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; width: 100%; }
   .library__text { margin-bottom: 1.75rem; }
   #biblioteca { scroll-margin-top: calc(7.25rem - var(--section)); }
+  #duvidas { scroll-margin-top: 7.25rem; }
   .library__text p { margin-top: 0; }
   .shelf { --cover: clamp(6.5rem, (100svh - 32.5rem) * 2 / 3, 22rem); grid-template-columns: repeat(4, minmax(0, max(11rem, var(--cover)))); margin-top: 1.75rem; }
   .shelf .cover { width: min(100%, var(--cover)); }
@@ -959,13 +966,15 @@ html:not(.js) .phrases input { display: none; }
   .js .trophy img { width: min(72vw, 19rem); }
 }
 @media (min-width: 900px) {
+  .trophies__row { padding-top: clamp(1.75rem, 5svh, 4rem); }
   .js .trophies__row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 clamp(3rem, 7vw, 7rem); }
   .js .trophies__intro { grid-area: 1 / 1; }
   .js .trophies__show { grid-area: 1 / 1 / 2 / 3; }
   .js .trophy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(3rem, 7vw, 7rem); align-items: end; }
-  .js .trophy figcaption { grid-area: 1 / 1; margin: 0; padding-top: 15rem; }
-  .js .trophy img { grid-area: 1 / 2; justify-self: center; width: min(100%, 25rem, 54svh); }
-  .js .trophies__shelf { grid-area: 2 / 1 / 3 / 3; margin-top: 3rem; }
+  .js .trophy figcaption { grid-area: 1 / 1; margin: 0; padding-top: 12rem; }
+  .js .trophy img { grid-area: 1 / 2; justify-self: center; width: min(100%, clamp(14rem, 86svh - 17rem, 25rem)); }
+  .js .trophies__shelf { grid-area: 2 / 1 / 3 / 3; margin-top: 1.75rem; }
+  .trophies__shelf label { max-width: clamp(4.5rem, 14svh, 8rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .js .trophy:not(.is-gone) img { animation: trophy 420ms cubic-bezier(0.16, 1, 0.3, 1); }
@@ -1007,7 +1016,7 @@ textarea { caret-color: var(--violet); }
 }
 
 /* Contact page */
-.faq__contact { margin-top: 2rem; }
+.faq__contact { margin-top: 1.5rem; }
 /* Two stacks, so opening a question moves only its own column */
 @media (min-width: 900px) { .faq__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; } }
 .contact { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 6vw, 5rem); }
@@ -1030,3 +1039,11 @@ textarea { caret-color: var(--violet); }
 
 /* Six items and two buttons in one row */
 @media (min-width: 768px) and (max-width: 1199px) { .menu a { padding-inline: 0.4375rem; } }
+
+/* Short windows: the longest scenes lose empty space, never text. */
+@media (min-width: 900px) and (max-height: 860px) {
+  .js .step__text { padding-block: 1.5rem; }
+  .step__text > .rating, .step__text > .reactions { margin-top: 0.875rem; }
+  .story .reactions div { gap: 0.375rem 0.5rem; }
+  .step__text .reactions legend { margin-bottom: 0.625rem; }
+}
