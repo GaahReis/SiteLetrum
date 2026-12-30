@@ -605,6 +605,8 @@ html:not(.js) [data-until] { display: none; }
 .day--today { box-shadow: inset 0 0 0 2px var(--violet); }
 .day.is-off { background: var(--soft); color: transparent; }
 .card--shield { display: flex; align-items: center; gap: 0.875em; margin-top: auto; background: var(--mist); }
+/* The rest-day sentence takes one or two lines; the card keeps its height. */
+.card--shield .app__small { min-height: 2lh; }
 .card--shield > div { flex: 1; }
 .shield { flex: none; width: 3.5em; }
 .meter { display: flex; gap: 0.25em; margin-top: 0.5em; }

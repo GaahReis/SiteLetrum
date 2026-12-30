@@ -35,7 +35,7 @@ A ordem é a da leitura: ler junto vem antes de terminar e avaliar o livro.
 | Abertura | `#inicio`, `#estante` | Toda história começa com uma página. |
 | Tempo | `#tempo` | Quanto tempo você tem hoje? |
 | Meta | `#rotina` | Use esse tempo como meta do dia. |
-| Sequência | sem âncora | Todo leitor merece uma pausa. |
+| Sequência | sem âncora | Todo leitor merece um descanso. |
 | Modos | sem âncora | Leia do jeito que couber no seu dia. |
 | Cronômetro e sons | `#sessao` | Abra o livro. O Letrum marca o tempo. |
 | Dicionário e tradutor | sem âncora | Apareceu uma palavra estranha? Procure ali mesmo. |
@@ -94,7 +94,7 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 
 | Assunto | Como o app faz | No site |
 |---|---|---|
-| Sequência | Aceita até 3 dias seguidos sem leitura. A pausa não aumenta a contagem | Usar o texto da tela Proteção da sequência, sem mudar. Não chamar de "ofensiva" |
+| Sequência | Aceita até 3 dias seguidos sem leitura. O dia de descanso não aumenta a contagem | Dizer "dias de descanso", nunca "pausa". Não chamar de "ofensiva" |
 | Stories | Gera imagem da sessão, da avaliação e da resenha | Não prometer cartão de citação, que não existe |
 | Ler junto | Só duas pessoas, com convite e conta | Não falar em grupo nem clube |
 | Filtros da Biblioteca | Quero ler, Lendo, Lidos, Pausados, Abandonados e Favoritos. No livro, o status é Concluído, Pausado ou Abandonado | Nunca "Concluídos" no filtro |
