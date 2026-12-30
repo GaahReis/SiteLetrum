@@ -299,7 +299,7 @@ html:not(.js) .js-only { display: none; }
 
 @media (min-width: 1024px) {
   .site-header { position: sticky; top: 0; }
-  [id] { scroll-margin-top: 4.5rem; }
+  [id] { scroll-margin-top: 5.75rem; }
   .menu__store { display: none; }
   .js .header-store { display: inline-flex; visibility: hidden; opacity: 0; }
   .js .header-store.is-visible { visibility: visible; opacity: 1; }
@@ -814,7 +814,7 @@ html:not(.js) .phrases input { display: none; }
   .wrap { max-width: calc(90rem + 2 * var(--margin)); }
 }
 
-.site-header::after { content: ''; position: absolute; bottom: 0; left: 0; z-index: -1; width: 100%; height: 3px; background: #bfaeea; }
+.site-header::after { content: ''; position: absolute; bottom: 0; left: 0; z-index: -1; width: 100%; height: 3px; background: #b3a0e2; }
 /* The comment waits on the reading line, at the place where chapter 8 ends. */
 .seal { position: absolute; top: calc(100% - 1.0625rem); left: calc(var(--at, 0.6) * 100%); display: grid; place-items: center; width: 2.125rem; height: 2.125rem; margin-left: -1.0625rem; border: 3px solid var(--lilac); border-radius: 50%; background: var(--violet); color: #fff; }
 .seal::before { content: ''; position: absolute; inset: -0.4rem; }
@@ -968,7 +968,12 @@ textarea { caret-color: var(--violet); }
 .seal { z-index: 1; border-color: var(--violet); background: #fff; color: var(--violet-deep); }
 .seal.is-open { border-color: var(--lilac); background: var(--violet); color: #fff; }
 @media (min-width: 1024px) {
-  .stop { top: calc(100% - 0.9375rem); width: 1.75rem; height: 1.75rem; margin-left: -0.875rem; pointer-events: auto; }
+  /* The line stays inside the light strip, so it never touches the purple scenes. */
+  .site-header:has(.stops) { --lift: 1.1875rem; box-shadow: 0 1px 0 rgb(61 44 102 / 0.14); }
+  .site-header:has(.stops) .site-header__row { padding-block: 0.625rem 2.4375rem; }
+  .site-header:has(.stops)::after, .reading-line { bottom: var(--lift); }
+  .seal { top: calc(100% - var(--lift) - 1.15625rem); }
+  .stop { top: calc(100% - var(--lift) - 0.96875rem); width: 1.75rem; height: 1.75rem; margin-left: -0.875rem; pointer-events: auto; }
   .stop .icon { display: block; width: 0.9375rem; height: 0.9375rem; }
   .stop::before { content: ''; position: absolute; inset: -0.5rem; }
   .stop::after { content: attr(data-label); position: absolute; top: calc(100% + 0.375rem); padding: 0.25rem 0.75rem; border-radius: 1rem; background: var(--ink); color: #fff; font: 600 0.875rem / 1.4 var(--sans); white-space: nowrap; opacity: 0; pointer-events: none; }
