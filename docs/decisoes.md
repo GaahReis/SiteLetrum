@@ -56,6 +56,7 @@
 | S-48 | As pilhas de livros, poluídas, dão lugar a um painel roxo com o número grande e um leque de até seis capas. Muda a S-45 | 30/12/2026 |
 | S-49 | Escolher os minutos faz o ano passar no painel: o sol cruza os doze meses, a lua fecha dezembro e os livros se somam. Com movimento reduzido, o resultado aparece direto | 30/12/2026 |
 | S-50 | Saem as capas do painel do ano. No lugar, a capivara lê embaixo de uma árvore que passa pelas quatro estações enquanto o sol cruza o céu. Muda a S-48 | 30/12/2026 |
+| S-51 | O ano volta aos 365 quadrados preenchidos, com o total em horas, depois de testar pilhas, capas e estações. Vale a S-32 e saem a S-45 e as S-48 a S-50 | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 

@@ -21,7 +21,6 @@ test('o livro e o tempo escolhidos aparecem iguais em todas as cenas', async () 
       const minutes = [5, 10, 20, 30, 60, 20][index];
       await page.locator(`[name=book][value="${book}"]`).check();
       await page.locator(`[name=minutes][value="${minutes}"]`).check();
-      await page.locator('[data-year][aria-busy=false]').waitFor();
       await settle(page);
       assert.equal((await texts(page, 'title')).length, 1, book);
       assert.deepEqual(await texts(page, 'minutes'), [String(minutes)]);
@@ -231,8 +230,7 @@ test('movimento reduzido: tudo pronto, sem transição e com as partes do Ler ju
   await settle(page);
   assert.equal(await page.locator('[data-goal-read]').textContent(), '20');
   assert.equal(await page.locator('.pair__one:visible').count(), 5);
-  await page.locator('[name=minutes][value="60"]').check();
-  assert.match(await page.locator('.time__sum').textContent(), /58 livros/);
+  assert.equal(await page.locator('.days .is-on').count(), 365);
   const moving = await page.$$eval('main *', (all) => all.filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01).length);
   assert.equal(moving, 0);
   await page.context().close();
@@ -332,31 +330,15 @@ test('o menu mostra onde a pessoa está', async () => {
   await page.context().close();
 });
 
-test('ao escolher os minutos, o ano passa de janeiro a dezembro e os livros se somam', async () => {
+test('o ano fica com os 365 quadrados preenchidos', async () => {
   const page = await open('preview');
-  const seen = await page.evaluate(() => new Promise((done) => {
-    const steps = [];
-    const look = () => {
-      steps.push([document.querySelectorAll('[data-months] .is-past').length, Number(document.querySelector('[data-year] [data-b=books]').textContent)]);
-      if (document.querySelector('[data-year]').ariaBusy === 'false') done(steps);
-      else requestAnimationFrame(look);
-    };
-    document.querySelector('[name=minutes][value="60"]').click();
-    requestAnimationFrame(() => requestAnimationFrame(look));
-  }));
-  assert.ok(seen[0][0] < 3 && seen[0][1] < 10, seen[0].join());
-  assert.ok(seen.every(([month, books], index) => !index || (month >= seen[index - 1][0] && books >= seen[index - 1][1])));
-  assert.deepEqual(seen.at(-1), [12, 58]);
-  await page.context().close();
-});
-
-test('a frase do ano acompanha os minutos escolhidos', async () => {
-  const page = await open('preview');
-  for (const [minutes, books, hours] of [[5, 5, 30], [10, 10, 61], [20, 19, 122], [30, 29, 183], [60, 58, 365]]) {
-    await page.locator(`[name=minutes][value="${minutes}"]`).check();
-    await page.locator('[data-year][aria-busy=false]').waitFor();
-    assert.match(await page.locator('.time__sum').textContent(), new RegExp(`cerca de ${books} livros.*São ${hours} horas`));
-  }
+  await page.locator('[data-year]').scrollIntoViewIfNeeded();
+  await scrollTo(page, '[data-year]');
+  const filled = await page.locator('[data-days] .is-on').evaluateAll(async (items) => {
+    await Promise.all(document.getAnimations().map((item) => item.finished.catch(() => {})));
+    return items.filter((item) => getComputedStyle(item).backgroundColor === 'rgb(90, 53, 181)').length;
+  });
+  assert.equal(filled, 365);
   await page.context().close();
 });
 

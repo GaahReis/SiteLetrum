@@ -68,8 +68,6 @@ const version = new URL(document.currentScript.src).search;
 const coverOf = (slug, size = '') => `images/cover-${slug}${size}.webp${version}`;
 const asClock = (seconds) => [seconds / 60, seconds % 60].map((value) => String(Math.floor(value)).padStart(2, '0')).join(':');
 const pagesRead = () => Math.max(3, Math.round(state.minutes * 0.8));
-// At the same pace, with books of 300 pages.
-const booksInYear = () => Math.round((state.minutes * 0.8 * 365) / 300);
 const alarmAt = () => {
   const total = 21 * 60 + 40 + state.minutes;
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
@@ -98,7 +96,7 @@ const paint = () => {
   const now = book.page + read;
   const [modeValue, modeUnit, modeNote, modeStart] = modeOf[state.mode]();
   const values = {
-    ...book, minutes: state.minutes, hours: Math.round((state.minutes * 365) / 60), books: booksInYear(), pagesRead: read, pageNow: now,
+    ...book, minutes: state.minutes, hours: Math.round((state.minutes * 365) / 60), pagesRead: read, pageNow: now,
     percent: Math.round((now / book.total) * 100), language: book.language ?? 'inglês para português',
     modeName: MODES[state.mode], modeValue, modeUnit, modeNote, modeStart, toolClock: asClock(state.minutes * 24),
     review: state.stars && state.stars < 3 ? LOW_REVIEW : book.review,
@@ -154,67 +152,10 @@ const set = (change) => {
   schedule();
 };
 
-// Choosing the minutes makes the year go by, from January to December, while the books add up.
-const YEAR_TIME = 4200;
-// The seasons of Brazil: summer in January, autumn in April, winter in July and spring in October.
-const SEASONS = [
-  { at: 0, leaf: [79, 174, 116], hill: [61, 138, 99], crown: 1, bloom: 0 },
-  { at: 0.18, leaf: [79, 174, 116], hill: [61, 138, 99], crown: 1, bloom: 0 },
-  { at: 0.32, leaf: [236, 142, 62], hill: [176, 116, 74], crown: 1, bloom: 0 },
-  { at: 0.48, leaf: [214, 104, 62], hill: [226, 220, 246], crown: 0, bloom: 0 },
-  { at: 0.6, leaf: [240, 150, 190], hill: [226, 220, 246], crown: 0, bloom: 0.4 },
-  { at: 0.76, leaf: [240, 150, 190], hill: [104, 170, 110], crown: 1, bloom: 1 },
-  { at: 0.95, leaf: [79, 174, 116], hill: [61, 138, 99], crown: 1, bloom: 0 },
-  { at: 1, leaf: [79, 174, 116], hill: [61, 138, 99], crown: 1, bloom: 0 },
-];
-const between = (part, from, to) => Math.min(1, Math.max(0, (part - from) / (to - from)));
-const paintSeason = (part) => {
-  const next = Math.max(1, SEASONS.findIndex(({ at }) => at >= part));
-  const [a, b] = [SEASONS[next - 1], SEASONS[next]];
-  const mix = between(part, a.at, b.at);
-  const number = (key) => a[key] + (b[key] - a[key]) * mix;
-  const color = (key) => `rgb(${a[key].map((value, index) => Math.round(value + (b[key][index] - value) * mix)).join(' ')})`;
-  const set = (name, value) => year.style.setProperty(name, value);
-  set('--leaf', color('leaf'));
-  set('--hill', color('hill'));
-  set('--crown', number('crown').toFixed(3));
-  set('--bloom', number('bloom').toFixed(3));
-  set('--fall', between(part, 0.26, 0.5).toFixed(3));
-  set('--fall-on', Number(part > 0.26 && part < 0.54));
-  set('--snow', between(part, 0.42, 0.66).toFixed(3));
-  set('--snow-on', Math.min(between(part, 0.42, 0.47), 1 - between(part, 0.6, 0.66)).toFixed(3));
-};
-const year = $('[data-year]');
-const months = $$('[data-months] span');
-const sun = $('.scene__sun');
-let yearFrame = 0;
-const showYear = (part) => {
-  const done = part >= 1;
-  year.style.setProperty('--year', part.toFixed(4));
-  year.style.setProperty('--day', Math.sin(Math.PI * part).toFixed(4));
-  year.setAttribute('aria-busy', String(!done));
-  months.forEach((month, index) => month.classList.toggle('is-past', index <= part * 11));
-  sun.classList.toggle('is-moon', part > 0.88);
-  paintSeason(part);
-  write($('[data-b=books]', year), Math.round(booksInYear() * part));
-  write($('[data-b=hours]', year), Math.round((state.minutes * 365 * part) / 60));
-};
-const passYear = () => {
-  cancelAnimationFrame(yearFrame);
-  if (calm.matches) {
-    showYear(1);
-    return;
-  }
-  let start;
-  const tick = (now) => {
-    start ??= now;
-    const time = Math.min(1, (now - start) / YEAR_TIME);
-    showYear(time);
-    if (time < 1) yearFrame = requestAnimationFrame(tick);
-  };
-  showYear(0);
-  yearFrame = requestAnimationFrame(tick);
-};
+// The year, one square for each day.
+const days = $('[data-days]');
+days.append(...Array.from({ length: 365 }, () => document.createElement('i')));
+let daysOn = 0;
 
 // The menu shows where the reader is.
 const places = $$('.menu li a[href^="#"]').map((link) => [link, $(link.hash)]).filter(([link]) => !['#estante', '#baixar'].includes(link.hash));
@@ -225,6 +166,12 @@ const markPlace = (line) => {
     if (link === current) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
+};
+
+const fillDays = (progress) => {
+  const target = Math.round(progress * 365);
+  for (; daysOn < target; daysOn += 1) days.children[daysOn].classList.add('is-on');
+  for (; daysOn > target; daysOn -= 1) days.children[daysOn - 1].classList.remove('is-on');
 };
 
 // Scenes tied to the scroll. Each one is drawn from its progress, so going back undoes it.
@@ -382,7 +329,6 @@ document.addEventListener('change', ({ target }) => {
   }
   if (name === 'minutes') {
     set({ minutes: Number(value) });
-    passYear();
     emit('time_select', { minutes: state.minutes });
   }
   if (name === 'goal-year') set({ yearGoal: Number(value) });
@@ -512,6 +458,8 @@ const update = () => {
   const height = innerHeight;
   const root = document.documentElement;
   readingLine.style.setProperty('--read', clamp(scrollY / Math.max(1, root.scrollHeight - height)).toFixed(4));
+  const year = $('[data-year]').getBoundingClientRect();
+  fillDays(calm.matches ? 1 : clamp((height * 0.95 - year.top) / (height * 0.6)));
 
   const measures = steps.map((item) => {
     const sticky = item.pair ? wideDuo.matches : wide.matches;
