@@ -65,7 +65,7 @@ Junto da avaliação, com a pergunta do app: "Como foi a leitura?". Doze opçõe
 ### Demonstração
 
 - **Um estado só:** livro, minutos, modo, meta do ano, som, frase anotada, comentário, marcador, nota, reações e fundo do story valem na página inteira, inclusive ao voltar. "Experimentar novamente" recomeça.
-- **Ano de leitura:** o número de livros que cabem em um ano, no ritmo escolhido, com um leque de capas que abre conforme os minutos. O leque ilustra e não conta os livros. O ritmo é o mesmo do resto da página (0,8 página por minuto), com livros de 300 páginas: 20 minutos por dia dão cerca de 19 livros e 122 horas. É uma estimativa, por isso o texto diz "pode render cerca de".
+- **Ano de leitura:** um quadrado por dia, todo preenchido. O total é minutos por dia vezes 365, arredondado em horas ("cerca de 122 horas" com 20 minutos). O texto diz "pode chegar a".
 - **Sons:** os seis do app. Só tocam depois do toque em "Ouvir", e a página carrega o arquivo nesse momento.
 - **Ler junto:** a pessoa lê até o capítulo 8, Thata já passou dele. O comentário fica fechado até "Terminei o capítulo 8".
 - **Anotações pessoais** nunca aparecem no telefone da Thata nem na imagem de compartilhar.

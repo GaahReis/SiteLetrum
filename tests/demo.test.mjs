@@ -230,7 +230,7 @@ test('movimento reduzido: tudo pronto, sem transição e com as partes do Ler ju
   await settle(page);
   assert.equal(await page.locator('[data-goal-read]').textContent(), '20');
   assert.equal(await page.locator('.pair__one:visible').count(), 5);
-  assert.equal(await page.locator('.fan img:not(.is-out)').count(), 4);
+  assert.equal(await page.locator('.days .is-on').count(), 365);
   const moving = await page.$$eval('main *', (all) => all.filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01).length);
   assert.equal(moving, 0);
   await page.context().close();
@@ -330,16 +330,15 @@ test('o menu mostra onde a pessoa está', async () => {
   await page.context().close();
 });
 
-test('o leque abre mais capas com mais minutos, com o livro escolhido na frente', async () => {
+test('o ano fica com os 365 quadrados preenchidos', async () => {
   const page = await open('preview');
-  for (const [minutes, books, covers] of [[5, 5, 2], [10, 10, 3], [20, 19, 4], [30, 29, 5], [60, 58, 6]]) {
-    await page.locator(`[name=minutes][value="${minutes}"]`).check();
-    assert.equal(await page.locator('.fan img:not(.is-out)').count(), covers);
-    assert.match(await page.locator('.time__sum').textContent(), new RegExp(`cerca de ${books} livros`));
-  }
-  await page.locator('[name=book][value=dracula]').check({ force: true });
-  const front = await page.locator('.fan img').evaluateAll((all) => all.sort((a, b) => b.style.zIndex - a.style.zIndex)[0].dataset.slug);
-  assert.equal(front, 'dracula');
+  await page.locator('[data-year]').scrollIntoViewIfNeeded();
+  await scrollTo(page, '[data-year]');
+  const filled = await page.locator('[data-days] .is-on').evaluateAll(async (items) => {
+    await Promise.all(document.getAnimations().map((item) => item.finished.catch(() => {})));
+    return items.filter((item) => getComputedStyle(item).backgroundColor === 'rgb(90, 53, 181)').length;
+  });
+  assert.equal(filled, 365);
   await page.context().close();
 });
 

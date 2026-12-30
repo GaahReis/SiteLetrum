@@ -190,7 +190,10 @@ test('o Instagram do cabeçalho some quando o do rodapé aparece, e volta ao sub
 test('contato: a mensagem chega pronta ao e-mail, sem o site guardar nada', async () => {
   const page = await open('published', { width: 390 });
   await page.getByRole('contentinfo').getByRole('link', { name: 'Contato' }).click();
-  await page.getByRole('heading', { level: 1, name: 'Fale com a gente' }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'Fale conosco' }).waitFor();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  assert.deepEqual(await page.locator('.menu a:visible').allTextContents(), ['Como funciona', 'Sessão', 'Ler junto', 'Biblioteca', 'Dúvidas', 'Baixar o app']);
+  await page.keyboard.press('Escape');
   assert.equal(await overflow(page), 0);
   assert.deepEqual(await axe(page), []);
   await page.evaluate(() => { window.open = (url) => { window.opened = url; }; });
@@ -207,6 +210,9 @@ test('contato: a mensagem chega pronta ao e-mail, sem o site guardar nada', asyn
   assert.equal(url.searchParams.get('to'), 'contato@example.com');
   assert.equal(url.searchParams.get('su'), 'Dúvida: 100%?');
   assert.equal(url.searchParams.get('body'), 'Olá!\r\nTudo bem?\r\n\r\nAna & Lia\r\nana@example.com');
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('link', { name: 'Biblioteca' }).click();
+  await page.waitForURL(/\/#biblioteca$/);
   assert.deepEqual(page.problems, []);
   await page.context().close();
 });

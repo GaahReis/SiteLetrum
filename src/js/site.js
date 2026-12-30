@@ -12,26 +12,6 @@ const emit = (name, detail = {}, once = false) => {
   document.dispatchEvent(new CustomEvent('letrum:demo', { detail: { name, ...detail } }));
 };
 
-// Menu on narrow screens.
-const menuButton = $('.menu-button');
-const menu = $('.menu');
-const setMenu = (open) => {
-  menuButton.setAttribute('aria-expanded', String(open));
-  menu.classList.toggle('is-open', open);
-};
-menuButton.hidden = false;
-menuButton.addEventListener('click', () => {
-  setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
-});
-menu.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || menuButton.getAttribute('aria-expanded') !== 'true') return;
-  setMenu(false);
-  menuButton.focus();
-});
-
 // What each book brings to the scenes. The excerpts are in the page itself.
 const BOOKS = {
   'dom-quixote': {
@@ -88,8 +68,6 @@ const version = new URL(document.currentScript.src).search;
 const coverOf = (slug, size = '') => `images/cover-${slug}${size}.webp${version}`;
 const asClock = (seconds) => [seconds / 60, seconds % 60].map((value) => String(Math.floor(value)).padStart(2, '0')).join(':');
 const pagesRead = () => Math.max(3, Math.round(state.minutes * 0.8));
-// At the same pace, with books of 300 pages.
-const booksInYear = () => Math.round((state.minutes * 0.8 * 365) / 300);
 const alarmAt = () => {
   const total = 21 * 60 + 40 + state.minutes;
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
@@ -118,13 +96,12 @@ const paint = () => {
   const now = book.page + read;
   const [modeValue, modeUnit, modeNote, modeStart] = modeOf[state.mode]();
   const values = {
-    ...book, minutes: state.minutes, hours: Math.round((state.minutes * 365) / 60), books: booksInYear(), pagesRead: read, pageNow: now,
+    ...book, minutes: state.minutes, hours: Math.round((state.minutes * 365) / 60), pagesRead: read, pageNow: now,
     percent: Math.round((now / book.total) * 100), language: book.language ?? 'inglês para português',
     modeName: MODES[state.mode], modeValue, modeUnit, modeNote, modeStart, toolClock: asClock(state.minutes * 24),
     review: state.stars && state.stars < 3 ? LOW_REVIEW : book.review,
   };
   for (const node of bound) if (node.dataset.b in values) write(node, values[node.dataset.b]);
-  openFan();
   $('[data-original]').lang = book.lang ?? 'en';
   for (const image of covers) if (!image.src.endsWith(coverOf(state.book))) image.src = coverOf(state.book);
   const before = READ_BEFORE.filter((slug) => slug !== state.book).slice(0, 3);
@@ -175,25 +152,10 @@ const set = (change) => {
   schedule();
 };
 
-// A year of reading: more minutes open more covers, with the chosen book on top.
-const FAN = { 5: 2, 10: 3, 20: 4, 30: 5, 60: 6 };
-const fan = ['moby-dick', 'dracula', 'alice', 'dom-quixote', 'orgulho-e-preconceito', 'frankenstein'].map((slug) => {
-  const image = Object.assign(new Image(560, 840), { alt: '', loading: 'lazy', src: coverOf(slug) });
-  image.dataset.slug = slug;
-  return image;
-});
-$('[data-fan]').append(...fan);
-const openFan = () => {
-  const count = FAN[state.minutes];
-  const order = [...fan.filter((image) => image.dataset.slug !== state.book), ...fan.filter((image) => image.dataset.slug === state.book)];
-  const hidden = order.length - count;
-  $('[data-fan]').style.setProperty('--n', count);
-  order.forEach((image, index) => {
-    image.style.setProperty('--at', Math.max(0, index - hidden));
-    image.style.zIndex = index;
-    image.classList.toggle('is-out', index < hidden);
-  });
-};
+// The year, one square for each day.
+const days = $('[data-days]');
+days.append(...Array.from({ length: 365 }, () => document.createElement('i')));
+let daysOn = 0;
 
 // The menu shows where the reader is.
 const places = $$('.menu li a[href^="#"]').map((link) => [link, $(link.hash)]).filter(([link]) => !['#estante', '#baixar'].includes(link.hash));
@@ -204,6 +166,12 @@ const markPlace = (line) => {
     if (link === current) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
+};
+
+const fillDays = (progress) => {
+  const target = Math.round(progress * 365);
+  for (; daysOn < target; daysOn += 1) days.children[daysOn].classList.add('is-on');
+  for (; daysOn > target; daysOn -= 1) days.children[daysOn - 1].classList.remove('is-on');
 };
 
 // Scenes tied to the scroll. Each one is drawn from its progress, so going back undoes it.
@@ -490,6 +458,8 @@ const update = () => {
   const height = innerHeight;
   const root = document.documentElement;
   readingLine.style.setProperty('--read', clamp(scrollY / Math.max(1, root.scrollHeight - height)).toFixed(4));
+  const year = $('[data-year]').getBoundingClientRect();
+  fillDays(calm.matches ? 1 : clamp((height * 0.95 - year.top) / (height * 0.6)));
 
   const measures = steps.map((item) => {
     const sticky = item.pair ? wideDuo.matches : wide.matches;
