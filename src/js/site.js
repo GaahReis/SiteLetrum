@@ -152,10 +152,64 @@ const set = (change) => {
   schedule();
 };
 
-// The year, one square for each day.
-const days = $('[data-days]');
-days.append(...Array.from({ length: 365 }, () => document.createElement('i')));
-let daysOn = 0;
+// The year is a wall calendar. Choosing the minutes turns its pages, from January to December, while the hours add up.
+const MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const THIS_YEAR = new Date().getFullYear();
+const daysIn = (month) => new Date(THIS_YEAR, month + 1, 0).getDate();
+const sheetOf = (month) => {
+  const sheet = document.createElement('div');
+  sheet.className = 'sheet';
+  const name = document.createElement('p');
+  name.className = 'sheet__month';
+  name.textContent = MONTHS[month];
+  const grid = document.createElement('div');
+  grid.className = 'sheet__grid';
+  for (const letter of 'DSTQQSS') grid.append(Object.assign(document.createElement('b'), { textContent: letter }));
+  const total = daysIn(month);
+  for (let day = 1; day <= total; day += 1) {
+    const weekday = new Date(THIS_YEAR, month, day).getDay();
+    const cell = Object.assign(document.createElement('i'), { textContent: day, className: 'is-read' });
+    if (day === 1) cell.style.gridColumnStart = weekday + 1;
+    cell.classList.toggle('is-first', day === 1 || weekday === 0);
+    cell.classList.toggle('is-last', day === total || weekday === 6);
+    grid.append(cell);
+  }
+  sheet.append(name, grid);
+  return sheet;
+};
+const sheets = MONTHS.map((_, month) => sheetOf(month));
+const pages = document.createElement('div');
+pages.className = 'calendar__pages';
+pages.append(sheets[11]);
+$('[data-calendar]').append(pages);
+const yearBox = $('[data-year]');
+const yearHours = $('[data-b=hours]', yearBox);
+let turning = 0;
+const turnYear = async () => {
+  turning += 1;
+  const mine = turning;
+  for (const sheet of sheets) for (const animation of sheet.getAnimations()) animation.cancel();
+  if (calm.matches) return;
+  yearBox.setAttribute('aria-busy', 'true');
+  let days = 0;
+  for (let month = 0; month < 12; month += 1) {
+    days += daysIn(month);
+    write(yearHours, Math.round((state.minutes * days) / 60));
+    if (month === 11) break;
+    pages.replaceChildren(sheets[month + 1], sheets[month]);
+    // The first pages turn slowly, so the month can be read.
+    const turn = sheets[month].animate(
+      [{ transform: 'rotateX(0)', opacity: 1 }, { transform: 'rotateX(75deg)', opacity: 1, offset: 0.8 }, { transform: 'rotateX(92deg)', opacity: 0 }],
+      { duration: 300, delay: month ? 40 : 260, easing: 'ease-in', fill: 'forwards' },
+    );
+    try { await turn.finished; } catch { return; }
+    if (mine !== turning) return;
+    sheets[month].remove();
+    turn.cancel();
+  }
+  write(yearHours, Math.round((state.minutes * 365) / 60));
+  yearBox.setAttribute('aria-busy', 'false');
+};
 
 // The menu shows where the reader is.
 const places = $$('.menu li a[href^="#"]').map((link) => [link, $(link.hash)]).filter(([link]) => !['#estante', '#baixar'].includes(link.hash));
@@ -166,12 +220,6 @@ const markPlace = (line) => {
     if (link === current) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
-};
-
-const fillDays = (progress) => {
-  const target = Math.round(progress * 365);
-  for (; daysOn < target; daysOn += 1) days.children[daysOn].classList.add('is-on');
-  for (; daysOn > target; daysOn -= 1) days.children[daysOn - 1].classList.remove('is-on');
 };
 
 // Scenes tied to the scroll. Each one is drawn from its progress, so going back undoes it.
@@ -329,6 +377,7 @@ document.addEventListener('change', ({ target }) => {
   }
   if (name === 'minutes') {
     set({ minutes: Number(value) });
+    turnYear();
     emit('time_select', { minutes: state.minutes });
   }
   if (name === 'goal-year') set({ yearGoal: Number(value) });
@@ -458,9 +507,6 @@ const update = () => {
   const height = innerHeight;
   const root = document.documentElement;
   readingLine.style.setProperty('--read', clamp(scrollY / Math.max(1, root.scrollHeight - height)).toFixed(4));
-  const year = $('[data-year]').getBoundingClientRect();
-  fillDays(calm.matches ? 1 : clamp((height * 0.95 - year.top) / (height * 0.6)));
-
   const measures = steps.map((item) => {
     const sticky = item.pair ? wideDuo.matches : wide.matches;
     return { item, sticky, box: (sticky ? item.text : item.pair ?? item.stage).getBoundingClientRect() };
