@@ -51,8 +51,6 @@ const BOOKS = {
     review: 'Não entendi tudo e adorei mesmo assim.',
   },
 };
-// The shelf has one book that is not part of the story.
-const SHELF_BOOKS = { ...BOOKS, 'um-estudo-em-vermelho': { title: 'Um estudo em vermelho', author: 'Arthur Conan Doyle', total: 180 } };
 const LOW_REVIEW = 'Não me pegou desta vez. Talvez eu volte a ele um dia.';
 const READ_BEFORE = ['dracula', 'alice', 'orgulho-e-preconceito', 'frankenstein'];
 const MODES = { time: 'Tempo', pomodoro: 'Pomodoro', pages: 'Páginas', free: 'Livre', alarm: 'Despertador' };
@@ -457,7 +455,7 @@ for (const item of shelfBooks) {
   button.addEventListener('click', () => {
     opened = item;
     const { slug, status, format } = item.dataset;
-    const book = SHELF_BOOKS[slug];
+    const book = BOOKS[slug];
     const image = $('img', item);
     $('[data-sheet-cover]').src = image.getAttribute('src');
     $('[data-sheet-title]').textContent = book.title;
@@ -486,16 +484,16 @@ sheet.addEventListener('close', () => $('.shelf__open', opened).focus());
 // The library agrees with the story: the chosen book is the one just finished.
 const resetLibrary = () => {
   const finished = new Set([state.book, ...READ_BEFORE.filter((slug) => slug !== state.book).slice(0, 3)]);
+  const reading = finished.has('moby-dick') ? 'dom-quixote' : 'moby-dick';
   for (const item of shelfBooks) {
     const { slug } = item.dataset;
     const done = finished.has(slug);
-    item.dataset.status = done ? 'finished' : { 'moby-dick': 'paused', 'um-estudo-em-vermelho': 'reading' }[slug] ?? 'want';
+    item.dataset.status = done ? 'finished' : slug === reading ? 'reading' : 'want';
     let note = '';
     if (slug === state.book) note = 'Concluído hoje';
     else if (slug === 'dracula' && done) note = 'Lido 2 vezes';
     else if (slug === 'orgulho-e-preconceito') note = 'Emprestado para Lia';
-    else if (slug === 'moby-dick') note = 'Página 112 de 640';
-    else if (slug === 'um-estudo-em-vermelho') note = 'Página 27 de 180 · 15%';
+    else if (slug === reading) note = slug === 'moby-dick' ? 'Página 112 de 640 · 17%' : 'Página 96 de 960 · 10%';
     Object.assign(item.dataset, { savedStatus: item.dataset.status, savedNote: note, format: 'physical' });
     paintBook(item);
   }
