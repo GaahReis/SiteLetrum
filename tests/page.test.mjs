@@ -192,7 +192,8 @@ test('contato: a mensagem chega pronta ao e-mail, sem o site guardar nada', asyn
   await page.getByRole('contentinfo').getByRole('link', { name: 'Fale conosco' }).click();
   await page.getByRole('heading', { level: 1, name: 'Fale conosco' }).waitFor();
   await page.getByRole('button', { name: 'Menu' }).click();
-  assert.deepEqual(await page.locator('.menu a:visible').allTextContents(), ['Como funciona', 'Sessão', 'Ler junto', 'Biblioteca', 'Dúvidas', 'Baixar o app']);
+  assert.deepEqual(await page.locator('.menu a:visible').allTextContents(), ['Como funciona', 'Sessão', 'Ler junto', 'Biblioteca', 'Dúvidas', 'Contato', 'Baixar o app']);
+  assert.deepEqual(await page.locator('.menu [aria-current=page]').allTextContents(), ['Contato']);
   await page.keyboard.press('Escape');
   assert.equal(await overflow(page), 0);
   assert.deepEqual(await axe(page), []);
@@ -239,4 +240,14 @@ test('estilos, script e imagens levam a versão no endereço, para o navegador n
   assert.equal(versions.size, 1);
   assert.ok(!versions.has(undefined));
   await page.context().close();
+});
+
+test('o menu cabe em uma linha em tablets e computadores', async () => {
+  for (const [width, height] of [[768, 130], [1024, 90], [1200, 90], [1440, 90]]) {
+    const page = await open('published', { width });
+    assert.equal(await page.locator('.menu ul').evaluate((list) => list.offsetHeight), 44, `menu em ${width}`);
+    const header = await page.locator('.site-header').evaluate((element) => element.offsetHeight);
+    assert.ok(header < height, `cabeçalho em ${width}: ${header}`);
+    await page.context().close();
+  }
 });
