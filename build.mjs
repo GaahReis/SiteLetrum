@@ -2,7 +2,7 @@
 // Usage: node build.mjs [config file] [output folder]
 import { createHash } from 'node:crypto';
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { basename, dirname, resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -63,7 +63,7 @@ const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl, inst
 };
 
 export function render(template, config) {
-  const { storeUrl = '', appStoreUrl = '', siteUrl = '', shareImage = '', supportUrl = '' } = config;
+  const { storeUrl = '', appStoreUrl = '', siteUrl = '', shareImage = '', supportUrl = '', contactEmail = '' } = config;
   if (storeUrl && !isStoreUrl(storeUrl)) {
     throw new Error('storeUrl precisa ser a ficha pública da Google Play.');
   }
@@ -77,6 +77,9 @@ export function render(template, config) {
   }
   if (supportUrl && !/^(https:\/\/|mailto:)/.test(supportUrl)) {
     throw new Error('supportUrl precisa começar com https:// ou mailto:');
+  }
+  if (contactEmail && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(contactEmail)) {
+    throw new Error('contactEmail precisa ser um endereço de e-mail.');
   }
   if (config.indexable && !siteUrl) {
     throw new Error('Para indexar, preencha o endereço do site.');
@@ -93,6 +96,7 @@ export function render(template, config) {
     store: Boolean(storeUrl || appStoreUrl || config.betaUrl),
     nostore: !(storeUrl || appStoreUrl || config.betaUrl),
     support: Boolean(supportUrl),
+    contact: Boolean(contactEmail),
     instagram: Boolean(config.instagramUrl),
     privacy: Boolean(config.privacyUrl),
     terms: Boolean(config.termsUrl),
@@ -136,20 +140,23 @@ async function versionOf(src) {
 export async function build(configFile = resolve(root, 'site.config.json'), out = resolve(root, 'dist')) {
   const src = resolve(root, 'src');
   const config = JSON.parse(await readFile(configFile, 'utf8'));
-  const html = render(await readFile(resolve(src, 'index.html'), 'utf8'), config);
   const version = await versionOf(src);
-  const page = html.replace(/((?:src|href)="(?:css|images|js)\/[^"?#]+)"/g, `$1?v=${version}"`);
+  // The contact page exists only with an address to receive the messages.
+  const pages = ['index.html', ...(config.contactEmail ? ['contato.html'] : [])];
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
-  await cp(src, out, { recursive: true, filter: (path) => basename(path) !== 'index.html' });
-  await writeFile(resolve(out, 'index.html'), page);
+  await cp(src, out, { recursive: true, filter: (path) => !path.endsWith('.html') });
+  for (const name of pages) {
+    const html = render(await readFile(resolve(src, name), 'utf8'), config);
+    await writeFile(resolve(out, name), html.replace(/((?:src|href)="(?:css|images|js)\/[^"?#]+)"/g, `$1?v=${version}"`));
+  }
   // While the page has noindex, robots must still let crawlers in to read it. The sitemap waits for the indexing.
   const sitemap = config.indexable ? new URL('sitemap.xml', config.siteUrl).href : '';
   await writeFile(resolve(out, 'robots.txt'), `User-agent: *\nAllow: /\n${sitemap && `Sitemap: ${sitemap}\n`}`);
   if (sitemap) {
     await writeFile(
       resolve(out, 'sitemap.xml'),
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escapeHtml(config.siteUrl)}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url></urlset>\n`,
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((name) => `<url><loc>${escapeHtml(config.siteUrl + (name === 'index.html' ? '' : name))}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('')}</urlset>\n`,
     );
   }
   return out;

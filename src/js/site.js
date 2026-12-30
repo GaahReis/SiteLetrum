@@ -476,6 +476,7 @@ const setLight = (step) => {
 };
 const seal = $('[data-seal]');
 const readingLine = $('.reading-line');
+const stops = $$('.stop').map((stop) => [stop, $(stop.hash)]);
 const chapters = $$('[data-chapter]');
 const DONE = { done: 'session_complete', 'duo-reveal': 'coreading_view', share: 'experience_complete' };
 const revealed = $('#duo-revela');
@@ -538,10 +539,17 @@ const update = () => {
   setLight(scene?.step.dataset.step);
   markPlace(height * 0.5);
   // The seal sits where the comment opens.
-  const target = revealed.getBoundingClientRect().top + scrollY - height * 0.4;
-  const place = clamp(target / Math.max(1, root.scrollHeight - height));
+  const range = Math.max(1, root.scrollHeight - height);
+  const targetOf = (place) => place.getBoundingClientRect().top + scrollY - height * 0.4;
+  const target = targetOf(revealed);
+  const place = clamp(target / range);
   seal.style.setProperty('--at', place.toFixed(4));
   seal.classList.toggle('is-open', scrollY >= target);
+  for (const [stop, part] of stops) {
+    const at = targetOf(part);
+    stop.style.setProperty('--at', clamp(at / range).toFixed(4));
+    stop.classList.toggle('is-reached', scrollY >= at);
+  }
   redraw = false;
 };
 function schedule() {
