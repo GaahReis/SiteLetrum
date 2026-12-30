@@ -535,6 +535,7 @@ html:not(.js) .hero__pick { display: none; }
 .app__small { color: var(--ink-soft); font-size: 0.875em; }
 .app__small .icon { display: inline-block; width: 1.125em; height: 1.125em; margin-right: 0.375em; vertical-align: -0.2em; }
 .card { padding: 1em; border-radius: 1.125em; background: var(--soft); }
+.card .track { background: #c9bbea; }
 .card > * + * { margin-top: 0.5em; }
 .card--row { display: flex; align-items: center; gap: 0.875em; }
 .card--row > * + *, .card--shield > * + * { margin-top: 0; }
@@ -545,12 +546,6 @@ html:not(.js) .hero__pick { display: none; }
 .book-row--small .cover { width: 3em; }
 .book-row--tall { flex-direction: column; gap: 0.625em; text-align: center; }
 .book-row--tall .cover { width: 5em; }
-.phone--night { border-color: #4b4070; background: #1c1730; color: #f6f2ff; }
-.phone--night .phone__bar i { background: #000; }
-.phone--night .card { background: #2d2549; }
-.phone--night .app__small, .phone--night dt { color: #cfc5e8; }
-.phone--night .track { background: #4a3f6d; }
-.phone--night .track span { background: #b79cf5; }
 .track span { width: var(--fill, 0%); }
 
 /* What appears with the scroll, and goes back with it */
@@ -602,14 +597,14 @@ html:not(.js) [data-until] { display: none; }
 .mode__value b { font: 540 3.25em / 1.1 var(--serif); letter-spacing: -0.04em; font-variant-numeric: lining-nums; }
 
 /* Session */
-.session__bar { display: flex; justify-content: flex-end; gap: 1.125em; color: #cfc5e8; }
+.session__bar { display: flex; justify-content: flex-end; gap: 1.125em; color: var(--ink-soft); }
 .session__bar .icon { width: 1.5em; height: 1.5em; }
-.session__bar .is-on { color: #fff; }
+.session__bar .is-on { color: var(--violet); }
 .ring { position: relative; display: grid; place-items: center; width: 13em; aspect-ratio: 1; margin: 0.5em auto; text-align: center; }
 .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
-.ring circle { fill: none; stroke: #40355f; stroke-width: 11; }
-.ring .ring__fill { stroke: #b79cf5; stroke-linecap: round; stroke-dasharray: 0.01 200; }
-.ring__text p:first-child { color: #cfc5e8; font-size: 0.875em; }
+.ring circle { fill: none; stroke: #d5c9ef; stroke-width: 11; }
+.ring .ring__fill { stroke: var(--violet); stroke-linecap: round; stroke-dasharray: 0.01 200; }
+.ring__text p:first-child { color: var(--ink-soft); font-size: 0.875em; }
 .timer__clock { font: 560 3.25em / 1.1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; }
 .now-playing { text-align: center; }
 .timer__button .icon, .player .icon { width: 1.125em; height: 1.125em; fill: currentColor; }
@@ -665,8 +660,8 @@ html:not(.js) .phrases input { display: none; }
 .marked--blue { --mark: #cde4f7; --marker: #2f86cf; }
 .marked--green { --mark: #cdebdc; --marker: #2b8a63; }
 /* The ruled sheet of the app: punched holes, a line under each line of text and the tape of the marker. */
-.card--note { --rule: #574a80; position: relative; padding-left: 2.75em; }
-.card--note::before { content: ''; position: absolute; inset: 0.75em auto 0.75em 0.875em; width: 0.875em; margin: 0; background: radial-gradient(circle, #1c1730 0.375em, var(--rule) 0.4em 0.4375em, transparent 0.46em) 0 0 / 100% 33.333%; }
+.card--note { --rule: #bfb0e2; position: relative; padding-left: 2.75em; }
+.card--note::before { content: ''; position: absolute; inset: 0.75em auto 0.75em 0.875em; width: 0.875em; margin: 0; background: radial-gradient(circle, var(--screen) 0.375em, var(--rule) 0.4em 0.4375em, transparent 0.46em) 0 0 / 100% 33.333%; }
 .card--note::after { content: ''; position: absolute; top: 1em; right: -0.625em; width: 1em; height: 3em; margin: 0; border-radius: 0 0.25em 0.25em 0; background: linear-gradient(90deg, var(--mark, #dccffb) 72%, var(--marker, #8e66ee) 72%); }
 .app__quote, .card--note .app__comment { --line: 1.6em; padding-bottom: 2px; background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); line-height: var(--line); }
 .app__quote { font: 450 1.1875em / 1.6 var(--serif); }
@@ -680,7 +675,6 @@ html:not(.js) .phrases input { display: none; }
 .companion--app { width: 7.5em; margin-inline: auto; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75em; }
 .facts dt, .rows dt { color: var(--ink-soft); font-size: 0.875em; }
-.phone--night .facts dt { color: #c9bfe6; }
 .facts dd { font: 560 1.625em / 1.2 var(--serif); font-variant-numeric: lining-nums; }
 
 /* Numbers, rating and the image to share */
@@ -957,12 +951,12 @@ html:not(.js) .phrases input { display: none; }
 }
 
 .trophies :focus-visible { outline-color: #fff; }
-.phone:not(.phone--night, .phone--story) { background: var(--screen); }
+.phone:not(.phone--story) { background: var(--screen); }
 
 /* See-through, because the tight lines of a title overlap: a solid colour would cover the line above. */
 ::selection { background: rgb(103 65 196 / 0.28); color: inherit; }
 .is-night ::selection { background: rgb(190 168 250 / 0.38); color: inherit; }
-.is-night .phone:not(.phone--night) ::selection, .is-night .paper ::selection, .is-night textarea::selection { background: rgb(103 65 196 / 0.28); }
+.is-night .phone ::selection, .is-night .paper ::selection, .is-night textarea::selection { background: rgb(103 65 196 / 0.28); }
 .card:has(.app__comment:not(:empty)) .app__quote { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 5; }
 textarea { caret-color: var(--violet); }
 

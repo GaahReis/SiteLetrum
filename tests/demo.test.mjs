@@ -524,3 +524,11 @@ test('no celular, os dias da sequência se preenchem com o calendário na tela',
   assert.equal(await filled(), await page.locator('.calendar [data-day]').count());
   await page.context().close();
 });
+
+test('nas partes roxas, a tela do telefone é clara e se destaca do fundo', async () => {
+  const page = await open('preview');
+  const screens = await page.locator('.journey .phone:not(.phone--story)').evaluateAll((all) => all.map((el) => getComputedStyle(el).backgroundColor));
+  assert.ok(screens.length >= 10);
+  assert.deepEqual([...new Set(screens)], ['rgb(245, 241, 252)']);
+  await page.context().close();
+});
