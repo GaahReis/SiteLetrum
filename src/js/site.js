@@ -124,7 +124,7 @@ const paint = () => {
     review: state.stars && state.stars < 3 ? LOW_REVIEW : book.review,
   };
   for (const node of bound) if (node.dataset.b in values) write(node, values[node.dataset.b]);
-  pileBooks();
+  openFan();
   $('[data-original]').lang = book.lang ?? 'en';
   for (const image of covers) if (!image.src.endsWith(coverOf(state.book))) image.src = coverOf(state.book);
   const before = READ_BEFORE.filter((slug) => slug !== state.book).slice(0, 3);
@@ -175,40 +175,25 @@ const set = (change) => {
   schedule();
 };
 
-// A year of reading, in piles of books. Each pile with books has a companion on top.
-const PILE = 15;
-const SPINES = [['frankenstein', 1002], ['dom-quixote', 1065], ['orgulho-e-preconceito', 1034], ['moby-dick', 1065], ['alice', 970], ['dracula', 1065]];
-const picture = (name, width, height) => Object.assign(new Image(width, height), { alt: '', src: `images/${name}.webp${version}` });
-const piles = ['capybara', 'bird', 'owl', 'panda'].map((friend, column) => {
-  const pile = document.createElement('div');
-  pile.className = 'pile';
-  for (let at = 0; at < PILE; at += 1) {
-    const book = document.createElement('i');
-    const [slug, size] = SPINES[(at + column * 2) % SPINES.length];
-    book.style.cssText = `--at: ${at}; --size: ${(size / 1065).toFixed(3)}; --off: ${((at * 7 + column * 3) % 5) * 1.4}%`;
-    book.append(picture(`spine-${slug}`, 132, size));
-    pile.append(book);
-  }
-  pile.append(picture(`companion-${friend}`, 238, 289));
-  return pile;
+// A year of reading: more minutes open more covers, with the chosen book on top.
+const FAN = { 5: 2, 10: 3, 20: 4, 30: 5, 60: 6 };
+const fan = ['moby-dick', 'dracula', 'alice', 'dom-quixote', 'orgulho-e-preconceito', 'frankenstein'].map((slug) => {
+  const image = Object.assign(new Image(560, 840), { alt: '', loading: 'lazy', src: coverOf(slug) });
+  image.dataset.slug = slug;
+  return image;
 });
-$('[data-piles]').append(...piles);
-let pilesSeen = calm.matches;
-const pileBooks = () => {
-  const total = pilesSeen ? booksInYear() : 0;
-  piles.forEach((pile, column) => {
-    const count = Math.min(PILE, Math.max(0, total - column * PILE));
-    pile.style.setProperty('--count', count);
-    pile.classList.toggle('has-books', count > 0);
-    [...pile.children].slice(0, PILE).forEach((book, at) => book.classList.toggle('is-in', at < count));
+$('[data-fan]').append(...fan);
+const openFan = () => {
+  const count = FAN[state.minutes];
+  const order = [...fan.filter((image) => image.dataset.slug !== state.book), ...fan.filter((image) => image.dataset.slug === state.book)];
+  const hidden = order.length - count;
+  $('[data-fan]').style.setProperty('--n', count);
+  order.forEach((image, index) => {
+    image.style.setProperty('--at', Math.max(0, index - hidden));
+    image.style.zIndex = index;
+    image.classList.toggle('is-out', index < hidden);
   });
 };
-new IntersectionObserver(([entry], observer) => {
-  if (!entry.isIntersecting) return;
-  observer.disconnect();
-  pilesSeen = true;
-  pileBooks();
-}, { threshold: 0.2 }).observe($('[data-piles]'));
 
 // The menu shows where the reader is.
 const places = $$('.menu li a[href^="#"]').map((link) => [link, $(link.hash)]).filter(([link]) => !['#estante', '#baixar'].includes(link.hash));
