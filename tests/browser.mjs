@@ -19,6 +19,7 @@ export const states = {
     storeUrl: STORE,
     appStoreUrl: APP_STORE,
     instagramUrl: 'https://www.instagram.com/exemplo/',
+    contactEmail: 'contato@example.com',
     supportUrl: 'mailto:suporte@example.com',
     privacyUrl: 'https://example.com/privacidade',
     termsUrl: 'https://example.com/termos',

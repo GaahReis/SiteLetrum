@@ -285,6 +285,21 @@ test('o selo do comentário abre no capítulo 8 e fecha na volta', async () => {
   await page.context().close();
 });
 
+test('a linha do tempo tem um ponto para cada parte, e cada um acende quando ela chega', async () => {
+  const page = await open('preview');
+  const reached = () => page.locator('.stop.is-reached').evaluateAll((all) => all.map((stop) => stop.dataset.label));
+  assert.deepEqual(await reached(), []);
+  const places = await page.locator('.stop, .seal').evaluateAll((all) => all.map((stop) => stop.getBoundingClientRect().left).sort((a, b) => a - b));
+  assert.equal(places.length, 9);
+  assert.ok(places.every((left, index) => !index || left - places[index - 1] >= 36), places.join());
+  await page.locator('.stop[data-label=Conquistas]').click();
+  await settle(page);
+  assert.deepEqual(await reached(), ['Seu tempo', 'Metas', 'Sessão', 'Anotações', 'Avaliação', 'Conquistas']);
+  await scrollTo(page, '#tempo');
+  assert.deepEqual(await reached(), ['Seu tempo']);
+  await page.context().close();
+});
+
 test('escolher um livro leva o foco à estante, e experimentar novamente recomeça', async () => {
   const page = await open('preview');
   await page.getByRole('link', { name: 'Escolher um livro' }).first().click();

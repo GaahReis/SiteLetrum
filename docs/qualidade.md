@@ -85,6 +85,6 @@ Em Settings, Pages, a opção Source precisa ser "GitHub Actions".
 - [x] O dono aprovou a prévia
 - [ ] A URL da loja abre a ficha pública correta
 - [ ] As páginas de privacidade e termos são as versões finais
-- [ ] O canal de suporte foi confirmado
+- [x] O canal de contato foi confirmado
 - [x] O `noindex` saiu
 - [ ] O endereço foi verificado no Google Search Console e o mapa do site foi enviado

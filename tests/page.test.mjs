@@ -33,7 +33,7 @@ for (const state of Object.keys(states)) {
 
     test('controles visíveis têm ao menos 44 px de altura', async () => {
       const page = await open(state, { width: 360 });
-      const small = await page.$$eval('a:not(.seal), button, summary, .pill, .range', (items) =>
+      const small = await page.$$eval('a:not(.seal, .stop), button, summary, .pill, .range', (items) =>
         items
           .map((item) => [item.textContent.trim(), item.getBoundingClientRect().height])
           .filter(([, height]) => height > 0 && height < 44),
@@ -184,6 +184,29 @@ test('o Instagram do cabeçalho some quando o do rodapé aparece, e volta ao sub
   assert.equal(await page.locator('.site-footer .button--icon').isVisible(), true);
   await page.locator('#biblioteca').scrollIntoViewIfNeeded();
   await top.waitFor({ state: 'visible' });
+  await page.context().close();
+});
+
+test('contato: a mensagem chega pronta ao e-mail, sem o site guardar nada', async () => {
+  const page = await open('published', { width: 390 });
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Contato' }).click();
+  await page.getByRole('heading', { level: 1, name: 'Fale com a gente' }).waitFor();
+  assert.equal(await overflow(page), 0);
+  assert.deepEqual(await axe(page), []);
+  await page.evaluate(() => { window.open = (url) => { window.opened = url; }; });
+  const send = page.getByRole('button', { name: 'Enviar pelo Gmail' });
+  await send.click();
+  assert.equal(await page.evaluate(() => window.opened), undefined);
+  await page.getByLabel('Nome').fill('Ana & Lia');
+  await page.getByLabel('Assunto').fill('Dúvida: 100%?');
+  await page.getByLabel('Mensagem').fill('Olá!\nTudo bem?');
+  await send.click();
+  const url = new URL(await page.evaluate(() => window.opened));
+  assert.equal(url.origin, 'https://mail.google.com');
+  assert.equal(url.searchParams.get('to'), 'contato@example.com');
+  assert.equal(url.searchParams.get('su'), 'Dúvida: 100%?');
+  assert.equal(url.searchParams.get('body'), 'Olá!\r\nTudo bem?\r\n\r\nAna & Lia');
+  assert.deepEqual(page.problems, []);
   await page.context().close();
 });
 
