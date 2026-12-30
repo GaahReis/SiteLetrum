@@ -417,3 +417,47 @@ test('nenhum fundo de seção é branco ou quase branco', async () => {
   }
   await page.context().close();
 });
+
+test('botões das lojas e opções continuam legíveis com o mouse em cima e ao clicar', async () => {
+  const page = await open('preview', { width: 1440 });
+  const measure = (el) => {
+    const parse = (color) => color.match(/[\d.]+/g).map(Number);
+    const solid = (node) => {
+      const layers = [];
+      for (let at = node; at; at = at.parentElement) {
+        const [r, g, b, a = 1] = parse(getComputedStyle(at).backgroundColor);
+        if (a) layers.unshift([r, g, b, a]);
+        if (a === 1) break;
+      }
+      return layers.reduce((under, [r, g, b, a]) => [r, g, b].map((v, i) => v * a + under[i] * (1 - a)), [255, 255, 255]);
+    };
+    const light = (rgb) => rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const contrast = (one, two) => {
+      const [high, low] = [light(one), light(two)].sort((a, b) => b - a);
+      return (high + 0.05) / (low + 0.05);
+    };
+    const face = el.matches('.pill') ? el.querySelector('span') : el;
+    const style = getComputedStyle(face);
+    const outside = solid(face.parentElement);
+    const line = style.boxShadow === 'none' ? 1 : contrast(parse(style.boxShadow).slice(0, 3), outside);
+    return { text: contrast(parse(style.color).slice(0, 3), solid(face)), edge: Math.max(line, contrast(solid(face), outside)) };
+  };
+  for (const target of await page.locator('.store:visible, #tempo .pill, #rotina .pill:visible, #biblioteca .pill').all()) {
+    await target.scrollIntoViewIfNeeded();
+    const name = (await target.textContent()).trim();
+    const check = async (state) => {
+      await page.waitForTimeout(60);
+      await page.waitForFunction(() => document.getAnimations().every((one) => one.playState !== 'running' || one.effect.getTiming().iterations === Infinity || !(one instanceof CSSTransition)));
+      const { text, edge } = await target.evaluate(measure);
+      assert.ok(text >= 4.5, `${name}, ${state}: texto ${text.toFixed(2)}`);
+      assert.ok(edge >= 3, `${name}, ${state}: contorno ${edge.toFixed(2)}`);
+    };
+    await check('parado');
+    await target.hover({ force: true });
+    await check('mouse em cima');
+    await page.mouse.down();
+    await check('clicado');
+    await page.mouse.up();
+  }
+  await page.context().close();
+});

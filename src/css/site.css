@@ -226,7 +226,7 @@ main:focus { outline: none; }
   font-weight: 550;
 }
 
-.pill:hover > span { background: var(--violet-tint); }
+.pill:hover > span { box-shadow: inset 0 0 0 2px var(--violet); color: var(--violet-deep); }
 .pill:active > span { transform: scale(0.97); }
 .pill :checked + span { background: var(--ink); color: #fff; box-shadow: none; }
 .pill :focus-visible + span { outline: 3px solid var(--violet-deep); outline-offset: 3px; }
@@ -481,10 +481,13 @@ html:not(.js) .hero__pick { display: none; }
 .story--deep { background: var(--deep); color: #f6f2ff; }
 :is(.is-night, .story--deep) :is(h2 + p, h3 + p, .step__text > p) { color: #dcd3f2; }
 :is(.is-night, .story--deep) :focus-visible { outline-color: #fff; }
-:is(.is-night, .story--deep) .pill > span { background: transparent; border-color: #9d90c2; color: #f6f2ff; }
-:is(.is-night, .story--deep) .pill :checked + span { background: var(--lilac); border-color: var(--lilac); color: var(--ink); }
+:is(.is-night, .story--deep) .pill > span { background: transparent; box-shadow: inset 0 0 0 1px #b9add8; color: #f6f2ff; }
+:is(.is-night, .story--deep) .pill:hover > span { background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 2px #fff; color: #fff; }
+:is(.is-night, .story--deep) .pill :checked + span { background: var(--lilac); box-shadow: none; color: var(--ink); }
 :is(.is-night, .story--deep) .pill :focus-visible + span { outline-color: #fff; }
 :is(.is-night, .story--deep) .store { background: #fff; color: var(--night); }
+:is(.is-night, .story--deep) .store:not(:disabled):hover { background: var(--violet-tint); }
+:is(.is-night, .story--deep) .store:not(:disabled):active { background: #d3c5f3; }
 
 /* One background for the whole journey: the light changes, and no edge separates the scenes. */
 .js .journey { background: var(--mist); }
