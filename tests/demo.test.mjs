@@ -21,6 +21,7 @@ test('o livro e o tempo escolhidos aparecem iguais em todas as cenas', async () 
       const minutes = [5, 10, 20, 30, 60, 20][index];
       await page.locator(`[name=book][value="${book}"]`).check();
       await page.locator(`[name=minutes][value="${minutes}"]`).check();
+      await page.locator('[data-year][aria-busy=false]').waitFor();
       await settle(page);
       assert.equal((await texts(page, 'title')).length, 1, book);
       assert.deepEqual(await texts(page, 'minutes'), [String(minutes)]);
@@ -330,11 +331,31 @@ test('o menu mostra onde a pessoa está', async () => {
   await page.context().close();
 });
 
+test('ao escolher os minutos, o ano passa de janeiro a dezembro e os livros se somam', async () => {
+  const page = await open('preview');
+  const seen = await page.evaluate(() => new Promise((done) => {
+    const steps = [];
+    const look = () => {
+      steps.push([document.querySelectorAll('[data-months] .is-past').length, Number(document.querySelector('[data-year] [data-b=books]').textContent)]);
+      if (document.querySelector('[data-year]').ariaBusy === 'false') done(steps);
+      else requestAnimationFrame(look);
+    };
+    document.querySelector('[name=minutes][value="60"]').click();
+    requestAnimationFrame(() => requestAnimationFrame(look));
+  }));
+  assert.ok(seen[0][0] < 3 && seen[0][1] < 10, seen[0].join());
+  assert.ok(seen.every(([month, books], index) => !index || (month >= seen[index - 1][0] && books >= seen[index - 1][1])));
+  assert.deepEqual(seen.at(-1), [12, 58]);
+  await page.context().close();
+});
+
 test('o leque abre mais capas com mais minutos, com o livro escolhido na frente', async () => {
   const page = await open('preview');
   for (const [minutes, books, covers] of [[5, 5, 2], [10, 10, 3], [20, 19, 4], [30, 29, 5], [60, 58, 6]]) {
     await page.locator(`[name=minutes][value="${minutes}"]`).check();
+    await page.locator('[data-year][aria-busy=false]').waitFor();
     assert.equal(await page.locator('.fan img:not(.is-out)').count(), covers);
+    assert.equal(await page.locator('[data-months] .is-past').count(), 12);
     assert.match(await page.locator('.time__sum').textContent(), new RegExp(`cerca de ${books} livros`));
   }
   await page.locator('[name=book][value=dracula]').check({ force: true });

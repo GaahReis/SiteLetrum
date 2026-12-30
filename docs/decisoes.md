@@ -54,6 +54,7 @@
 | S-46 | A página de contato (`contato.html`) monta uma mensagem com nome, e-mail, assunto e texto, e a pessoa envia pela própria conta. O site não guarda nem envia dados. O endereço fica em `contactEmail` | 30/12/2026 |
 | S-47 | A linha de leitura vira uma linha do tempo: um ponto com ícone para cada parte da página, que acende quando ela chega e leva até ela no computador. O envelope do comentário continua no lugar dele | 30/12/2026 |
 | S-48 | As pilhas de livros, poluídas, dão lugar a um painel roxo com o número grande e um leque de até seis capas. Muda a S-45 | 30/12/2026 |
+| S-49 | Escolher os minutos faz o ano passar no painel: o sol cruza os doze meses, a lua fecha dezembro e os livros se somam. Com movimento reduzido, o resultado aparece direto | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 

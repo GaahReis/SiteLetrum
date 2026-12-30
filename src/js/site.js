@@ -183,8 +183,7 @@ const fan = ['moby-dick', 'dracula', 'alice', 'dom-quixote', 'orgulho-e-preconce
   return image;
 });
 $('[data-fan]').append(...fan);
-const openFan = () => {
-  const count = FAN[state.minutes];
+const openFan = (count = FAN[state.minutes]) => {
   const order = [...fan.filter((image) => image.dataset.slug !== state.book), ...fan.filter((image) => image.dataset.slug === state.book)];
   const hidden = order.length - count;
   $('[data-fan]').style.setProperty('--n', count);
@@ -193,6 +192,40 @@ const openFan = () => {
     image.style.zIndex = index;
     image.classList.toggle('is-out', index < hidden);
   });
+};
+
+// Choosing the minutes makes the year go by, from January to December, while the books add up.
+const YEAR_TIME = 2400;
+const year = $('[data-year]');
+const months = $$('[data-months] span');
+const sun = $('.months__sun');
+let yearFrame = 0;
+const showYear = (part) => {
+  const done = part >= 1;
+  year.style.setProperty('--year', part.toFixed(4));
+  year.style.setProperty('--day', Math.sin(Math.PI * part).toFixed(4));
+  year.setAttribute('aria-busy', String(!done));
+  months.forEach((month, index) => month.classList.toggle('is-past', index <= part * 11));
+  sun.classList.toggle('is-moon', part > 0.8);
+  write($('[data-b=books]', year), Math.round(booksInYear() * part));
+  write($('[data-b=hours]', year), Math.round((state.minutes * 365 * part) / 60));
+  openFan(Math.max(1, Math.round(FAN[state.minutes] * part)));
+};
+const passYear = () => {
+  cancelAnimationFrame(yearFrame);
+  if (calm.matches) {
+    showYear(1);
+    return;
+  }
+  let start;
+  const tick = (now) => {
+    start ??= now;
+    const time = Math.min(1, (now - start) / YEAR_TIME);
+    showYear(time * time * (3 - 2 * time));
+    if (time < 1) yearFrame = requestAnimationFrame(tick);
+  };
+  showYear(0);
+  yearFrame = requestAnimationFrame(tick);
 };
 
 // The menu shows where the reader is.
@@ -361,6 +394,7 @@ document.addEventListener('change', ({ target }) => {
   }
   if (name === 'minutes') {
     set({ minutes: Number(value) });
+    passYear();
     emit('time_select', { minutes: state.minutes });
   }
   if (name === 'goal-year') set({ yearGoal: Number(value) });
