@@ -45,12 +45,13 @@
   <main id="conteudo" class="wrap contact">
     <div class="contact__intro">
       <h1>Fale com a gente</h1>
-      <p>Você também pode escrever direto para <a href="mailto:{{contactEmail}}">{{contactEmail}}</a>.</p>
       <img src="images/companion-pigeon.webp" width="302" height="330" alt="">
     </div>
     <form class="contact__form" action="mailto:{{contactEmail}}" method="get" data-contact="{{contactEmail}}">
       <label for="nome">Nome</label>
       <input id="nome" name="nome" type="text" autocomplete="name" maxlength="80" required>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
       <label for="assunto">Assunto</label>
       <input id="assunto" name="subject" type="text" maxlength="120" required>
       <label for="mensagem">Mensagem</label>

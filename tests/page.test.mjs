@@ -198,6 +198,7 @@ test('contato: a mensagem chega pronta ao e-mail, sem o site guardar nada', asyn
   await send.click();
   assert.equal(await page.evaluate(() => window.opened), undefined);
   await page.getByLabel('Nome').fill('Ana & Lia');
+  await page.getByLabel('E-mail').fill('ana@example.com');
   await page.getByLabel('Assunto').fill('Dúvida: 100%?');
   await page.getByLabel('Mensagem').fill('Olá!\nTudo bem?');
   await send.click();
@@ -205,7 +206,7 @@ test('contato: a mensagem chega pronta ao e-mail, sem o site guardar nada', asyn
   assert.equal(url.origin, 'https://mail.google.com');
   assert.equal(url.searchParams.get('to'), 'contato@example.com');
   assert.equal(url.searchParams.get('su'), 'Dúvida: 100%?');
-  assert.equal(url.searchParams.get('body'), 'Olá!\r\nTudo bem?\r\n\r\nAna & Lia');
+  assert.equal(url.searchParams.get('body'), 'Olá!\r\nTudo bem?\r\n\r\nAna & Lia\r\nana@example.com');
   assert.deepEqual(page.problems, []);
   await page.context().close();
 });

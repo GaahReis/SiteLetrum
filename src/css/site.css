@@ -991,8 +991,6 @@ textarea { caret-color: var(--violet); }
 .contact-page { background: var(--lilac); }
 .contact { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 6vw, 5rem); }
 .contact h1 { font: 560 var(--text-h1) / 1.08 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
-.contact__intro p { margin-top: 1.25rem; font-size: var(--text-body-size); }
-.contact__intro a { display: inline-block; color: var(--violet-deep); font-weight: 600; text-underline-offset: 0.3em; }
 .contact__intro img { display: none; width: 13rem; height: auto; margin-top: 3rem; }
 .contact__form { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 1.5rem; background: var(--screen); }
 .contact__form label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
