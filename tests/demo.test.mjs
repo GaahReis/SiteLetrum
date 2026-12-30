@@ -176,7 +176,7 @@ test('anotação, avaliação e compartilhamento usam as mesmas escolhas', async
   await page.context().close();
 });
 
-test('ler junto: o comentário espera o capítulo, e o celular troca de pessoa', async () => {
+test('ler junto: o comentário espera o capítulo, e no celular cada pessoa tem a sua parte', async () => {
   const page = await open('preview');
   const you = page.locator('[data-step=duo-reveal] .pair__you');
   await scrollTo(page, '[data-step=duo-pace] .step__text');
@@ -190,15 +190,17 @@ test('ler junto: o comentário espera o capítulo, e o celular troca de pessoa',
   await page.context().close();
 
   const phone = await open('preview', { width: 390, height: 844 });
-  const pair = '[data-step=duo-reveal] .pair';
-  await scrollTo(phone, pair, 0.6);
-  await phone.waitForTimeout(400);
-  assert.equal(await phone.locator(`${pair} .pair__one:visible`).count(), 1);
-  const first = await phone.locator(`${pair} .pair__one:visible .pair__who`).textContent();
-  await scrollTo(phone, pair, 0.3);
-  await phone.waitForTimeout(400);
-  assert.equal(await phone.locator(`${pair} .pair__one:visible`).count(), 1);
-  assert.notEqual(await phone.locator(`${pair} .pair__one:visible .pair__who`).textContent(), first);
+  // On a narrow screen both parts stay in place, one below the other, each with who did what.
+  for (const [step, captions] of Object.entries({ 'duo-invite': ['Você convida', 'Thata aceita'], 'duo-pace': ['Thata comenta', 'Você recebe só o aviso'], 'duo-reveal': ['Você lê e responde'] })) {
+    const parts = phone.locator(`[data-step=${step}] .pair__one:visible`);
+    for (const at of [0.8, 0.5, 0.1]) {
+      await scrollTo(phone, `[data-step=${step}] .pair`, at);
+      const seen = await parts.evaluateAll((all) => all.map((el) => ({ top: el.getBoundingClientRect().top, bottom: el.getBoundingClientRect().bottom, text: el.querySelector('.pair__does').textContent })).sort((a, b) => a.top - b.top));
+      assert.deepEqual(seen.map(({ text }) => text), captions);
+      if (seen[1]) assert.ok(seen[1].top >= seen[0].bottom);
+    }
+  }
+  assert.equal(await overflow(phone), 0);
   await phone.context().close();
 });
 
@@ -223,11 +225,11 @@ test('biblioteca: cada filtro mostra os livros daquele status', async () => {
   await page.context().close();
 });
 
-test('movimento reduzido: tudo pronto, sem transição e com os dois telefones', async () => {
+test('movimento reduzido: tudo pronto, sem transição e com as partes do Ler junto', async () => {
   const page = await open('preview', { width: 390, reducedMotion: 'reduce' });
   await settle(page);
   assert.equal(await page.locator('[data-goal-read]').textContent(), '20');
-  assert.equal(await page.locator('.pair__one:visible').count(), 6);
+  assert.equal(await page.locator('.pair__one:visible').count(), 5);
   assert.equal(await page.locator('.days .is-on').count(), 365);
   const moving = await page.$$eval('main *', (all) => all.filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01).length);
   assert.equal(moving, 0);

@@ -45,6 +45,8 @@
 | S-37 | A versão guiada pela rolagem vai ao ar, com indexação, dados estruturados e dúvidas escritas para busca. Substitui o `noindex` da S-02 e da S-20 | 29/12/2026 |
 | S-38 | Botões de download em seis pontos da página e no cabeçalho, mesmo sem link. O toque responde que o app ainda não está na loja, e nenhum fica desabilitado. Muda a S-29 | 29/12/2026 |
 | S-39 | Seis capas ilustradas, enviadas pelo dono, substituem os desenhos em SVG. As lombadas ilustradas também vieram do dono. Muda a P-07 | 29/12/2026 |
+| S-40 | No celular, o Ler junto mostra as duas pessoas ao mesmo tempo, uma embaixo da outra, em vez de um telefone que troca de dono com a rolagem | 29/12/2026 |
+| S-41 | A anotação aparece na folha pautada do app: furos, linhas de caderno e fita do marcador | 29/12/2026 |
 
 ## Proposto, à espera de aprovação
 
