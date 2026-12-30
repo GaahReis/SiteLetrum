@@ -27,5 +27,6 @@ sequenceDiagram
 | `experience_complete` | Chega à imagem para compartilhar | nenhum |
 | `share_preview` | Muda a imagem para compartilhar | conteúdo ou fundo |
 | `store_click` | Abre uma loja | `store` |
+| `store_interest` | Toca em um botão "Em breve" | `store` |
 
 O texto que a pessoa escreve e a frase que ela marca nunca entram em um evento.

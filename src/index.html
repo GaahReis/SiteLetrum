@@ -75,20 +75,10 @@
           <li><a href="#ler-junto">Ler junto</a></li>
           <li><a href="#biblioteca">Biblioteca</a></li>
           <li><a href="#duvidas">Dúvidas</a></li>
-          <!-- if:store -->
           <li class="menu__store"><a href="#baixar">Baixar o app</a></li>
-          <!-- endif:store -->
-          <!-- if:nostore -->
-          <li class="menu__store"><a href="#estante">Escolher um livro</a></li>
-          <!-- endif:nostore -->
         </ul>
       </nav>
-      <!-- if:store -->
       <a class="button button--small header-store" href="#baixar">Baixar o app</a>
-      <!-- endif:store -->
-      <!-- if:nostore -->
-      <a class="button button--small header-store" href="#estante" data-pick-book>Escolher um livro</a>
-      <!-- endif:nostore -->
     </div>
     <div class="reading-line" aria-hidden="true"></div>
     <a class="seal js-only" href="#duo-revela" data-seal aria-label="1 comentário no capítulo 8"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg></a>
@@ -360,7 +350,7 @@
             <div class="step__text">
               <h3><span data-b="minutes">20</span> minutos depois, veja quanto você avançou.</h3>
               <p>O Letrum soma as páginas, guarda onde você parou e atualiza sua sequência e suas estatísticas.</p>
-              <!-- stores-live -->
+              <!-- stores -->
             </div>
             <figure class="step__stage" aria-label="Resumo da sessão">
               <div class="phone phone--night">
@@ -480,7 +470,7 @@
         <div class="duo__end">
           <div class="duo__friends"><img src="images/companion-capybara.webp" width="238" height="289" alt="" loading="lazy"><img src="images/companion-bird.webp" width="175" height="284" alt="" loading="lazy"></div>
           <p>Algumas histórias ficam ainda melhores quando a gente tem com quem dividir.</p>
-          <!-- stores-live -->
+          <!-- stores -->
         </div>
       </div>
     </section>
@@ -542,6 +532,7 @@
               <label class="pill"><input type="radio" name="story" value="night" autocomplete="off"><span><i class="swatch swatch--night"></i>Noite</span></label>
               <label class="pill"><input type="radio" name="story" value="sand" autocomplete="off"><span><i class="swatch swatch--sand"></i>Areia</span></label>
             </fieldset>
+              <!-- stores -->
             </div>
             <figure class="step__stage" aria-label="Imagem para compartilhar">
               <div class="phone phone--story">
@@ -641,6 +632,7 @@
           </ul>
           <p class="shelf__empty" data-shelf-empty hidden></p>
         </figure>
+        <!-- stores -->
       </div>
     </section>
 

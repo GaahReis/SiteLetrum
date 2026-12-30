@@ -120,9 +120,9 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 | Principal | Escolher um livro |
 | Secundária | Conhecer o Letrum |
 | Final | Experimentar novamente |
-| Disponibilidade | Em breve para Android e iPhone (texto, nunca botão desabilitado) |
+| Disponibilidade | Em breve na Google Play e Em breve na App Store. Ao tocar: O Letrum ainda não está na Google Play. Chega em breve. |
 
-Quando `site.config.json` recebe `betaUrl`, `storeUrl` ou `appStoreUrl`, o texto "Em breve" vira o botão "Participar do beta", "Baixar na Google Play" ou "Baixar na App Store". A URL da loja só vale se abrir a ficha pública. Sem lista de espera, formulário, contagem regressiva nem data.
+Quando `site.config.json` recebe `betaUrl`, `storeUrl` ou `appStoreUrl`, os botões "Em breve" viram "Participar do beta", "Baixar na Google Play" ou "Baixar na App Store". A URL da loja só vale se abrir a ficha pública. Sem lista de espera, formulário, contagem regressiva nem data.
 
 ## Voz
 

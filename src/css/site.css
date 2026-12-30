@@ -396,7 +396,16 @@ html:not(.js) .js-only { display: none; }
 .hero__top { display: grid; gap: 1.5rem; padding-top: clamp(1.75rem, 5svh, 3.5rem); }
 .lead { max-width: 30rem; color: #423a55; font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.5rem; }
-.soon { margin-top: 0.75rem; color: #4a4160; font-size: 0.9375rem; font-weight: 550; }
+.soon { width: 100%; font-size: 0.9375rem; font-weight: 550; }
+.soon:empty { position: absolute; }
+.wrap > .stores { margin-top: 2.5rem; }
+.hero .stores { margin-top: 1.25rem; }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hero .stores { flex-wrap: nowrap; }
+  .hero .store { flex: 1 1 auto; gap: 0.5rem; padding-inline: 0.75rem; font-size: 1rem; white-space: nowrap; }
+  .hero .stores:has(.soon:not(:empty)) { flex-wrap: wrap; }
+  .hero .store { min-width: 8rem; }
+}
 .hero__board { margin-top: clamp(1.75rem, 4svh, 3rem); border-bottom: 0.75rem solid var(--ink); }
 .hero__scene { --shelf: min(23rem, (100vw - 2 * var(--margin)) * 0.52); position: relative; scroll-margin-top: 6rem; }
 .hero legend { margin-bottom: 1rem; font-weight: 600; }
@@ -435,7 +444,7 @@ html:not(.js) .hero__pick { display: none; }
 @media (min-width: 900px) {
   .hero__top { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
   .hero h1 { max-width: 10.5em; font-size: clamp(2.75rem, min(5vw, 10svh), 5rem); line-height: 1; }
-  .hero__scene { --shelf: clamp(14rem, min(31vw, 100svh - 30.75rem), 32rem); display: flex; align-items: flex-end; }
+  .hero__scene { --shelf: clamp(12rem, min(31vw, 100svh - 33.25rem), 32rem); display: flex; align-items: flex-end; }
   .companion--you { display: block; flex: none; width: calc(var(--shelf) * 0.34); margin-left: 1rem; }
   .marina { flex: 1; justify-content: flex-end; min-width: 0; }
   .marina .companion { width: calc(var(--shelf) * 0.23); }

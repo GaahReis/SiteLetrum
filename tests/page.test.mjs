@@ -44,10 +44,14 @@ for (const state of Object.keys(states)) {
   });
 }
 
-test('prévia: noindex, sem loja, sem botão desabilitado e sem links ausentes', async () => {
+test('prévia: noindex, botões de download sem link, nenhum desabilitado', async () => {
   const page = await open('preview');
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 1);
-  assert.equal(await page.locator('.soon').count(), 2);
+  assert.equal(await page.locator('main .stores').count(), 6);
+  assert.equal(await page.locator('main button.store').count(), 12);
+  await page.locator('#biblioteca').getByRole('button', { name: 'Em breve na App Store' }).click();
+  assert.equal(await page.locator('#biblioteca .soon').textContent(), 'O Letrum ainda não está na App Store. Chega em breve.');
+  assert.equal((await page.locator('.soon').allTextContents()).filter(Boolean).length, 1);
   assert.equal(await page.locator('button:disabled').count(), 0);
   assert.equal(await page.locator('a.store').count(), 0);
   assert.equal(await page.getByText(/exemplo/i).count(), 0);
@@ -75,8 +79,8 @@ test('site no ar: indexável antes da loja, com título, descrição e respostas
 test('publicado: indexável, com loja, rodapé, mapa do site e dados estruturados', async () => {
   const page = await open('published');
   assert.equal(await page.locator('meta[name=robots][content*=noindex]').count(), 0);
-  assert.equal(await page.locator(`main a[href="${STORE}"]`).count(), 4);
-  assert.equal(await page.locator(`main a[href="${APP_STORE}"]`).count(), 4);
+  assert.equal(await page.locator(`main a[href="${STORE}"]`).count(), 6);
+  assert.equal(await page.locator(`main a[href="${APP_STORE}"]`).count(), 6);
   assert.equal(await page.getByRole('link', { name: 'Enviar e-mail ao suporte' }).count(), 1);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://example.com/');
   const file = async (name) => (await page.request.get(new URL(name, page.url()).href)).text();
@@ -180,7 +184,6 @@ test('beta: um link em site.config.json vira o botão da página', () => {
   const html = render('<!-- stores -->', { betaUrl: 'https://example.com/beta' });
   assert.match(html, /href="https:\/\/example\.com\/beta"[^>]*>Participar do beta</);
   assert.match(render('<!-- stores -->', {}), /Em breve/);
-  assert.equal(render('<!-- stores-live -->', {}), '');
 });
 
 test('configuração: recusa loja inválida e indexação incompleta', () => {
