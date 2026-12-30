@@ -51,8 +51,9 @@
 | S-43 | Os botões das lojas usam o símbolo de cada uma, e o Instagram vira botão só com o ícone, com o nome para leitores de tela | 30/12/2026 |
 | S-44 | O Instagram aparece também no canto direito do cabeçalho e some quando o rodapé chega. O rodapé perde o aviso de exemplos fictícios e o "Voltar ao início" | 30/12/2026 |
 | S-45 | Os quadrados do ano dão lugar a pilhas de livros com as lombadas ilustradas e os companheiros em cima. A pilha muda com os minutos. Muda a S-32 | 30/12/2026 |
-| S-46 | A página de contato (`contato.html`) monta o e-mail com nome, assunto e mensagem, e a pessoa envia pela própria conta. O site não guarda nem envia dados. O endereço fica em `contactEmail` | 30/12/2026 |
+| S-46 | A página de contato (`contato.html`) monta uma mensagem com nome, e-mail, assunto e texto, e a pessoa envia pela própria conta. O site não guarda nem envia dados. O endereço fica em `contactEmail` | 30/12/2026 |
 | S-47 | A linha de leitura vira uma linha do tempo: um ponto com ícone para cada parte da página, que acende quando ela chega e leva até ela no computador. O envelope do comentário continua no lugar dele | 30/12/2026 |
+| S-48 | As pilhas de livros, poluídas, dão lugar a um painel roxo com o número grande e um leque de até seis capas. Muda a S-45 | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 

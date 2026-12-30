@@ -230,7 +230,7 @@ test('movimento reduzido: tudo pronto, sem transição e com as partes do Ler ju
   await settle(page);
   assert.equal(await page.locator('[data-goal-read]').textContent(), '20');
   assert.equal(await page.locator('.pair__one:visible').count(), 5);
-  assert.equal(await page.locator('.pile .is-in').count(), 19);
+  assert.equal(await page.locator('.fan img:not(.is-out)').count(), 4);
   const moving = await page.$$eval('main *', (all) => all.filter((el) => parseFloat(getComputedStyle(el).transitionDuration) > 0.01).length);
   assert.equal(moving, 0);
   await page.context().close();
@@ -330,17 +330,16 @@ test('o menu mostra onde a pessoa está', async () => {
   await page.context().close();
 });
 
-test('a pilha tem os livros do ano que a frase diz, e muda com os minutos', async () => {
+test('o leque abre mais capas com mais minutos, com o livro escolhido na frente', async () => {
   const page = await open('preview');
-  assert.equal(await page.locator('.pile .is-in').count(), 0);
-  await page.locator('[data-piles]').scrollIntoViewIfNeeded();
-  await page.locator('.pile .is-in').first().waitFor();
-  for (const [minutes, books, friends] of [[5, 5, 1], [10, 10, 1], [20, 19, 2], [30, 29, 2], [60, 58, 4]]) {
+  for (const [minutes, books, covers] of [[5, 5, 2], [10, 10, 3], [20, 19, 4], [30, 29, 5], [60, 58, 6]]) {
     await page.locator(`[name=minutes][value="${minutes}"]`).check();
-    assert.equal(await page.locator('.pile .is-in').count(), books);
-    assert.equal(await page.locator('.pile.has-books').count(), friends);
+    assert.equal(await page.locator('.fan img:not(.is-out)').count(), covers);
     assert.match(await page.locator('.time__sum').textContent(), new RegExp(`cerca de ${books} livros`));
   }
+  await page.locator('[name=book][value=dracula]').check({ force: true });
+  const front = await page.locator('.fan img').evaluateAll((all) => all.sort((a, b) => b.style.zIndex - a.style.zIndex)[0].dataset.slug);
+  assert.equal(front, 'dracula');
   await page.context().close();
 });
 
