@@ -265,3 +265,23 @@ test('no computador, a abertura cabe na primeira tela, com o livro escolhido e o
     await page.context().close();
   }
 });
+
+test('no computador, a Biblioteca mostra título, filtros e capas inteiras em uma tela', async () => {
+  for (const [width, height] of [[1024, 768], [1366, 650], [1536, 730], [1691, 821], [2030, 865], [2030, 985]]) {
+    const page = await open('preview', { width });
+    await page.setViewportSize({ width, height });
+    const place = await page.evaluate(() => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.querySelector('#biblioteca').scrollIntoView();
+      const books = [...document.querySelectorAll('.shelf li')].filter((book) => book.checkVisibility());
+      return {
+        header: document.querySelector('.site-header').getBoundingClientRect().bottom,
+        title: document.querySelector('#titulo-biblioteca').getBoundingClientRect().top,
+        books: Math.max(...books.map((book) => book.getBoundingClientRect().bottom)),
+      };
+    });
+    assert.ok(place.title >= place.header, `título em ${width}×${height}`);
+    assert.ok(place.books <= height, `livros em ${width}×${height}: ${place.books}`);
+    await page.context().close();
+  }
+});

@@ -447,6 +447,16 @@ html:not(.js) .hero__pick { display: none; }
   .marina__says { max-width: 15rem; margin-bottom: calc(var(--shelf) * 0.22); }
 }
 
+/* Library: title, filters and whole covers share one screen; the covers follow the window height. */
+@media (min-width: 900px) {
+  .library__text > div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; width: 100%; }
+  .library__text { margin-bottom: 1.75rem; }
+  #biblioteca { scroll-margin-top: calc(7.25rem - var(--section)); }
+  .library__text p { margin-top: 0; }
+  .shelf { --cover: clamp(6.5rem, (100svh - 32.5rem) * 2 / 3, 22rem); grid-template-columns: repeat(4, minmax(0, max(11rem, var(--cover)))); margin-top: 1.75rem; }
+  .shelf .cover { width: min(100%, var(--cover)); }
+}
+
 @media (min-width: 900px) and (max-width: 1279px) {
   .hero__top { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
 }
