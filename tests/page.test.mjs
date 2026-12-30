@@ -251,3 +251,37 @@ test('o menu cabe em uma linha em tablets e computadores', async () => {
     await page.context().close();
   }
 });
+
+test('no computador, a abertura cabe na primeira tela, com o livro escolhido e o botão', async () => {
+  for (const [width, height] of [[1024, 650], [1280, 640], [1366, 650], [1536, 730], [1691, 821], [1920, 950], [2030, 985], [2537, 1231]]) {
+    const page = await open('preview', { width });
+    await page.setViewportSize({ width, height });
+    const place = await page.evaluate(() => {
+      const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+      return { button: box('.hero__pick .button').bottom, stores: box('.hero .stores').bottom, note: box('.marina__says').top };
+    });
+    assert.ok(place.button <= height - 16, `Começar a ler em ${width}×${height}: ${place.button}`);
+    assert.ok(place.stores <= place.note, `lojas sobre o recado em ${width}×${height}`);
+    await page.context().close();
+  }
+});
+
+test('no computador, a Biblioteca mostra título, filtros e capas inteiras em uma tela', async () => {
+  for (const [width, height] of [[1024, 768], [1366, 650], [1536, 730], [1691, 821], [2030, 865], [2030, 985]]) {
+    const page = await open('preview', { width });
+    await page.setViewportSize({ width, height });
+    const place = await page.evaluate(() => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.querySelector('#biblioteca').scrollIntoView();
+      const books = [...document.querySelectorAll('.shelf li')].filter((book) => book.checkVisibility());
+      return {
+        header: document.querySelector('.site-header').getBoundingClientRect().bottom,
+        title: document.querySelector('#titulo-biblioteca').getBoundingClientRect().top,
+        books: Math.max(...books.map((book) => book.getBoundingClientRect().bottom)),
+      };
+    });
+    assert.ok(place.title >= place.header, `título em ${width}×${height}`);
+    assert.ok(place.books <= height, `livros em ${width}×${height}: ${place.books}`);
+    await page.context().close();
+  }
+});
