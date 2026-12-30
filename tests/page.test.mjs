@@ -89,6 +89,8 @@ test('publicado: indexável, com loja, rodapé, mapa do site e dados estruturado
   const [, app, faq] = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
   assert.equal(app['@type'], 'MobileApplication');
   assert.equal(app.installUrl, STORE);
+  assert.deepEqual(app.sameAs, ['https://www.instagram.com/exemplo/']);
+  assert.equal(await page.getByRole('link', { name: 'Instagram' }).getAttribute('href'), 'https://www.instagram.com/exemplo/');
   assert.equal(app.aggregateRating ?? app.offers, undefined);
   const visible = await page.locator('summary').allTextContents();
   assert.deepEqual(faq.mainEntity.map(({ name }) => name), visible.map((text) => text.trim()));

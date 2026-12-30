@@ -18,6 +18,7 @@ export const states = {
   published: {
     storeUrl: STORE,
     appStoreUrl: APP_STORE,
+    instagramUrl: 'https://www.instagram.com/exemplo/',
     supportUrl: 'mailto:suporte@example.com',
     privacyUrl: 'https://example.com/privacidade',
     termsUrl: 'https://example.com/termos',
