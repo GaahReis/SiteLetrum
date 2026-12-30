@@ -339,9 +339,9 @@ test('o calendário vira de janeiro a dezembro e o total de horas chega ao fim',
   await page.evaluate(() => {
     window.months = [];
     new MutationObserver(() => {
-      const month = document.querySelector('.calendar__pages .sheet:last-child .sheet__month').textContent;
+      const month = document.querySelector('.wall__pages .sheet:last-child .sheet__month').textContent;
       if (window.months.at(-1) !== month) window.months.push(month);
-    }).observe(document.querySelector('.calendar__pages'), { childList: true });
+    }).observe(document.querySelector('.wall__pages'), { childList: true });
   });
   await page.locator('[name=minutes][value="30"]').check();
   await page.locator('[name=minutes][value="60"]').check();
@@ -488,5 +488,13 @@ test('botões das lojas e opções continuam legíveis com o mouse em cima e ao 
     await check('clicado');
     await page.mouse.up();
   }
+  await page.context().close();
+});
+
+test('as argolas ficam só no calendário de parede', async () => {
+  const page = await open('preview');
+  const rings = (selector) => page.locator(selector).evaluate((element) => getComputedStyle(element, '::before').content);
+  assert.equal(await rings('.wall'), '""');
+  assert.equal(await rings('.calendar'), 'none');
   await page.context().close();
 });

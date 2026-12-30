@@ -179,7 +179,7 @@ const sheetOf = (month) => {
 };
 const sheets = MONTHS.map((_, month) => sheetOf(month));
 const pages = document.createElement('div');
-pages.className = 'calendar__pages';
+pages.className = 'wall__pages';
 pages.append(sheets[11]);
 $('[data-calendar]').append(pages);
 const yearBox = $('[data-year]');
