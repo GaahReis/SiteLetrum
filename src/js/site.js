@@ -210,6 +210,13 @@ const turnYear = async () => {
   write(yearHours, Math.round((state.minutes * 365) / 60));
   yearBox.setAttribute('aria-busy', 'false');
 };
+// The year also passes by itself, once, when the calendar arrives on the screen.
+const arrival = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  arrival.disconnect();
+  if (!turning) turnYear();
+}, { threshold: 0.6 });
+arrival.observe(pages);
 
 // The menu shows where the reader is.
 const places = $$('.menu li a[href^="#"]').map((link) => [link, $(link.hash)]).filter(([link]) => !['#estante', '#baixar'].includes(link.hash));
@@ -461,7 +468,7 @@ if (instagram) new IntersectionObserver(([entry]) => {
 
 // The scroll engine: one passive listener, one frame, and work only for the scenes near the screen.
 const steps = $$('.step').map((step) => ({
-  step, text: $('.step__text', step), stage: $('.step__stage', step), pair: $('.pair', step),
+  step, text: $('.step__text', step), stage: $('.step__stage', step), pair: $('.pair', step), calendar: $('.calendar', step),
   story: step.closest('.story'), draw: scenes[step.dataset.step], timed: $$('[data-at], [data-until]', step), progress: -1,
 }));
 const wide = matchMedia('(min-width: 900px) and (min-height: 560px)');
@@ -519,7 +526,9 @@ const update = () => {
       if (!best || distance < best.distance) nearest.set(item.story, { item, distance });
     }
     if (!redraw && (box.top > height * 1.5 || box.bottom < -height * 0.5) && item.progress >= 0) continue;
-    const progress = sticky ? clamp((height * 0.62 - box.top) / (height * 0.6)) : clamp((height * (item.pair ? 0.7 : 0.8) - box.top) / (height * 0.5));
+    // On a narrow screen the days are filled while the calendar itself crosses the window.
+    const top = !sticky && item.calendar ? item.calendar.getBoundingClientRect().top : box.top;
+    const progress = sticky ? clamp((height * 0.62 - box.top) / (height * 0.6)) : clamp((height * (item.pair ? 0.7 : 0.8) - top) / (height * 0.5));
     if (redraw) item.progress = -1;
     drawStep(item, calm.matches ? 1 : progress);
     if (progress > 0.9 && box.top < height && box.bottom > 0) {

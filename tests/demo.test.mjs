@@ -498,3 +498,22 @@ test('as argolas ficam só no calendário de parede', async () => {
   assert.equal(await rings('.calendar'), 'none');
   await page.context().close();
 });
+
+test('o ano passa sozinho uma vez, quando o calendário chega à tela', async () => {
+  const page = await open('preview');
+  await page.locator('.wall').evaluate((wall) => wall.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.locator('[data-year][aria-busy=true]').waitFor();
+  await page.locator('[data-year][aria-busy=false]').waitFor({ timeout: 15000 });
+  assert.equal(await page.locator('.sheet__month').textContent(), 'Dezembro');
+  await page.context().close();
+});
+
+test('no celular, os dias da sequência se preenchem com o calendário na tela', async () => {
+  const page = await open('preview', { width: 390, height: 844 });
+  const filled = () => page.locator('.calendar [data-day]:not(.is-off)').count();
+  await scrollTo(page, '[data-step=streak] .calendar', 0.75);
+  assert.ok((await filled()) <= 2);
+  await scrollTo(page, '[data-step=streak] .calendar', 0.28);
+  assert.equal(await filled(), await page.locator('.calendar [data-day]').count());
+  await page.context().close();
+});

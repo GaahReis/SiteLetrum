@@ -65,7 +65,7 @@ Junto da avaliação, com a pergunta do app: "Como foi a leitura?". Doze opçõe
 ### Demonstração
 
 - **Um estado só:** livro, minutos, modo, meta do ano, som, frase anotada, comentário, marcador, nota, reações e fundo do story valem na página inteira, inclusive ao voltar. "Experimentar novamente" recomeça.
-- **Ano de leitura:** um calendário com todos os dias marcados. Ao escolher os minutos, as páginas viram de janeiro a dezembro e as horas se somam. O total é minutos por dia vezes 365, arredondado em horas ("cerca de 122 horas" com 20 minutos). O texto diz "pode chegar a".
+- **Ano de leitura:** um calendário com todos os dias marcados. Ao escolher os minutos, as páginas viram de janeiro a dezembro e as horas se somam. Isso também acontece sozinho, uma vez, quando o calendário chega à tela. O total é minutos por dia vezes 365, arredondado em horas ("cerca de 122 horas" com 20 minutos). O texto diz "pode chegar a".
 - **Sons:** os seis do app. Só tocam depois do toque em "Ouvir", e a página carrega o arquivo nesse momento.
 - **Ler junto:** a pessoa lê até o capítulo 8, Thata já passou dele. O comentário fica fechado até "Terminei o capítulo 8".
 - **Anotações pessoais** nunca aparecem no telefone da Thata nem na imagem de compartilhar.
