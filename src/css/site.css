@@ -14,13 +14,15 @@
 
 /* Colors of the site (docs/design.md). */
 :root {
-  --paper: #dfd4f6;
+  /* The only two grounds of the sections: a book page and the purple of the app */
+  --paper: #f8f0ed;
+  --purple: #3d2c66;
+
   --screen: #f5f1fc;
   --soft: #e6ddf8;
   --mist: #d3c6f1;
   --lilac: #d8cbf6;
   --night: #2a2140;
-  --deep: #38236b;
   --ink: #26222e;
   --ink-soft: #4a4456;
   --violet: #5a35b5;
@@ -96,7 +98,6 @@ h2 + p { margin-top: 1.25rem; color: var(--ink-soft); }
   border-radius: 6px;
 }
 
-.section--night :focus-visible { outline-color: #fff; }
 main:focus { outline: none; }
 
 .sprite { position: absolute; width: 0; height: 0; }
@@ -120,11 +121,6 @@ main:focus { outline: none; }
 }
 
 .section { padding-block: var(--section); }
-.section--soft { background: var(--soft); }
-.section--lilac { background: var(--lilac); }
-.section--night { background: var(--night); color: #f6f2ff; }
-.section--night h2 + p { color: #d2c8ea; }
-.section--lilac h2 + p, .section--lilac h3 + p { color: #423a55; }
 
 .icon {
   width: 1.5rem;
@@ -234,7 +230,7 @@ html:not(.js) .js-only { display: none; }
 
 
 /* Header, on the same color as the opening */
-.site-header { position: relative; z-index: 5; background: var(--lilac); }
+.site-header { position: relative; z-index: 5; background: var(--paper); }
 
 .site-header__row {
   display: flex;
@@ -389,7 +385,7 @@ html:not(.js) .js-only { display: none; }
 
 
 /* Opening: the shelf. A chosen book turns and shows its cover; it follows the whole page. */
-.hero { overflow-x: clip; background: var(--lilac); }
+.hero { overflow-x: clip; }
 .hero__top { display: grid; gap: 1.5rem; padding-top: clamp(1.75rem, 5svh, 3.5rem); }
 .lead { max-width: 30rem; color: #423a55; font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; margin-top: 1.5rem; }
@@ -416,7 +412,7 @@ html:not(.js) .js-only { display: none; }
 .book__face { left: 100%; width: calc(var(--bh) * 2 / 3); border-radius: 0 0.25rem 0.25rem 0; transform: rotateY(90deg); transform-origin: 0 50%; }
 .spine :checked + .book { transform: translateX(-100%) rotateY(-90deg); }
 .spine:not(:has(:checked)):hover .book { transform: translateY(-3%); }
-.js .spine:has(:checked)::after { content: ''; position: absolute; z-index: 1; top: 100%; left: 50%; width: 1.5rem; height: 0.75rem; margin-left: -0.75rem; background: var(--lilac); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.js .spine:has(:checked)::after { content: ''; position: absolute; z-index: 1; top: 100%; left: 50%; width: 1.5rem; height: 0.75rem; margin-left: -0.75rem; background: var(--paper); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .spine :focus-visible + .book { outline: 3px solid var(--ink); outline-offset: 2px; }
 .spine:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 .spine :focus-visible + .book { outline: 0; }
@@ -449,7 +445,6 @@ html:not(.js) .hero__pick { display: none; }
 }
 
 /* Time: the number the visitor chooses, and the calendar it fills */
-.time { background: var(--mist); }
 .time__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
 .time .time__value { margin: 1.5rem 0 0 -0.06em; color: var(--ink); } .time__value { margin-top: 1.5rem; font: 500 2rem / 1 var(--serif); }
 .time__value b { font: 540 clamp(6rem, 4rem + 9vw, 12rem) / 0.95 var(--serif); letter-spacing: -0.05em; font-variant-numeric: lining-nums tabular-nums; }
@@ -494,35 +489,22 @@ html:not(.js) .hero__pick { display: none; }
 .story h2 + p, .story h3 + p { margin-top: 1.25rem; color: var(--ink-soft); }
 .step__text > p + p { margin-top: 0.75rem; color: var(--ink-soft); }
 .step__text > .pills, .step__text > .rating, .step__text > .reactions { margin-top: 1.75rem; }
-.story--mist { background: var(--mist); }
-.story--paper { background: var(--paper); }
-.story--deep { background: var(--deep); color: #f6f2ff; }
-:is(.is-night, .story--deep) :is(h2 + p, h3 + p, .step__text > p) { color: #dcd3f2; }
-:is(.is-night, .story--deep) :focus-visible { outline-color: #fff; }
-:is(.is-night, .story--deep) .pill > span { background: transparent; box-shadow: inset 0 0 0 1px #b9add8; color: #f6f2ff; }
-:is(.is-night, .story--deep) .pill:hover > span { background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 2px #fff; color: #fff; }
-:is(.is-night, .story--deep) .pill :checked + span { background: var(--lilac); box-shadow: none; color: var(--ink); }
-:is(.is-night, .story--deep) .pill :focus-visible + span { outline-color: #fff; }
-:is(.is-night, .story--deep) .store { background: #fff; color: var(--night); }
-:is(.is-night, .story--deep) .store:not(:disabled):hover { background: var(--violet-tint); }
-:is(.is-night, .story--deep) .store:not(:disabled):active { background: #d3c5f3; }
+.story--deep { background: var(--purple); color: #f6f2ff; }
+:is(.is-night, .story--deep, .closing) :is(h2 + p, h3 + p, .step__text > p) { color: #dcd3f2; }
+:is(.is-night, .story--deep, .closing) :focus-visible { outline-color: #fff; }
+:is(.is-night, .story--deep, .closing) .pill > span { background: transparent; box-shadow: inset 0 0 0 1px #b9add8; color: #f6f2ff; }
+:is(.is-night, .story--deep, .closing) .pill:hover > span { background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 2px #fff; color: #fff; }
+:is(.is-night, .story--deep, .closing) .pill :checked + span { background: var(--lilac); box-shadow: none; color: var(--ink); }
+:is(.is-night, .story--deep, .closing) .pill :focus-visible + span { outline-color: #fff; }
+:is(.is-night, .story--deep, .closing) .store { background: #fff; color: var(--night); }
+:is(.is-night, .story--deep, .closing) .store:not(:disabled):hover { background: var(--violet-tint); }
+:is(.is-night, .story--deep, .closing) .store:not(:disabled):active { background: #d3c5f3; }
 
 /* One background for the whole journey: the light changes, and no edge separates the scenes. */
-.js .journey { background: var(--mist); }
+.js .journey { background: var(--paper); }
 .js .journey .story { background: none; }
 .journey.is-night { color: #f6f2ff; }
-.js .journey[data-light='night'] { background: var(--room, var(--night)); }
-.js .journey[data-light='dusk'] { background: #241c3d; }
-.js .journey[data-light='deep'] { background: var(--deep); }
-.js .journey[data-light='open'] { background: #5b36b8; }
-.js .journey[data-light='open'] :is(h3 + p) { color: #f1ebff; }
-.js .journey[data-light='paper'] { background: var(--paper); }
-.journey[data-room='fireplace'] { --room: #3b2130; }
-.journey[data-room='rain'] { --room: #22284a; }
-.journey[data-room='nature'] { --room: #1d3440; }
-.journey[data-room='lofi'] { --room: #37235c; }
-.journey[data-room='jazz'] { --room: #40203f; }
-.journey[data-room='piano'] { --room: #292a33; }
+.js .journey.is-night { background: var(--purple); }
 
 .step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .step + .step { margin-top: clamp(4.5rem, 14vw, 7rem); }
@@ -676,7 +658,7 @@ html:not(.js) .phrases input { display: none; }
 .note-form textarea { display: block; width: 100%; margin-top: 0.5rem; padding: 0.625rem 0.75rem; border: 0; border-radius: 0.75rem; background: #fff; color: var(--ink); font: 400 1rem / 1.4 var(--sans); resize: none; }
 .note-form textarea::placeholder { color: var(--ink-soft); opacity: 1; }
 .markers legend { font-weight: 550; }
-.is-night .markers :checked + .marker { box-shadow: 0 0 0 3px var(--room, var(--night)), 0 0 0 5px #fff; }
+.is-night .markers :checked + .marker { box-shadow: 0 0 0 3px var(--purple), 0 0 0 5px #fff; }
 .is-night .markers :focus-visible + .marker { outline-color: #fff; }
 .marked--pink { --mark: #f9d3e2; --marker: #e5609b; }
 .marked--lilac { --mark: #dccffb; --marker: #8e66ee; }
@@ -848,10 +830,11 @@ html:not(.js) .phrases input { display: none; }
 .reading-line { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--violet); transform: scaleX(var(--read, 0)); transform-origin: left; }
 
 /* Closing: everyone reading on the same shelf */
-.closing { overflow: hidden; border-bottom: 0.75rem solid var(--ink); background: var(--lilac); }
+.closing { overflow: hidden; border-bottom: 0.75rem solid #171226; background: var(--purple); color: #f6f2ff; }
 .closing__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: var(--section); }
 .closing h2 { font-size: clamp(2.375rem, 1.5rem + 2.6vw, 4rem); line-height: 1.04; }
-.closing p { color: #423a55; }
+.closing p { color: #dcd3f2; }
+.closing .text-link { color: #fff; }
 .closing .text-link { margin-top: 0.75rem; }
 .gang { display: flex; align-items: flex-end; justify-content: space-between; gap: 1%; }
 .gang .cover { border-radius: 0.25rem 0.25rem 0 0; }
@@ -931,7 +914,7 @@ html:not(.js) .phrases input { display: none; }
 .medal { flex: none; width: 4.25em; height: auto; }
 
 /* Achievements: the art of the app, one at a time, over a shelf with all six */
-.trophies { overflow-x: clip; background: var(--night); color: #f6f2ff; }
+.trophies { overflow-x: clip; background: var(--purple); color: #f6f2ff; }
 .trophies__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: var(--section); }
 .trophies h2 + p, .trophies p { color: #dcd3f2; }
 .trophies p b { color: #fff; font-weight: 650; }
@@ -975,7 +958,6 @@ html:not(.js) .phrases input { display: none; }
 
 .trophies :focus-visible { outline-color: #fff; }
 .phone:not(.phone--night, .phone--story) { background: var(--screen); }
-.section--soft { background: var(--mist); }
 
 /* See-through, because the tight lines of a title overlap: a solid colour would cover the line above. */
 ::selection { background: rgb(103 65 196 / 0.28); color: inherit; }
@@ -1006,11 +988,10 @@ textarea { caret-color: var(--violet); }
 .faq__contact { margin-top: 2rem; }
 /* Two stacks, so opening a question moves only its own column */
 @media (min-width: 900px) { .faq__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; } }
-.contact-page { background: var(--lilac); }
 .contact { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 6vw, 5rem); }
 .contact h1 { font: 560 var(--text-h1) / 1.08 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
 .contact__intro img { display: none; width: 13rem; height: auto; margin-top: 3rem; }
-.contact__form { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 1.5rem; background: var(--screen); }
+.contact__form { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 1.5rem; background: #fff; }
 .contact__form label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
 .contact__form :is(input, textarea) { display: block; width: 100%; min-height: 3.25rem; margin-bottom: 1.5rem; padding: 0.75rem 1rem; border: 1px solid var(--line-strong); border-radius: 0.75rem; background: #fff; color: var(--ink); font: 400 1.0625rem / 1.5 var(--sans); }
 .contact__form textarea { resize: vertical; }

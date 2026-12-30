@@ -268,7 +268,7 @@ test('a luz acompanha a história, nos dois sentidos da rolagem', async () => {
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     const page = await open('preview', { width, height });
     const light = () => page.locator('[data-journey]').getAttribute('data-light');
-    const scenes = [['goal', 'mist'], ['timer', 'night'], ['duo-pace', 'deep'], ['duo-reveal', 'open'], ['review', 'paper']];
+    const scenes = [['goal', 'paper'], ['timer', 'purple'], ['duo-pace', 'purple'], ['duo-reveal', 'purple'], ['review', 'paper']];
     for (const [scene, expected] of [...scenes, ...scenes.toReversed()]) {
       await scrollTo(page, `[data-step=${scene}] .step__text`);
       assert.equal(await light(), expected, `${width}px, ${scene}`);
@@ -437,13 +437,20 @@ test('conquistas: sem JavaScript, as seis aparecem com o critério', async () =>
   await page.context().close();
 });
 
-test('nenhum fundo de seção é branco ou quase branco', async () => {
+test('as seções usam só dois fundos: página de livro e roxo do app', async () => {
   const page = await open('preview', { width: 1440 });
-  const colors = await page.locator('body, header, section, .journey, footer').evaluateAll((all) => all.map((el) => getComputedStyle(el).backgroundColor));
-  for (const color of colors) {
-    const [r, g, b, a = 1] = color.match(/[\d.]+/g).map(Number);
-    assert.ok(a === 0 || Math.min(r, g, b) <= 225, color);
+  const grounds = new Set();
+  const collect = async () => {
+    const colors = await page.locator('body, header, section, .journey, footer').evaluateAll((all) => all.map((el) => getComputedStyle(el).backgroundColor));
+    for (const color of colors) if (color !== 'rgba(0, 0, 0, 0)') grounds.add(color);
+  };
+  await collect();
+  for (const scene of ['timer', 'done', 'duo-pace', 'duo-reveal', 'review']) {
+    await scrollTo(page, `[data-step=${scene}] .step__text`, 0.4);
+    await page.waitForTimeout(400);
+    await collect();
   }
+  assert.deepEqual([...grounds].sort(), ['rgb(248, 240, 237)', 'rgb(61, 44, 102)']);
   await page.context().close();
 });
 

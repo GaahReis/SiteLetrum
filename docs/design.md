@@ -1,27 +1,27 @@
 # Design
 
-> **Resumo:** o livro escolhido na estante e o mesmo telefone seguem a pessoa pela página, e a luz do fundo muda com a história. O lilás é a cor da marca no site. Ícones, fontes e mascotes são os do app.
+> **Resumo:** o livro escolhido na estante e o mesmo telefone seguem a pessoa pela página, e o fundo alterna entre duas cores: página de livro e roxo do app. Ícones, fontes e mascotes são os do app.
 
 ```mermaid
 flowchart LR
-  A["Lilás<br/>estante"] --> B["Lilás claro<br/>tempo e meta"] --> C["Noite<br/>sessão"] --> D["Roxo profundo<br/>Ler junto"] --> E["Violeta<br/>comentário abre"] --> F["Lilás claro<br/>avaliação"] --> H["Noite<br/>conquistas"] --> I["Lilás claro<br/>Biblioteca"] --> G["Lilás<br/>fechamento"]
+  A["Página<br/>estante, tempo e meta"] --> B["Roxo<br/>sessão e Ler junto"] --> C["Página<br/>avaliação e story"] --> D["Roxo<br/>conquistas"] --> E["Página<br/>Biblioteca e dúvidas"] --> F["Roxo<br/>fechamento"]
 ```
 
 ## Cores
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--paper`, `--soft` | `#DFD4F6`, `#E6DDF8` | Fundo claro da página e cartões. Branco puro não é fundo de seção |
-| `--screen` | `#F5F1FC` | Tela do telefone |
-| `--lilac` | `#D8CBF6` | Abertura e fechamento |
-| `--mist` | `#D3C6F1` | Tempo, meta, modos e dúvidas |
-| `--night`, `--deep` | `#2A2140`, `#38236B` | Sessão e Ler junto. A sala muda de tom com o som escolhido |
+| `--paper` | `#F8F0ED` | Página de livro: fundo claro das seções, do cabeçalho, do rodapé e do Fale conosco |
+| `--purple` | `#3D2C66` | Roxo do app: sessão, Ler junto, conquistas e fechamento |
+| `--screen`, `--soft` | `#F5F1FC`, `#E6DDF8` | Tela do telefone e cartões dentro dela |
+| `--lilac`, `--mist` | `#D8CBF6`, `#D3C6F1` | Opção ativa no roxo e cartões do telefone |
+| `--night` | `#2A2140` | Botões de loja |
 | `--ink`, `--ink-soft` | `#26222E`, `#4A4456` | Texto e texto de apoio |
 | `--violet`, `--violet-deep` | `#5A35B5`, `#4D2BA3` | Botões, progresso, links e foco |
 | `--violet-tint` | `#E4DBF8` | Trilho, descanso e botão secundário |
 | `--line-strong` | `#736B85` | Contorno de controles |
 
-Texto branco no botão tem mais de 4,5:1. Os três fundos do story repetem os do app: Creme, Noite e Areia. Sem gradiente, brilho ou sombra colorida. Cor nova precisa de medição de contraste e de aprovação.
+Uma seção só usa `--paper` ou `--purple` como fundo. Texto branco no botão tem mais de 4,5:1. Os três fundos do story repetem os do app: Creme, Noite e Areia. Sem gradiente, brilho ou sombra colorida. Cor nova precisa de medição de contraste e de aprovação.
 
 ## Tipografia
 
