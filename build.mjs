@@ -35,7 +35,7 @@ const soonButton = (name) =>
   `<button class="store" type="button" data-soon="${name}"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span><small>Em breve na</small> ${name}</span></button>`;
 
 // Search engines read the app and the questions from here. No price, rating or download count.
-const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl }) => {
+const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl, instagramUrl }) => {
   const plain = (value) => value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const description = /<meta name="description" content="([^"]+)"/.exec(html)?.[1];
   const site = { '@type': 'WebSite', name: 'Letrum', description, inLanguage: 'pt-BR', url: siteUrl };
@@ -49,6 +49,7 @@ const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl }) =>
     inLanguage: 'pt-BR',
     ...(siteUrl && { url: siteUrl }),
     ...(shareImage && { image: shareImage }),
+    ...(instagramUrl && { sameAs: [instagramUrl] }),
     ...((storeUrl || appStoreUrl) && { installUrl: storeUrl || appStoreUrl }),
   };
   const questions = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(
@@ -67,7 +68,7 @@ export function render(template, config) {
   if (appStoreUrl && !isAppStoreUrl(appStoreUrl)) {
     throw new Error('appStoreUrl precisa ser a ficha pública da App Store.');
   }
-  for (const key of ['betaUrl', 'privacyUrl', 'termsUrl', 'siteUrl', 'shareImage']) {
+  for (const key of ['betaUrl', 'instagramUrl', 'privacyUrl', 'termsUrl', 'siteUrl', 'shareImage']) {
     if (config[key] && !config[key].startsWith('https://')) {
       throw new Error(`${key} precisa começar com https://`);
     }
@@ -90,6 +91,7 @@ export function render(template, config) {
     store: Boolean(storeUrl || appStoreUrl || config.betaUrl),
     nostore: !(storeUrl || appStoreUrl || config.betaUrl),
     support: Boolean(supportUrl),
+    instagram: Boolean(config.instagramUrl),
     privacy: Boolean(config.privacyUrl),
     terms: Boolean(config.termsUrl),
     site: Boolean(siteUrl),
