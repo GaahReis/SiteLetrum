@@ -1,0 +1,4 @@
+# Perfil "medio" do Codex. Fica em ~/.codex/medio.config.toml
+# Use: codex exec --profile medio "tarefa"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
