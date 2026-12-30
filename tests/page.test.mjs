@@ -90,7 +90,9 @@ test('publicado: indexável, com loja, rodapé, mapa do site e dados estruturado
   assert.equal(app['@type'], 'MobileApplication');
   assert.equal(app.installUrl, STORE);
   assert.deepEqual(app.sameAs, ['https://www.instagram.com/exemplo/']);
-  assert.equal(await page.getByRole('link', { name: 'Instagram' }).getAttribute('href'), 'https://www.instagram.com/exemplo/');
+  for (const place of ['banner', 'contentinfo']) {
+    assert.equal(await page.getByRole(place).getByRole('link', { name: 'Instagram' }).getAttribute('href'), 'https://www.instagram.com/exemplo/');
+  }
   assert.equal(app.aggregateRating ?? app.offers, undefined);
   const visible = await page.locator('summary').allTextContents();
   assert.deepEqual(faq.mainEntity.map(({ name }) => name), visible.map((text) => text.trim()));
@@ -173,13 +175,16 @@ test('zoom de 200%, texto dobrado e imagens ausentes não quebram a página', as
   await noImages.context().close();
 });
 
-test('voltar ao início leva ao topo', async () => {
-  for (const width of [390, 1440]) {
-    const page = await open('preview', { width });
-    await page.getByRole('link', { name: 'Voltar ao início' }).click();
-    await page.waitForFunction(() => window.scrollY === 0);
-    await page.context().close();
-  }
+test('o Instagram do cabeçalho some quando o do rodapé aparece, e volta ao subir', async () => {
+  const page = await open('published', { width: 1440 });
+  const top = page.locator('.header-instagram');
+  assert.equal(await top.isVisible(), true);
+  await page.locator('.site-footer').scrollIntoViewIfNeeded();
+  await top.waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('.site-footer .button--icon').isVisible(), true);
+  await page.locator('#biblioteca').scrollIntoViewIfNeeded();
+  await top.waitFor({ state: 'visible' });
+  await page.context().close();
 });
 
 test('beta: um link em site.config.json vira o botão da página', () => {

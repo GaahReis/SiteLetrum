@@ -850,13 +850,15 @@ html:not(.js) .phrases input { display: none; }
 .site-footer li a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--violet-deep); font-size: 1rem; text-underline-offset: 0.3em; }
 .site-footer li a:hover, .site-footer li a:active { color: var(--ink); }
 .site-footer li .button, .site-footer li .button:is(:hover, :active) { color: #fff; font-weight: 600; }
-.site-footer li .button--icon { justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; }
+.button--icon { flex: none; justify-content: center; width: 2.75rem; min-height: 2.75rem; height: 2.75rem; padding: 0; }
+@media (max-width: 1023px) { .menu { order: 1; width: 100%; } }
+.header-instagram.is-hidden { visibility: hidden; opacity: 0; }
 .button--icon .icon { width: 1.5rem; height: 1.5rem; }
 .site-footer ul { align-items: center; margin-block: 0.5rem; }
 
 /* Motion follows the scroll or a choice. With reduced motion, every step shows its final state. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .header-store { transition: opacity 180ms ease-out; }
+  .js .header-store, .header-instagram { transition: opacity 180ms ease-out; }
   .button, .menu-button, .pill > span, .menu a { transition: background-color var(--press), transform var(--press); }
   .phrases label span { transition: background-color 200ms ease-out; }
   .journey, .journey :is(h2, h3, p, legend) { transition: background-color 320ms ease-out; }
@@ -890,8 +892,6 @@ html:not(.js) .phrases input { display: none; }
   .button, .menu-button, .store { border: 1px solid ButtonText; }
   .phrases :checked + span, .markers :checked + .marker, .spine:has(:checked) { outline: 2px solid Highlight; }
 }
-
-.site-footer__note { color: var(--ink-soft); font-size: 0.9375rem; }
 
 /* Reactions line up in columns, so twelve options read as one set. */
 .story .reactions div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col, 9.5rem)), 1fr)); }
