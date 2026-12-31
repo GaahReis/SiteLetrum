@@ -187,6 +187,32 @@ test('o Instagram do cabeçalho some quando o do rodapé aparece, e volta ao sub
   await page.context().close();
 });
 
+test('ofertas: Telegram e Amazon levam ao endereço certo, e o link de afiliado se identifica', async () => {
+  for (const width of [1440, 390]) {
+    const page = await open('published', { width });
+    const { amazonUrl, telegramUrl } = states.published;
+    const footer = page.getByRole('contentinfo');
+    assert.equal(await footer.getByRole('link', { name: 'Grupo de ofertas no Telegram' }).getAttribute('href'), telegramUrl);
+    assert.equal(await page.locator('main').getByRole('link', { name: 'Entre para o grupo de ofertas' }).getAttribute('href'), telegramUrl);
+    const shop = page.locator('a[href*="amazon"]');
+    assert.equal(await shop.count(), 3);
+    for (const link of await shop.all()) {
+      assert.equal(await link.getAttribute('href'), amazonUrl);
+      assert.equal(await link.getAttribute('rel'), 'sponsored');
+      assert.match(await link.evaluate((el) => el.getAttribute('aria-label') ?? el.textContent), /link de afiliado/i);
+    }
+    assert.equal(await page.getByText('Como Associado Amazon, podemos receber comissão pela sua compra, sem custo extra para você.').isVisible(), true);
+    const icons = await footer.locator('.button--icon').evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().top)));
+    assert.equal(icons.length, 4);
+    assert.equal(new Set(icons).size, 1);
+    assert.equal(await overflow(page), 0);
+    await page.goto(new URL('contato.html', page.url()).href);
+    assert.equal(await page.getByRole('link', { name: 'Entre para o grupo de ofertas' }).getAttribute('href'), telegramUrl);
+    assert.deepEqual(page.problems, []);
+    await page.context().close();
+  }
+});
+
 test('contato: a mensagem chega pronta ao e-mail, sem o site guardar nada', async () => {
   const page = await open('published', { width: 390 });
   await page.getByRole('contentinfo').getByRole('link', { name: 'Fale conosco' }).click();
@@ -230,6 +256,7 @@ test('configuração: recusa loja inválida e indexação incompleta', () => {
   assert.throws(() => render('', { indexable: true }));
   assert.throws(() => render('', { storeUrl: STORE, siteUrl: 'https://example.com/', indexable: true }));
   assert.throws(() => render('', { privacyUrl: '#' }));
+  assert.throws(() => render('', { amazonUrl: 'https://www.amazon.com.br' }));
 });
 
 test('estilos, script e imagens levam a versão no endereço, para o navegador não misturar publicações', async () => {

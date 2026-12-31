@@ -60,7 +60,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Foco:** contorno de 3 px com afastamento de 3 px, visível nos dois fundos.
 - **Dúvidas:** `details` e `summary` independentes, em duas colunas a partir de 900 px. Abrir uma pergunta move só a coluna dela.
 - **Menu estreito:** botão "Menu" com estado expandido. Fecha ao escolher um link. Esc fecha e devolve o foco ao botão.
-- **Ícones:** só os desenhos próprios do Letrum. As exceções são os símbolos da Google Play, da Apple e do Instagram, nos botões que levam a cada um. Seguem o desenho atual de cada marca, sem mudar formas nem cores (origem: gilbarbara/logos e Simple Icons, CC0).
+- **Ícones:** só os desenhos próprios do Letrum. As exceções são os símbolos da Google Play, da Apple, do Instagram, do Telegram e da Amazon, nos botões que levam a cada um. Seguem o desenho atual de cada marca, sem mudar formas nem cores (origem: gilbarbara/logos e Simple Icons, CC0).
 - **Telefone:** composição, sem legenda, com sombra neutra. A tela é sempre clara, também sobre o roxo, para se destacar do fundo. Só o cartão do comentário aberto passa da borda.
 - **Lombada:** opção nativa do grupo "Qual livro você quer começar?". A escolhida gira e mostra a capa.
 - **Meta do dia:** mostrador com 60 traços, um por minuto.

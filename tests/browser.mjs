@@ -19,6 +19,8 @@ export const states = {
     storeUrl: STORE,
     appStoreUrl: APP_STORE,
     instagramUrl: 'https://www.instagram.com/exemplo/',
+    amazonUrl: 'https://www.amazon.com.br?&linkCode=ll2&tag=exemplo-20',
+    telegramUrl: 'https://t.me/+exemplo',
     contactEmail: 'contato@example.com',
     supportUrl: 'mailto:suporte@example.com',
     privacyUrl: 'https://example.com/privacidade',
