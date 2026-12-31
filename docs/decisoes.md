@@ -72,7 +72,7 @@
 | S-64 | A Biblioteca fica sem os botões das lojas, que continuam nas outras partes | 30/12/2026 |
 | S-65 | Na Biblioteca, clicar em um livro abre um painel como o do app, com status e formato de leitura. Ao salvar, o livro vai para o filtro do novo status. Nada fica guardado | 30/12/2026 |
 | S-66 | "Um estudo em vermelho" sai da Biblioteca por ainda usar a capa antiga. Só entram livros com capa ilustrada. "Lendo" passa a mostrar Moby Dick | 30/12/2026 |
-| S-67 | O site leva ao grupo de ofertas no Telegram e à Amazon, com ícones no rodapé e links com texto em outras partes. O link da Amazon é de afiliado e sempre diz isso, com o aviso "Como Associado Amazon, podemos receber comissão pela sua compra, sem custo extra para você.". São só links: nada dos dois carrega na página | 30/12/2026 |
+| S-67 | O site leva ao grupo de ofertas no Telegram e à Amazon, com ícones no rodapé e links com texto em outras partes. O link da Amazon é de afiliado e sempre diz isso, com o aviso "Este é um link de afiliado: podemos receber uma comissão pela sua compra, sem custo extra para você.". São só links: nada dos dois carrega na página | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 
