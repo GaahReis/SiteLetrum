@@ -175,9 +175,9 @@ test('zoom de 200%, texto dobrado e imagens ausentes não quebram a página', as
   await noImages.context().close();
 });
 
-test('o Instagram do cabeçalho some quando o do rodapé aparece, e volta ao subir', async () => {
+test('os ícones do cabeçalho somem quando os do rodapé aparecem, e voltam ao subir', async () => {
   const page = await open('published', { width: 1440 });
-  const top = page.locator('.header-instagram');
+  const top = page.locator('.header-social');
   assert.equal(await top.isVisible(), true);
   await page.locator('.site-footer').scrollIntoViewIfNeeded();
   await top.waitFor({ state: 'hidden' });
@@ -192,6 +192,10 @@ test('ofertas: Telegram e Amazon levam ao endereço certo, e o link de afiliado 
     const page = await open('published', { width });
     const { amazonUrl, telegramUrl } = states.published;
     const footer = page.getByRole('contentinfo');
+    const tops = await page.getByRole('banner').locator('.brand, .button--icon').evaluateAll((all) => all.map((el) => { const box = el.getBoundingClientRect(); return Math.round(box.top + box.height / 2); }));
+    assert.equal(tops.length, 4);
+    assert.ok(Math.max(...tops) - Math.min(...tops) < 3, `ícones do cabeçalho em ${width}: ${tops}`);
+    assert.equal(await page.getByRole('banner').getByRole('link', { name: 'Grupo de ofertas no Telegram' }).getAttribute('href'), telegramUrl);
     assert.equal(await footer.getByRole('link', { name: 'Grupo de ofertas no Telegram' }).getAttribute('href'), telegramUrl);
     assert.equal(await page.locator('main').getByRole('link', { name: 'Entre para o grupo de ofertas' }).getAttribute('href'), telegramUrl);
     const shop = page.locator('a[href*="amazon"]');
