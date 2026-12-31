@@ -100,9 +100,17 @@
         </ul>
       </nav>
       <a class="button button--small header-store" href="#baixar">Baixar o app</a>
-      <!-- if:instagram -->
-      <a class="button button--icon header-instagram" href="{{instagramUrl}}" rel="me" aria-label="Instagram do Letrum"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-      <!-- endif:instagram -->
+      <div class="header-social">
+        <!-- if:instagram -->
+        <a class="button button--icon" href="{{instagramUrl}}" rel="me" aria-label="Instagram do Letrum"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <!-- endif:instagram -->
+        <!-- if:telegram -->
+        <a class="button button--icon" href="{{telegramUrl}}" aria-label="Grupo de ofertas no Telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></a>
+        <!-- endif:telegram -->
+        <!-- if:amazon -->
+        <a class="button button--icon" href="{{amazonUrl}}" rel="sponsored" aria-label="Amazon, link de afiliado"><svg class="icon" aria-hidden="true"><use href="#i-amazon"/></svg></a>
+        <!-- endif:amazon -->
+      </div>
     </div>
     <div class="reading-line" aria-hidden="true"></div>
     <div class="stops js-only" aria-hidden="true">
@@ -665,11 +673,7 @@
           <form method="dialog">
             <div class="sheet-book__card">
               <img class="cover" src="images/cover-frankenstein.webp" width="560" height="840" alt="" loading="lazy" data-sheet-cover>
-              <div><h3 id="livro-titulo" data-sheet-title>Frankenstein</h3><p data-sheet-author>Mary Shelley</p><p data-sheet-pages>240 páginas</p>
-              <!-- if:amazon -->
-              <a class="sheet-book__shop" href="{{amazonUrl}}" rel="sponsored"><svg class="icon" aria-hidden="true"><use href="#i-amazon"/></svg><span>Procurar na Amazon <small>Link de afiliado</small></span></a>
-              <!-- endif:amazon -->
-              </div>
+              <div><h3 id="livro-titulo" data-sheet-title>Frankenstein</h3><p data-sheet-author>Mary Shelley</p><p data-sheet-pages>240 páginas</p></div>
             </div>
             <fieldset class="statuses">
               <legend>Status da leitura</legend>

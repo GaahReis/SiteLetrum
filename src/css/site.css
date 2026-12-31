@@ -877,13 +877,16 @@ html:not(.js) .phrases input { display: none; }
 .site-footer li .button, .site-footer li .button:is(:hover, :active) { color: #fff; font-weight: 600; }
 .button--icon { flex: none; justify-content: center; width: 2.75rem; min-height: 2.75rem; height: 2.75rem; padding: 0; }
 @media (max-width: 1023px) { .menu { order: 1; width: 100%; } }
-.header-instagram.is-hidden { visibility: hidden; opacity: 0; }
+.header-social { display: flex; gap: 0.5rem; }
+.header-social.is-hidden { visibility: hidden; opacity: 0; }
+@media (min-width: 1024px) and (max-width: 1199px) { .site-header__row { column-gap: 0.5rem; } }
+@media (min-width: 1024px) and (max-width: 1099px) { .site-header .menu a { padding-inline: 0.25rem; } }
 .button--icon .icon { width: 1.5rem; height: 1.5rem; }
 .site-footer ul { align-items: center; margin-block: 0.5rem; }
 
 /* Motion follows the scroll or a choice. With reduced motion, every step shows its final state. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .header-store, .header-instagram { transition: opacity 180ms ease-out; }
+  .js .header-store, .header-social { transition: opacity 180ms ease-out; }
   .button, .menu-button, .pill > span, .menu a { transition: background-color var(--press), transform var(--press); }
   .phrases label span { transition: background-color 200ms ease-out; }
   .journey, .journey :is(h2, h3, p, legend) { transition: background-color 320ms ease-out; }
@@ -1078,9 +1081,7 @@ textarea { caret-color: var(--violet); }
 .status:has(:focus-visible), .format:has(:focus-visible) { outline: 3px solid var(--violet-deep); outline-offset: -5px; }
 @media (max-width: 599px) {
   .sheet-book { width: 100%; max-height: calc(100dvh - 1.5rem); margin: auto 0 0; border-radius: 1.5rem 1.5rem 0 0; }
-  .sheet-book form { gap: 0.75rem; padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)); }
-  .sheet-book__card p, .sheet-book__shop { margin-top: 0; }
-  .sheet-book .status { min-height: 2.75rem; }
+  .sheet-book form { gap: 1rem; padding: 1.25rem 1rem max(1.25rem, env(safe-area-inset-bottom)); }
 }
 @media (min-width: 768px) {
   .sheet-book form { grid-template-columns: 15rem minmax(0, 1fr); gap: 1.25rem 2rem; padding: 2rem; }
@@ -1107,8 +1108,6 @@ textarea { caret-color: var(--violet); }
 .offer:hover { box-shadow: inset 0 0 0 2px var(--violet); color: var(--violet-deep); }
 .offer:active { transform: scale(0.97); }
 .contact__intro .offer { margin-top: 1.5rem; }
-.sheet-book__shop { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; margin-top: 0.25rem; color: var(--violet-deep); font-weight: 600; line-height: 1.25; text-underline-offset: 0.25em; }
-.sheet-book__shop small { display: block; color: var(--ink-soft); font-size: 0.8125rem; font-weight: 500; }
 @media (max-width: 599px) {
   .offer { width: 100%; }
 }
@@ -1118,4 +1117,18 @@ textarea { caret-color: var(--violet); }
 @media (min-width: 1360px) {
   /* Wide enough for the notice to stay in one line under the two buttons. */
   .offers__row { grid-template-columns: minmax(0, 1fr) 49rem; }
+}
+/* On a phone, the logo, the menu and the three icons share one line. */
+@media (max-width: 479px) {
+  .site-header__row { column-gap: 0.5rem; }
+  .site-header .brand__logo { width: 5.5rem; height: auto; }
+  .header-social { gap: 0.25rem; }
+  .menu-button { padding-inline: 0.875rem; }
+  .menu-button .icon { display: none; }
+}
+@media (max-width: 359px) {
+  .site-header__row { column-gap: 0.25rem; }
+  .site-header .brand__logo { width: 5rem; }
+  .menu-button { padding-inline: 0.75rem; }
+  .header-social .button--icon { width: 2.5rem; min-height: 2.5rem; height: 2.5rem; }
 }
