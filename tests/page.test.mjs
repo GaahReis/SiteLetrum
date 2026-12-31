@@ -51,6 +51,8 @@ test('prévia: noindex, botões de download sem link, nenhum desabilitado', asyn
   assert.equal(await page.locator('main button.store').count(), 10);
   await page.locator('#baixar').getByRole('button', { name: 'Em breve na App Store' }).click();
   assert.equal(await page.locator('#baixar .soon').textContent(), 'O Letrum ainda não está na App Store. Chega em breve.');
+  await page.locator('#baixar').getByRole('button', { name: 'Em breve no Google Play' }).click();
+  assert.equal(await page.locator('#baixar .soon').textContent(), 'O Letrum ainda não está no Google Play. Chega em breve.');
   assert.equal((await page.locator('.soon').allTextContents()).filter(Boolean).length, 1);
   assert.equal(await page.locator('button:disabled').count(), 0);
   assert.equal(await page.locator('a.store').count(), 0);

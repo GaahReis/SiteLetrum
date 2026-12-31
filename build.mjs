@@ -17,10 +17,11 @@ const isAppStoreUrl = (value) =>
   /^https:\/\/apps\.apple\.com\/(?:[\w-]+\/)*id\d+/.test(value);
 
 const STORE_ICONS = { 'Google Play': 'i-google-play', 'App Store': 'i-app-store' };
+const IN_STORE = { 'Google Play': 'no', 'App Store': 'na' };
 
 // The links come from site.config.json. Before them, each store has a button that answers "em breve".
 const storeLink = (name, url) =>
-  `<a class="store" href="${escapeHtml(url)}"><svg class="icon" aria-hidden="true"><use href="#${STORE_ICONS[name]}"/></svg><span><small>Baixar na</small> ${name}</span></a>`;
+  `<a class="store" href="${escapeHtml(url)}"><svg class="icon" aria-hidden="true"><use href="#${STORE_ICONS[name]}"/></svg><span><small>Baixar ${IN_STORE[name]}</small> ${name}</span></a>`;
 
 // The same features the page shows, for search and answer engines.
 const FEATURES = [
@@ -34,7 +35,7 @@ const FEATURES = [
 ];
 
 const soonButton = (name) =>
-  `<button class="store" type="button" data-soon="${name}"><svg class="icon" aria-hidden="true"><use href="#${STORE_ICONS[name]}"/></svg><span><small>Em breve na</small> ${name}</span></button>`;
+  `<button class="store" type="button" data-soon="${name}"><svg class="icon" aria-hidden="true"><use href="#${STORE_ICONS[name]}"/></svg><span><small>Em breve ${IN_STORE[name]}</small> ${name}</span></button>`;
 
 // Search engines read the app and the questions from here. No price, rating or download count.
 const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl, instagramUrl }) => {
@@ -65,7 +66,7 @@ const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl, inst
 export function render(template, config) {
   const { storeUrl = '', appStoreUrl = '', siteUrl = '', shareImage = '', supportUrl = '', contactEmail = '' } = config;
   if (storeUrl && !isStoreUrl(storeUrl)) {
-    throw new Error('storeUrl precisa ser a ficha pública da Google Play.');
+    throw new Error('storeUrl precisa ser a ficha pública do Google Play.');
   }
   if (appStoreUrl && !isAppStoreUrl(appStoreUrl)) {
     throw new Error('appStoreUrl precisa ser a ficha pública da App Store.');
