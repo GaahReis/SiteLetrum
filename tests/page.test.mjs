@@ -201,7 +201,7 @@ test('ofertas: Telegram e Amazon levam ao endereço certo, e o link de afiliado 
       assert.equal(await link.getAttribute('rel'), 'sponsored');
       assert.match(await link.evaluate((el) => el.getAttribute('aria-label') ?? el.textContent), /link de (afiliado|associado)/i);
     }
-    assert.equal(await page.getByText('Este é um link de afiliado: podemos receber uma comissão pela sua compra, sem custo extra para você.').isVisible(), true);
+    assert.equal(await page.getByText('Estes são links de afiliado: podemos receber uma comissão pelas suas compras, sem custo extra para você.').isVisible(), true);
     const icons = await footer.locator('.button--icon').evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().top)));
     assert.equal(icons.length, 4);
     assert.equal(new Set(icons).size, 1);
