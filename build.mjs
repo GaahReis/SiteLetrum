@@ -70,10 +70,14 @@ export function render(template, config) {
   if (appStoreUrl && !isAppStoreUrl(appStoreUrl)) {
     throw new Error('appStoreUrl precisa ser a ficha pública da App Store.');
   }
-  for (const key of ['betaUrl', 'instagramUrl', 'privacyUrl', 'termsUrl', 'siteUrl', 'shareImage']) {
+  for (const key of ['betaUrl', 'instagramUrl', 'amazonUrl', 'telegramUrl', 'privacyUrl', 'termsUrl', 'siteUrl', 'shareImage']) {
     if (config[key] && !config[key].startsWith('https://')) {
       throw new Error(`${key} precisa começar com https://`);
     }
+  }
+  // Without the tag the visit is not counted, and the page would still say it is an affiliate link.
+  if (config.amazonUrl && !new URL(config.amazonUrl).searchParams.get('tag')) {
+    throw new Error('amazonUrl precisa ter o código de afiliado (tag=).');
   }
   if (supportUrl && !/^(https:\/\/|mailto:)/.test(supportUrl)) {
     throw new Error('supportUrl precisa começar com https:// ou mailto:');
@@ -98,6 +102,9 @@ export function render(template, config) {
     support: Boolean(supportUrl),
     contact: Boolean(contactEmail),
     instagram: Boolean(config.instagramUrl),
+    amazon: Boolean(config.amazonUrl),
+    telegram: Boolean(config.telegramUrl),
+    offers: Boolean(config.amazonUrl || config.telegramUrl),
     privacy: Boolean(config.privacyUrl),
     terms: Boolean(config.termsUrl),
     site: Boolean(siteUrl),
@@ -115,12 +122,12 @@ export function render(template, config) {
   const soon = [soonButton('Google Play'), soonButton('App Store'), '<p class="soon" role="status"></p>'];
   const stores = `<div class="stores">${(links.length ? links : soon).join('')}</div>`;
 
-  const html = template
-    .replaceAll('<!-- stores -->', stores)
-    .replace(/[ \t]*<!-- if:(\w+) -->\n([\s\S]*?)[ \t]*<!-- endif:\1 -->\n/g, (_, flag, body) => {
-      if (!(flag in flags)) throw new Error(`Condição desconhecida: ${flag}`);
-      return flags[flag] ? body : '';
-    })
+  // A condition can hold another one.
+  const choose = (text) => text.replace(/[ \t]*<!-- if:(\w+) -->\n([\s\S]*?)[ \t]*<!-- endif:\1 -->\n/g, (_, flag, body) => {
+    if (!(flag in flags)) throw new Error(`Condição desconhecida: ${flag}`);
+    return flags[flag] ? choose(body) : '';
+  });
+  const html = choose(template.replaceAll('<!-- stores -->', stores))
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (!values[key]) throw new Error(`Valor ausente na configuração: ${key}`);
       return escapeHtml(values[key]);
