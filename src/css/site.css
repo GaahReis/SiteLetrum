@@ -1100,9 +1100,7 @@ textarea { caret-color: var(--violet); }
 .offers { padding-top: 0; }
 .offers__row { display: grid; gap: 1.25rem; }
 .offers__links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.offers__links > * { align-self: start; }
-.offers__shop { flex: 1 1 18rem; }
-.offers p { margin-top: 0.625rem; color: var(--ink-soft); font-size: var(--text-small); }
+.offers p { flex-basis: 100%; max-width: none; color: var(--ink-soft); font-size: var(--text-small); }
 .offer { display: inline-flex; align-items: center; gap: 0.875rem; min-height: 3.75rem; padding: 0.5rem 1.5rem 0.5rem 1.125rem; border-radius: 1.125rem; background: #fff; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); font: 600 1.0625rem / 1.2 var(--sans); text-decoration: none; }
 .offer .icon { width: 1.75rem; height: 1.75rem; color: var(--violet); }
 .offer small { display: block; margin-bottom: 0.125rem; color: var(--ink-soft); font-size: 0.8125rem; font-weight: 500; }
@@ -1114,6 +1112,10 @@ textarea { caret-color: var(--violet); }
 @media (max-width: 599px) {
   .offer { width: 100%; }
 }
-@media (min-width: 900px) {
-  .offers__row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 0.75rem clamp(2rem, 5vw, 5rem); }
+@media (min-width: 1200px) {
+  .offers__row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(2rem, 4vw, 5rem); }
+}
+@media (min-width: 1360px) {
+  /* Wide enough for the notice to stay in one line under the two buttons. */
+  .offers__row { grid-template-columns: minmax(0, 1fr) 49rem; }
 }
