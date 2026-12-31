@@ -82,7 +82,7 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 
 - **O que é o Letrum?** O Letrum é um aplicativo de leitura em português, para Android e iPhone. Você organiza sua estante, controla o progresso, cronometra a leitura, define metas e mantém um diário com anotações e citações.
 - **Como criar o hábito de leitura?** Comece com pouco tempo e um livro que você queira abrir. Cinco minutos já contam, e o Letrum guarda onde você parou para o dia seguinte.
-- **Como ler o mesmo livro com um amigo, sem spoiler?** Com o Ler junto, cada pessoa marca o capítulo que terminou. Um comentário só abre para quem já chegou naquele capítulo.
+- **Como ler o mesmo livro com um amigo, sem spoiler?** Com o Ler junto, cada pessoa marca o capítulo que terminou. Um comentário só abre para quem já chegou àquele capítulo.
 - **Dá para trazer meus livros do Goodreads?** Sim. Exporte sua biblioteca no Goodreads e abra o arquivo no Letrum. O status, as datas, as estrelas e as resenhas vêm junto.
 - **Funciona sem internet?** Sim. Sessões, anotações e progresso ficam guardados no celular. Para buscar livros novos e ler junto, você precisa de conexão.
 - **Já posso baixar o Letrum?** Ainda não. O aplicativo chega em breve para Android e iPhone. Sai sozinha quando houver link de loja ou do beta.
@@ -118,9 +118,9 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 |---|---|
 | Abertura | Só os botões das lojas e, junto da estante, Começar a ler |
 | Final | Experimentar novamente |
-| Disponibilidade | Em breve na Google Play e Em breve na App Store. Ao tocar: O Letrum ainda não está na Google Play. Chega em breve. |
+| Disponibilidade | Em breve no Google Play e Em breve na App Store. Ao tocar: O Letrum ainda não está no Google Play. Chega em breve. |
 
-Quando `site.config.json` recebe `betaUrl`, `storeUrl` ou `appStoreUrl`, os botões "Em breve" viram "Participar do beta", "Baixar na Google Play" ou "Baixar na App Store". A URL da loja só vale se abrir a ficha pública. Sem lista de espera, formulário, contagem regressiva nem data.
+Quando `site.config.json` recebe `betaUrl`, `storeUrl` ou `appStoreUrl`, os botões "Em breve" viram "Participar do beta", "Baixar no Google Play" ou "Baixar na App Store". A URL da loja só vale se abrir a ficha pública. Sem lista de espera, formulário, contagem regressiva nem data.
 
 ## Voz
 

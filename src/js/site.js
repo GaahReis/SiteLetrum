@@ -418,7 +418,7 @@ document.addEventListener('click', ({ target }) => {
   if (!soon) return;
   const name = soon.dataset.soon;
   for (const note of $$('.soon')) note.textContent = '';
-  $('.soon', soon.parentElement).textContent = `O Letrum ainda não está na ${name}. Chega em breve.`;
+  $('.soon', soon.parentElement).textContent = `O Letrum ainda não está ${name === 'Google Play' ? 'no' : 'na'} ${name}. Chega em breve.`;
   emit('store_interest', { store: name === 'Google Play' ? 'google_play' : 'app_store' });
 });
 
