@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leitura conjunta sem spoiler: leia em dupla no Letrum</title>
+  <meta name="description" content="Leia o mesmo livro com um amigo, cada um no seu ritmo. No Letrum, o comentário de um capítulo só abre para quem já terminou aquele capítulo.">
+  <!-- if:noindex -->
+  <meta name="robots" content="noindex">
+  <!-- endif:noindex -->
+  <!-- if:index -->
+  <meta name="robots" content="max-image-preview:large">
+  <!-- endif:index -->
+  <meta name="theme-color" content="#F8F0ED">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Letrum">
+  <meta property="og:title" content="Leitura conjunta sem spoiler: leia em dupla no Letrum">
+  <meta property="og:description" content="Leia o mesmo livro com um amigo, cada um no seu ritmo. No Letrum, o comentário de um capítulo só abre para quem já terminou aquele capítulo.">
+  <!-- if:site -->
+  <link rel="canonical" href="{{siteUrl}}ler-junto.html">
+  <meta property="og:url" content="{{siteUrl}}ler-junto.html">
+  <!-- endif:site -->
+  <!-- if:share -->
+  <meta property="og:image" content="{{shareImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Letrum. Toda história começa com uma página. Uma capivara lendo ao lado de cinco clássicos ilustrados.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- endif:share -->
+  <link rel="icon" href="images/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <!-- structured-data -->
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/menu.js" defer></script>
+  <script src="js/stores.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none"/></symbol>
+    <symbol id="i-hidden" viewBox="0 0 24 24"><path d="M11 6.05A9.75 9.75 0 0 1 21 12A9.75 9.75 0 0 1 19.47 14.52M13 17.95A9.75 9.75 0 0 1 3 12A9.75 9.75 0 0 1 4.53 9.48" fill="none"/><path d="M3 3l18 18" fill="none"/></symbol>
+    <symbol id="i-letter" viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="18" height="13.5" rx="2.5"/><path d="M3.8 7.2 12 13.2l8.2-6"/></symbol>
+    <symbol id="i-google-play" viewBox="0 0 256 283"><path stroke="none" fill="#ea4335" d="M119.553 134.916L1.06 259.061a32.14 32.14 0 0 0 47.062 19.071l133.327-75.934z"/><path stroke="none" fill="#fbbc04" d="M239.37 113.814L181.715 80.79l-64.898 56.95l65.162 64.28l57.216-32.67a31.345 31.345 0 0 0 0-55.537z"/><path stroke="none" fill="#4285f4" d="M1.06 23.487A30.6 30.6 0 0 0 0 31.61v219.327a32.3 32.3 0 0 0 1.06 8.124l122.555-120.966z"/><path stroke="none" fill="#34a853" d="m120.436 141.274l61.278-60.483L48.564 4.503A32.85 32.85 0 0 0 32.051 0C17.644-.028 4.978 9.534 1.06 23.399z"/></symbol>
+    <symbol id="i-app-store" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+    <symbol id="i-amazon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.617 17.617 0 01-10.951-.577 17.88 17.88 0 01-5.43-3.35c-.1-.074-.151-.15-.151-.22 0-.047.021-.09.051-.13zm6.565-6.218c0-1.005.247-1.863.743-2.577.495-.71 1.17-1.25 2.04-1.615.796-.335 1.756-.575 2.912-.72.39-.046 1.033-.103 1.92-.174v-.37c0-.93-.105-1.558-.3-1.875-.302-.43-.78-.65-1.44-.65h-.182c-.48.046-.896.196-1.246.46-.35.27-.575.63-.675 1.096-.06.3-.206.465-.435.51l-2.52-.315c-.248-.06-.372-.18-.372-.39 0-.046.007-.09.022-.15.247-1.29.855-2.25 1.82-2.88.976-.616 2.1-.975 3.39-1.05h.54c1.65 0 2.957.434 3.888 1.29.135.15.27.3.405.48.12.165.224.314.283.45.075.134.15.33.195.57.06.254.105.42.135.51.03.104.062.3.076.615.01.313.02.493.02.553v5.28c0 .376.06.72.165 1.036.105.313.21.54.315.674l.51.674c.09.136.136.256.136.36 0 .12-.06.226-.18.314-1.2 1.05-1.86 1.62-1.963 1.71-.165.135-.375.15-.63.045a6.062 6.062 0 01-.526-.496l-.31-.347a9.391 9.391 0 01-.317-.42l-.3-.435c-.81.886-1.603 1.44-2.4 1.665-.494.15-1.093.227-1.83.227-1.11 0-2.04-.343-2.76-1.034-.72-.69-1.08-1.665-1.08-2.94l-.05-.076zm3.753-.438c0 .566.14 1.02.425 1.364.285.34.675.512 1.155.512.045 0 .106-.007.195-.02.09-.016.134-.023.166-.023.614-.16 1.08-.553 1.424-1.178.165-.28.285-.58.36-.91.09-.32.12-.59.135-.8.015-.195.015-.54.015-1.005v-.54c-.84 0-1.484.06-1.92.18-1.275.36-1.92 1.17-1.92 2.43l-.035-.02zm9.162 7.027c.03-.06.075-.11.132-.17.362-.243.714-.41 1.05-.5a8.094 8.094 0 011.612-.24c.14-.012.28 0 .41.03.65.06 1.05.168 1.172.33.063.09.099.228.099.39v.15c0 .51-.149 1.11-.424 1.8-.278.69-.664 1.248-1.156 1.68-.073.06-.14.09-.197.09-.03 0-.06 0-.09-.012-.09-.044-.107-.12-.064-.24.54-1.26.806-2.143.806-2.64 0-.15-.03-.27-.087-.344-.145-.166-.55-.257-1.224-.257-.243 0-.533.016-.87.046-.363.045-.7.09-1 .135-.09 0-.148-.014-.18-.044-.03-.03-.036-.047-.02-.077 0-.017.006-.03.02-.063v-.06z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="./"><svg class="brand__logo" viewBox="76 163 2041 438" role="img" aria-label="Letrum" fill="currentColor" fill-rule="evenodd"><path d="M76 163H183V445Q183 490 228 490H335V593H213C131 593 76 538 76 463ZM691 441H438C456 520 542 532 579 474H684C662 546 600 597 517 597C416 597 341 522 341 416C341 310 420 232 521 232C627 232 705 313 691 441ZM440 377H597C577 292 465 292 440 377ZM722 163H824V238H922V323H824V445Q824 490 869 490H919V593H855C775 593 722 540 722 463V323H693V238H722ZM942 593V399C942 279 1032 207 1165 239V340C1096 318 1052 343 1052 399V593ZM1192 238H1300V435C1300 530 1432 530 1432 435V238H1540V441C1540 653 1192 653 1192 441ZM1567 593V391C1567 245 1739 177 1842 278C1945 177 2117 245 2117 391V593H2009V391C2009 312 1897 312 1897 391V593H1787V391C1787 312 1675 312 1675 391V593Z"/></svg></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" hidden>Menu <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="./#tempo">Como funciona</a></li>
+          <li><a href="./#sessao">Sessão</a></li>
+          <li><a href="./#ler-junto">Ler junto</a></li>
+          <li><a href="./#biblioteca">Biblioteca</a></li>
+          <li><a href="./#duvidas">Dúvidas</a></li>
+          <!-- if:contact -->
+          <li><a href="contato.html">Contato</a></li>
+          <!-- endif:contact -->
+          <li class="menu__store"><a href="#baixar">Baixar o app</a></li>
+        </ul>
+      </nav>
+      <a class="button button--small header-store is-visible" href="#baixar">Baixar o app</a>
+      <div class="header-social">
+        <!-- if:instagram -->
+        <a class="button button--icon" href="{{instagramUrl}}" rel="me" aria-label="Instagram do Letrum"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        <!-- endif:instagram -->
+        <!-- if:telegram -->
+        <a class="button button--icon" href="{{telegramUrl}}" aria-label="Grupo de ofertas no Telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></a>
+        <!-- endif:telegram -->
+        <!-- if:amazon -->
+        <a class="button button--icon" href="{{amazonUrl}}" rel="sponsored" aria-label="Amazon, link de afiliado"><svg class="icon" aria-hidden="true"><use href="#i-amazon"/></svg></a>
+        <!-- endif:amazon -->
+      </div>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <section class="hero hero--road" aria-labelledby="titulo-inicio">
+      <div class="wrap hero__top">
+        <h1 id="titulo-inicio">Leitura conjunta sem spoiler</h1>
+        <div class="hero__text">
+          <p class="lead">O Letrum é um app grátis de diário de leitura, para Android e iPhone. Nele, duas pessoas leem o mesmo livro, e o comentário de um capítulo só abre para quem já terminou.</p>
+          <!-- stores -->
+        </div>
+      </div>
+      <div class="hero__board">
+        <div class="wrap hero__scene road">
+          <img class="road__book" src="images/cover-frankenstein.webp" width="560" height="840" alt="Frankenstein, de Mary Shelley" fetchpriority="high">
+          <img class="companion companion--you" src="images/companion-capybara.webp" width="238" height="289" alt="">
+          <div class="marina">
+            <p class="marina__says"><b>Thata</b> Terminei o capítulo 8. Deixei um comentário lá para você.</p>
+            <img class="companion" src="images/companion-bird.webp" width="175" height="284" alt="">
+          </div>
+        </div>
+      </div>
+      <ol class="wrap road road__chapters" aria-label="Capítulos">
+        <li><b><span>Cap. </span>5</b></li>
+        <li class="is-here"><b><span>Cap. </span>6</b> Você está aqui</li>
+        <li><b>7</b></li>
+        <li><b>8</b> <span class="road__note"><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg>1 comentário</span></li>
+      </ol>
+    </section>
+
+    <section class="scenes story--deep" id="como-funciona" aria-labelledby="titulo-passos">
+      <div class="wrap">
+        <h2 id="titulo-passos">Como funciona o Ler junto</h2>
+        <ol>
+          <li class="scene" data-step="duo-invite">
+            <div class="scene__text">
+              <h3>Um convida, o outro aceita.</h3>
+              <p>Escolha o livro e envie o convite. A outra pessoa aceita com a própria conta.</p>
+            </div>
+            <figure class="scene__stage" aria-label="Convite para ler junto">
+              <div class="pair">
+              <div class="pair__one pair__you pair__first"><p class="pair__who"><span class="pair__device">Seu celular</span><span class="pair__does"><img src="images/companion-capybara.webp" width="238" height="289" alt="" loading="lazy">Você convida</span></p><div class="phone phone--duo">
+                <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
+                <div class="app">
+<div class="book-row book-row--tall"><img class="cover" src="images/cover-frankenstein.webp" width="560" height="840" alt="" loading="lazy"><div><p class="app__small">Ler junto</p><p class="app__h">Frankenstein</p></div></div>
+                  <div class="card"><p class="app__small">Convite</p><p class="code">LETR-UM26</p><p class="app__small">Vale por 7 dias ou até ser aceito.</p></div>
+                </div>
+              </div></div>
+              <div class="pair__one pair__marina pair__second"><p class="pair__who"><span class="pair__device">Celular da Thata</span><span class="pair__does"><img src="images/companion-bird.webp" width="175" height="284" alt="" loading="lazy">Thata aceita</span></p><div class="phone phone--duo">
+                <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
+                <div class="app">
+<div class="book-row book-row--tall"><img class="cover" src="images/cover-frankenstein.webp" width="560" height="840" alt="" loading="lazy"><div><p class="app__small">Ler junto</p><p class="app__h">Frankenstein</p></div></div>
+                  <div class="card"><p>Você recebeu um convite para ler junto.</p></div>
+                  <a class="button" href="#ritmo">Aceitar e ler junto</a>
+                </div>
+              </div></div>
+              <p class="pair__end"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Agora vocês leem juntos.</p>
+              </div>
+            </figure>
+          </li>
+          <li class="scene" data-step="duo-pace">
+            <div class="scene__text" id="ritmo">
+              <h3>Comente na hora, sem dar spoiler.</h3>
+              <p>Cada um marca o capítulo que terminou. Quem está na frente comenta. Quem está atrás vê que existe um comentário, mas não o que ele diz.</p>
+            </div>
+            <figure class="scene__stage" aria-label="Comentário protegido contra spoiler">
+              <div class="pair pair--marina-first">
+              <div class="pair__one pair__you pair__second"><p class="pair__who"><span class="pair__device">Seu celular</span><span class="pair__does"><img src="images/companion-capybara.webp" width="238" height="289" alt="" loading="lazy">Você recebe só o aviso</span></p><div class="phone phone--duo">
+                <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
+                <div class="app">
+<div class="book-row book-row--small"><img class="cover" src="images/cover-frankenstein.webp" width="560" height="840" alt="" loading="lazy"><div><p class="app__small">Ler junto</p><p class="app__h">Frankenstein</p></div></div>
+                  <ul class="members"><li><b>Você</b><span>Terminou o capítulo 6</span></li><li><b>Thata</b><span>Terminou o capítulo 8</span></li></ul>
+                  <div class="card"><p class="app__small">Capítulo 8</p><p class="hidden-comment"><svg class="icon" aria-hidden="true"><use href="#i-hidden"/></svg>1 comentário no capítulo 8</p></div>
+                  <a class="button" href="#abre">Terminei o capítulo 8</a>
+                </div>
+              </div></div>
+              <div class="pair__one pair__marina pair__first"><p class="pair__who"><span class="pair__device">Celular da Thata</span><span class="pair__does"><img src="images/companion-bird.webp" width="175" height="284" alt="" loading="lazy">Thata comenta</span></p><div class="phone phone--duo">
+                <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
+                <div class="app">
+<div class="book-row book-row--small"><img class="cover" src="images/cover-frankenstein.webp" width="560" height="840" alt="" loading="lazy"><div><p class="app__small">Ler junto</p><p class="app__h">Frankenstein</p></div></div>
+                  <ul class="members"><li><b>Você</b><span>Terminou o capítulo 8</span></li><li><b>Sua dupla</b><span>Terminou o capítulo 6</span></li></ul>
+                  <div class="card card--said"><p class="app__small">Capítulo 8 · <span class="pair__device">Você</span><span class="pair__name">Thata</span> escreveu</p><p class="said">EU SABIA QUE TINHA ALGUMA COISA ERRADA COM ELE!</p></div>
+                </div>
+              </div></div>
+              </div>
+            </figure>
+          </li>
+          <li class="scene" data-step="duo-reveal">
+            <div class="scene__text" id="abre">
+              <h3>Terminou o capítulo, o comentário abre.</h3>
+              <p>Você marca o capítulo 8 e lê o que Thata escreveu. E aí vocês conversam.</p>
+            </div>
+            <figure class="scene__stage" aria-label="Comentário aberto e resposta">
+              <div class="pair">
+              <div class="pair__one pair__you pair__first"><p class="pair__who"><span class="pair__device">Seu celular</span><span class="pair__does"><img src="images/companion-capybara.webp" width="238" height="289" alt="" loading="lazy">Você lê e responde</span></p><div class="phone phone--duo">
+                <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
+                <div class="app">
+<div class="book-row book-row--small"><img class="cover" src="images/cover-frankenstein.webp" width="560" height="840" alt="" loading="lazy"><div><p class="app__small">Ler junto</p><p class="app__h">Frankenstein</p></div></div>
+                  <div class="card card--said card--out is-shown"><p class="app__small">Capítulo 8 · Thata escreveu</p><p class="said">EU SABIA QUE TINHA ALGUMA COISA ERRADA COM ELE!</p></div>
+                  <div class="card card--reply"><p class="app__small">Capítulo 8 · Você escreveu</p><p class="said">ACABEI DE LER ESSA PARTE. PRECISO CONVERSAR COM VOCÊ AGORA!</p></div>
+                </div>
+              </div></div>
+              <div class="pair__one pair__marina pair__second"><p class="pair__who"><span class="pair__device">Celular da Thata</span><span class="pair__does"><img src="images/companion-bird.webp" width="175" height="284" alt="" loading="lazy">Thata recebe</span></p><div class="phone phone--duo">
+                <div class="phone__bar" aria-hidden="true"><span>21:40</span><i></i></div>
+                <div class="app">
+<div class="book-row book-row--small"><img class="cover" src="images/cover-frankenstein.webp" width="560" height="840" alt="" loading="lazy"><div><p class="app__small">Ler junto</p><p class="app__h">Frankenstein</p></div></div>
+                  <div class="card card--said"><p class="app__small">Capítulo 8 · Você escreveu</p><p class="said">EU SABIA QUE TINHA ALGUMA COISA ERRADA COM ELE!</p></div>
+                  <div class="card card--reply"><p class="app__small">Capítulo 8 · Sua dupla escreveu</p><p class="said">ACABEI DE LER ESSA PARTE. PRECISO CONVERSAR COM VOCÊ AGORA!</p></div>
+                </div>
+              </div></div>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titulo-capitulo">
+      <div class="wrap time__grid">
+        <div>
+          <h2 id="titulo-capitulo">Por que por capítulo, e não por página?</h2>
+          <p>O número da página muda de uma edição para outra, e muda de novo no e-book. O capítulo costuma ser o mesmo. Assim, um pode ler no papel e o outro no leitor digital.</p>
+        </div>
+        <figure class="same">
+          <div class="same__shelf">
+            <img src="images/companion-capybara.webp" width="238" height="289" alt="" loading="lazy">
+            <p>Capítulo <b>8</b></p>
+            <img src="images/companion-bird.webp" width="175" height="284" alt="" loading="lazy">
+          </div>
+          <figcaption><span><b>Página 74</b> no papel</span><span><b>Página 102</b> no e-book</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--next" aria-labelledby="titulo-combinar">
+      <div class="wrap extras extras--three">
+        <h2 id="titulo-combinar">Como combinar uma leitura a dois</h2>
+        <dl>
+          <div><dt>Marquem um capítulo de chegada</dt><dd>Um por semana, com folga para quem lê mais devagar.</dd></div>
+          <div><dt>Combinem o que conta como spoiler</dt><dd>Para muita gente, "espera só chegar no capítulo 12" já é.</dd></div>
+          <div><dt>Marquem só o que terminaram</dt><dd>Marcar um capítulo antes da hora abre os comentários dele.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="duvidas" aria-labelledby="titulo-duvidas">
+      <div class="wrap faq">
+        <h2 id="titulo-duvidas">Dúvidas sobre a leitura conjunta</h2>
+        <div class="faq__columns">
+            <div class="faq__column">
+              <details>
+                <summary>Dá para fazer leitura conjunta em grupo? <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                <p>Não. O Ler junto é para duas pessoas, cada uma com a própria conta.</p>
+              </details>
+              <details>
+                <summary>Precisamos ter a mesma edição do livro? <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                <p>Não. Os comentários seguem os capítulos. Se a divisão de capítulos for diferente, combinem antes.</p>
+              </details>
+            </div>
+            <div class="faq__column">
+              <details>
+                <summary>Os livros vêm no app? <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                <p>Não. Cada pessoa lê o próprio exemplar, no papel, no leitor digital ou em áudio.</p>
+              </details>
+              <details>
+                <summary>O Ler junto funciona sem internet? <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                <p>Não. Para ler junto, vocês precisam de conexão.</p>
+              </details>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="baixar" aria-labelledby="titulo-fim">
+      <div class="wrap closing__row">
+        <div>
+          <h2 id="titulo-fim">Quem você chamaria para ler junto?</h2>
+          <p>Na demonstração, você acompanha a leitura com a Thata, do convite à conversa.</p>
+          <div class="actions">
+            <a class="button button--light" href="./#ler-junto">Experimentar o Ler junto</a>
+          </div>
+          <!-- stores -->
+        </div>
+        <div class="gang"><img class="cover gang__book" src="images/cover-frankenstein.webp" width="560" height="840" alt="" loading="lazy"><img src="images/companion-owl.webp" width="226" height="277" alt="" loading="lazy"><img src="images/companion-pigeon.webp" width="302" height="330" alt="" loading="lazy"><img src="images/companion-capybara.webp" width="238" height="289" alt="" loading="lazy"><img src="images/companion-panda.webp" width="298" height="378" alt="" loading="lazy"><img src="images/companion-bird.webp" width="175" height="284" alt="" loading="lazy"><img src="images/companion-duck.webp" width="292" height="431" alt="" loading="lazy"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__row">
+      <p class="brand"><svg class="brand__logo" viewBox="76 163 2041 438" role="img" aria-label="Letrum" fill="currentColor" fill-rule="evenodd"><path d="M76 163H183V445Q183 490 228 490H335V593H213C131 593 76 538 76 463ZM691 441H438C456 520 542 532 579 474H684C662 546 600 597 517 597C416 597 341 522 341 416C341 310 420 232 521 232C627 232 705 313 691 441ZM440 377H597C577 292 465 292 440 377ZM722 163H824V238H922V323H824V445Q824 490 869 490H919V593H855C775 593 722 540 722 463V323H693V238H722ZM942 593V399C942 279 1032 207 1165 239V340C1096 318 1052 343 1052 399V593ZM1192 238H1300V435C1300 530 1432 530 1432 435V238H1540V441C1540 653 1192 653 1192 441ZM1567 593V391C1567 245 1739 177 1842 278C1945 177 2117 245 2117 391V593H2009V391C2009 312 1897 312 1897 391V593H1787V391C1787 312 1675 312 1675 391V593Z"/></svg></p>
+      <ul>
+        <!-- if:instagram -->
+        <li><a class="button button--icon" href="{{instagramUrl}}" rel="me" aria-label="Instagram do Letrum"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+        <!-- endif:instagram -->
+        <!-- if:telegram -->
+        <li><a class="button button--icon" href="{{telegramUrl}}" aria-label="Grupo de ofertas no Telegram"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></a></li>
+        <!-- endif:telegram -->
+        <!-- if:amazon -->
+        <li><a class="button button--icon" href="{{amazonUrl}}" rel="sponsored" aria-label="Amazon, link de afiliado"><svg class="icon" aria-hidden="true"><use href="#i-amazon"/></svg></a></li>
+        <!-- endif:amazon -->
+        <!-- if:contact -->
+        <li><a class="button button--icon" href="contato.html" aria-label="Fale conosco"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg></a></li>
+        <!-- endif:contact -->
+        <li><a href="ler-junto.html" aria-current="page">Leitura conjunta</a></li>
+        <!-- if:support -->
+        <li><a href="{{supportUrl}}">{{supportLabel}}</a></li>
+        <!-- endif:support -->
+        <!-- if:privacy -->
+        <li><a href="{{privacyUrl}}">Privacidade</a></li>
+        <!-- endif:privacy -->
+        <!-- if:terms -->
+        <li><a href="{{termsUrl}}">Termos de uso</a></li>
+        <!-- endif:terms -->
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

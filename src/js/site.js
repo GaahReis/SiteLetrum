@@ -416,10 +416,7 @@ document.addEventListener('click', ({ target }) => {
   if (store) emit('store_click', { store: store.textContent.includes('Google') ? 'google_play' : 'app_store' });
   const soon = target.closest('[data-soon]');
   if (!soon) return;
-  const name = soon.dataset.soon;
-  for (const note of $$('.soon')) note.textContent = '';
-  $('.soon', soon.parentElement).textContent = `O Letrum ainda não está ${name === 'Google Play' ? 'no' : 'na'} ${name}. Chega em breve.`;
-  emit('store_interest', { store: name === 'Google Play' ? 'google_play' : 'app_store' });
+  emit('store_interest', { store: soon.dataset.soon === 'Google Play' ? 'google_play' : 'app_store' });
 });
 
 // Library: a filter shows the books with that status.
