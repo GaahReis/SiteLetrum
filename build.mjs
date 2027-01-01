@@ -211,7 +211,7 @@ export async function build(configFile = resolve(root, 'site.config.json'), out 
   const config = JSON.parse(await readFile(configFile, 'utf8'));
   const version = await versionOf(src);
   // The contact page exists only with an address to receive the messages.
-  const pages = ['index.html', ...(config.contactEmail ? ['contato.html'] : [])];
+  const pages = ['index.html', 'ler-junto.html', ...(config.contactEmail ? ['contato.html'] : [])];
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   await cp(src, out, { recursive: true, filter: (path) => !/\.(html|txt)$/.test(path) });

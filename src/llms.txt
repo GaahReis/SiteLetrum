@@ -11,6 +11,7 @@ O Letrum não é leitor de e-books e não fornece livros. Funciona com livro de 
 ## Páginas
 
 - [Início]({{siteUrl}}): o que o app faz e dúvidas frequentes
+- [Leitura conjunta sem spoiler]({{siteUrl}}ler-junto.html): como duas pessoas leem o mesmo livro, com comentários por capítulo
 <!-- if:contact -->
 - [Contato]({{siteUrl}}contato.html): dúvidas, sugestões e problemas
 <!-- endif:contact -->

@@ -49,6 +49,10 @@ A ordem é a da leitura: ler junto vem antes de terminar e avaliar o livro.
 | Dúvidas | `#duvidas` | Dúvidas frequentes |
 | Fechamento | `#baixar` | Com quem você leria este livro? |
 
+### Página Ler junto
+
+`ler-junto.html` responde a quem busca "leitura conjunta" e explica o recurso sem depender da demonstração. Usa as peças da página principal, paradas: a estante com os capítulos embaixo, três cenas com os dois telefones (convite, comentário e revelação), por que os comentários seguem o capítulo, como combinar uma leitura a dois, quatro dúvidas e o fechamento com a turma. Os números de página são da composição, não de uma edição real. Não escreva "o único app sem spoiler": outros apps têm algo parecido.
+
 ### Modos de leitura
 
 - **Tempo:** Escolha quantos minutos quer ler e acompanhe quanto falta.

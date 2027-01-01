@@ -107,6 +107,73 @@ test('publicado: indexável, com loja, rodapé, mapa do site e dados estruturado
   await page.context().close();
 });
 
+test('Ler junto: página própria, com título, descrição, dados estruturados e caminho de volta', async () => {
+  const page = await open('published');
+  const link = page.locator('#ler-junto').getByRole('link', { name: 'Como funciona a leitura conjunta sem spoiler' });
+  await link.scrollIntoViewIfNeeded();
+  const colors = await link.evaluate((el) => [el, el.previousElementSibling].map((item) => getComputedStyle(item).color));
+  assert.equal(colors[0], colors[1]);
+  await link.click();
+  await page.getByRole('heading', { level: 1, name: 'Leitura conjunta sem spoiler' }).waitFor();
+  const title = await page.title();
+  const description = await page.locator('meta[name=description]').getAttribute('content');
+  assert.ok(title.length <= 60, `${title.length}`);
+  assert.ok(description.length >= 110 && description.length <= 160, `${description.length}`);
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://example.com/ler-junto.html');
+  assert.equal(await page.locator('main a.store').count(), 4);
+  const [self, crumbs, faq] = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+  assert.equal(self['@type'], 'WebPage');
+  assert.equal(self.about['@id'], 'https://example.com/#app');
+  assert.deepEqual(crumbs.itemListElement.map(({ item }) => item), ['https://example.com/', 'https://example.com/ler-junto.html']);
+  assert.deepEqual(faq.mainEntity.map(({ name }) => name), (await page.locator('summary').allTextContents()).map((text) => text.trim()));
+  const file = async (name) => (await page.request.get(new URL(name, page.url()).href)).text();
+  assert.match(await file('sitemap.xml'), /<loc>https:\/\/example\.com\/ler-junto\.html<\/loc>/);
+  const summary = await file('llms.txt');
+  assert.doesNotMatch(summary, /\{\{|<!--|ainda não foi lançado/);
+  for (const [, url] of summary.matchAll(/\((https:[^)]+)\)/g)) {
+    assert.equal((await page.request.get(new URL(url.replace('https://example.com/', './'), page.url()).href)).status(), 200, url);
+  }
+  await page.getByRole('link', { name: 'Experimentar o Ler junto' }).click();
+  await page.waitForURL(/\/#ler-junto$/);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
+test('Ler junto: antes do lançamento, os botões das lojas respondem e as cenas aparecem inteiras', async () => {
+  const page = await open('preview');
+  await page.goto(new URL('ler-junto.html', page.url()).href);
+  for (const place of ['.hero', '#baixar']) {
+    await page.locator(place).getByRole('button', { name: 'Em breve na App Store' }).click();
+    assert.equal(await page.locator(`${place} .soon`).textContent(), 'O Letrum ainda não está na App Store. Chega em breve.');
+  }
+  assert.equal(await page.locator('.soon:not(:empty)').count(), 1);
+  assert.equal(await page.locator('.scene .phone:visible').count(), 6);
+  await page.getByRole('link', { name: 'Terminei o capítulo 8' }).click();
+  assert.match(page.url(), /#abre$/);
+  assert.deepEqual(page.problems, []);
+  await page.context().close();
+});
+
+test('Ler junto: sem rolagem lateral, sem violação no axe e com alvos de 44 px, nos dois estados', async () => {
+  for (const state of Object.keys(states)) {
+    const page = await open(state, { reducedMotion: 'reduce' });
+    await page.goto(new URL('ler-junto.html', page.url()).href);
+    for (const [width, height] of SIZES) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+      assert.equal(await overflow(page), 0, `${state} em ${width}`);
+      assert.deepEqual(await axe(page), [], `${state} em ${width}`);
+    }
+    await page.setViewportSize({ width: 360, height: 740 });
+    const small = await page.$$eval('main a, main button, summary, footer a', (items) =>
+      items.map((item) => [item.textContent.trim(), item.getBoundingClientRect().height]).filter(([, height]) => height > 0 && height < 44),
+    );
+    assert.deepEqual(small, []);
+    assert.deepEqual(page.problems, []);
+    await page.context().close();
+  }
+});
+
 test('a loja no cabeçalho só aparece depois da abertura, sem saltos', async () => {
   const page = await open('preview');
   const store = page.locator('.header-store');

@@ -75,7 +75,9 @@
 | S-67 | O site leva ao grupo de ofertas no Telegram e à Amazon, com ícones no topo e no rodapé e links com texto depois das dúvidas. O convite para o Telegram também está no Fale conosco. O link da Amazon é de afiliado e sempre diz isso, com o aviso "Estes são links de afiliado: podemos receber uma comissão pelas suas compras, sem custo extra para você.". São só links: nada dos dois carrega na página | 30/12/2026 |
 | S-68 | O app é totalmente grátis, sem recursos pagos. O preço entra nas dúvidas e nos dados estruturados | 31/12/2026 |
 | S-69 | Os textos dizem "diário de leitura" e "leitura conjunta", os termos que as pessoas usam na busca. A frase da abertura passa a dizer o que é o Letrum. Muda a frase da S-56, e o título da abertura continua | 31/12/2026 |
+| S-70 | O Ler junto ganha uma página própria (`ler-junto.html`), ligada à demonstração e ao rodapé | 31/12/2026 |
 | S-71 | O site publica um `llms.txt`, a pedido, mesmo sem uso confirmado pelos buscadores | 31/12/2026 |
+| S-72 | A página do Ler junto segue o estilo da principal, com as mesmas peças, em vez de uma composição própria | 31/12/2026 |
 
 ## Proposto, à espera de aprovação
 
