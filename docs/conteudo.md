@@ -33,21 +33,25 @@ A ordem é a da leitura: ler junto vem antes de terminar e avaliar o livro.
 |---|---|---|
 | Abertura | `#inicio`, `#estante` | Toda história começa com uma página. |
 | Tempo | `#tempo` | Quanto tempo você tem hoje? |
-| Meta | `#rotina` | Use esse tempo como meta do dia. |
+| Meta | `#rotina` | Use esse tempo como meta de leitura do dia. |
 | Sequência | sem âncora | Todo leitor merece um descanso. |
 | Modos | sem âncora | Leia do jeito que couber no seu dia. |
-| Cronômetro e sons | `#sessao` | Abra o livro. O Letrum marca o tempo. |
+| Cronômetro e sons | `#sessao` | Abra o livro. O cronômetro marca a leitura. |
 | Dicionário e tradutor | sem âncora | Apareceu uma palavra estranha? Procure ali mesmo. |
 | Anotação | sem âncora | Guarde a frase que fez você parar. |
 | Fim da sessão | sem âncora | 20 minutos depois, veja quanto você avançou. |
-| Ler junto | `#ler-junto` | O mesmo livro, dois ritmos. · Já quis comentar uma cena sem dar spoiler? · Capítulo 8. Agora você pode ler. |
+| Ler junto | `#ler-junto` | Leitura conjunta, cada um no seu ritmo. · Já quis comentar uma cena sem dar spoiler? · Capítulo 8. Agora você pode ler. |
 | Avaliação | `#memoria` | Um dia, chega a última página. E aí, o que achou? |
 | Compartilhar | sem âncora | Quem ia gostar desse livro? |
 | Conquistas | `#conquistas` | Suas leituras viram conquistas. |
 | Biblioteca | `#biblioteca` | Organize o que você já leu e o que ainda quer ler. |
-| Outros recursos | sem âncora | O que mais você pode fazer |
+| Outros recursos | sem âncora | O que mais o Letrum faz |
 | Dúvidas | `#duvidas` | Dúvidas frequentes |
 | Fechamento | `#baixar` | Com quem você leria este livro? |
+
+### Página Ler junto
+
+`ler-junto.html` responde a quem busca "leitura conjunta" e explica o recurso sem depender da demonstração. Usa as peças da página principal, paradas: a estante com os capítulos embaixo, três cenas com os dois telefones (convite, comentário e revelação), por que os comentários seguem o capítulo, como combinar uma leitura a dois, quatro dúvidas e o fechamento com a turma. Os números de página são da composição, não de uma edição real. Não escreva "o único app sem spoiler": outros apps têm algo parecido.
 
 ### Modos de leitura
 
@@ -75,19 +79,20 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 
 ### Dúvidas
 
-- **Os livros vêm no app?** Não. Você lê seus próprios livros e usa o Letrum para acompanhar a leitura.
+- **O Letrum é um leitor de e-books?** Não. Os livros não vêm no app: você lê os seus, no papel, no leitor digital ou em áudio, e usa o Letrum para acompanhar a leitura.
 - **Funciona com livro de papel, e-book e audiolivro?** Sim. Marque onde parou pela página, pela porcentagem ou pelo minuto.
 - **Preciso usar o cronômetro?** Não. Você pode só atualizar a página em que parou.
 - **Posso ler mais de um livro ao mesmo tempo?** Sim. O Letrum guarda onde você parou em cada um.
 
-- **O que é o Letrum?** O Letrum é um aplicativo de leitura em português, para Android e iPhone. Você organiza sua estante, controla o progresso, cronometra a leitura, define metas e mantém um diário com anotações e citações.
+- **O que é o Letrum?** O Letrum é um app de diário de leitura em português, para Android e iPhone. Você organiza sua estante, cronometra a leitura, define metas, guarda citações e lê junto com um amigo, sem spoiler.
 - **Como criar o hábito de leitura?** Comece com pouco tempo e um livro que você queira abrir. Cinco minutos já contam, e o Letrum guarda onde você parou para o dia seguinte.
-- **Como ler o mesmo livro com um amigo, sem spoiler?** Com o Ler junto, cada pessoa marca o capítulo que terminou. Um comentário só abre para quem já chegou naquele capítulo.
+- **Como ler o mesmo livro com um amigo, sem spoiler?** Com o Ler junto, cada pessoa marca o capítulo que terminou. Um comentário só abre para quem já chegou àquele capítulo.
 - **Dá para trazer meus livros do Goodreads?** Sim. Exporte sua biblioteca no Goodreads e abra o arquivo no Letrum. O status, as datas, as estrelas e as resenhas vêm junto.
 - **Funciona sem internet?** Sim. Sessões, anotações e progresso ficam guardados no celular. Para buscar livros novos e ler junto, você precisa de conexão.
+- **O Letrum é grátis?** Sim. O Letrum é totalmente grátis para baixar e usar, sem recursos pagos.
 - **Já posso baixar o Letrum?** Ainda não. O aplicativo chega em breve para Android e iPhone. Sai sozinha quando houver link de loja ou do beta.
 
-"Quanto custa?" e "Quem pode ver minhas anotações?" só entram com o texto confirmado pelo dono.
+"Quem pode ver minhas anotações?" só entra com o texto confirmado pelo dono.
 
 ## Fidelidade ao app
 
@@ -118,9 +123,9 @@ Sem JavaScript, as cenas aparecem completas, em sequência, e os controles somem
 |---|---|
 | Abertura | Só os botões das lojas e, junto da estante, Começar a ler |
 | Final | Experimentar novamente |
-| Disponibilidade | Em breve na Google Play e Em breve na App Store. Ao tocar: O Letrum ainda não está na Google Play. Chega em breve. |
+| Disponibilidade | Em breve no Google Play e Em breve na App Store. Ao tocar: O Letrum ainda não está no Google Play. Chega em breve. |
 
-Quando `site.config.json` recebe `betaUrl`, `storeUrl` ou `appStoreUrl`, os botões "Em breve" viram "Participar do beta", "Baixar na Google Play" ou "Baixar na App Store". A URL da loja só vale se abrir a ficha pública. Sem lista de espera, formulário, contagem regressiva nem data.
+Quando `site.config.json` recebe `betaUrl`, `storeUrl` ou `appStoreUrl`, os botões "Em breve" viram "Participar do beta", "Baixar no Google Play" ou "Baixar na App Store". A URL da loja só vale se abrir a ficha pública. Sem lista de espera, formulário, contagem regressiva nem data.
 
 ## Voz
 

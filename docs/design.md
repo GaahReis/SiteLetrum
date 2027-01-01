@@ -44,6 +44,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Largura útil:** até 1280 px. Margens de 16 px (até 359 px), 20 px, 32 px (a partir de 768 px) e 48 px (a partir de 1024 px).
 - **Telas largas** (900 por 560 px ou mais): o texto rola, e o telefone fica parado e troca de tela. No Ler junto, dois telefones ficam lado a lado a partir de 1100 px.
 - **Telas estreitas:** texto, controle e telefone em sequência. No Ler junto, abaixo de 700 px, saem as molduras de telefone: a parte de cada pessoa fica uma embaixo da outra, como em uma conversa, com a legenda de quem fez o quê.
+- **Página de um assunto** (`ler-junto.html`): as mesmas peças, paradas. A estante vira a linha dos capítulos, e cada mascote fica sobre o que já terminou; cada cena mostra os próprios telefones, sem depender da rolagem.
 - **O comentário da Thata** é o envelope na linha de leitura do cabeçalho. Fica na posição exata em que o comentário abre.
 - **Um elemento domina cada cena.** O controle fica junto do resultado que ele muda.
 - **Entre seções:** 72 a 136 px.
@@ -60,7 +61,7 @@ Use `rem` e `clamp()`, sem travar o zoom. Parágrafos têm até 60 caracteres po
 - **Foco:** contorno de 3 px com afastamento de 3 px, visível nos dois fundos.
 - **Dúvidas:** `details` e `summary` independentes, em duas colunas a partir de 900 px. Abrir uma pergunta move só a coluna dela.
 - **Menu estreito:** botão "Menu" com estado expandido. Fecha ao escolher um link. Esc fecha e devolve o foco ao botão.
-- **Ícones:** só os desenhos próprios do Letrum. As exceções são os símbolos da Google Play, da Apple, do Instagram, do Telegram e da Amazon, nos botões que levam a cada um. Seguem o desenho atual de cada marca, sem mudar formas nem cores (origem: gilbarbara/logos e Simple Icons, CC0).
+- **Ícones:** só os desenhos próprios do Letrum. As exceções são os símbolos do Google Play, da Apple, do Instagram, do Telegram e da Amazon, nos botões que levam a cada um. Seguem o desenho atual de cada marca, sem mudar formas nem cores (origem: gilbarbara/logos e Simple Icons, CC0).
 - **Telefone:** composição, sem legenda, com sombra neutra. A tela é sempre clara, também sobre o roxo, para se destacar do fundo. Só o cartão do comentário aberto passa da borda.
 - **Lombada:** opção nativa do grupo "Qual livro você quer começar?". A escolhida gira e mostra a capa.
 - **Meta do dia:** mostrador com 60 traços, um por minuto.

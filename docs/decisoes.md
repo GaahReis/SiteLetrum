@@ -73,7 +73,12 @@
 | S-65 | Na Biblioteca, clicar em um livro abre um painel como o do app, com status e formato de leitura. Ao salvar, o livro vai para o filtro do novo status. Nada fica guardado | 30/12/2026 |
 | S-66 | "Um estudo em vermelho" sai da Biblioteca por ainda usar a capa antiga. Só entram livros com capa ilustrada. "Lendo" passa a mostrar Moby Dick | 30/12/2026 |
 | S-67 | O site leva ao grupo de ofertas no Telegram e à Amazon, com ícones no topo e no rodapé e links com texto depois das dúvidas. O convite para o Telegram também está no Fale conosco. O link da Amazon é de afiliado e sempre diz isso, com o aviso "Estes são links de afiliado: podemos receber uma comissão pelas suas compras, sem custo extra para você.". São só links: nada dos dois carrega na página | 30/12/2026 |
-| S-68 | Os agentes de IA escolhem o modelo pelo tamanho da tarefa, como descreve o fim do [`AGENTS.md`](../AGENTS.md). Os perfis do Codex ficam em [`codex-perfis`](../codex-perfis), um arquivo por nível | 30/12/2026 |
+| S-68 | O app é totalmente grátis, sem recursos pagos. O preço entra nas dúvidas e nos dados estruturados | 31/12/2026 |
+| S-69 | Os textos dizem "diário de leitura" e "leitura conjunta", os termos que as pessoas usam na busca. A frase da abertura passa a dizer o que é o Letrum. Muda a frase da S-56, e o título da abertura continua | 31/12/2026 |
+| S-70 | O Ler junto ganha uma página própria (`ler-junto.html`), ligada à demonstração e ao rodapé | 31/12/2026 |
+| S-71 | O site publica um `llms.txt`, a pedido, mesmo sem uso confirmado pelos buscadores | 31/12/2026 |
+| S-72 | A página do Ler junto segue o estilo da principal, com as mesmas peças, em vez de uma composição própria | 31/12/2026 |
+| S-73 | Os agentes de IA escolhem o modelo pelo tamanho da tarefa, como descreve o fim do [`AGENTS.md`](../AGENTS.md). Os perfis do Codex ficam em [`codex-perfis`](../codex-perfis), um arquivo por nível | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 
@@ -94,6 +99,6 @@
 
 - Versão atual do ícone do app em vetor. Até lá, ele aparece só na aba do navegador e no atalho do celular
 - Capturas atuais do app. Até lá, o site usa composições de exemplo
-- Texto sobre preço e sobre a visibilidade das anotações
+- Texto sobre a visibilidade das anotações
 - Lista de espera com e-mail: depende de onde guardar os endereços, do consentimento e da política de privacidade
 - Domínio próprio
