@@ -430,6 +430,7 @@ html:not(.js) .hero__pick { display: none; }
 
 @media (max-width: 899px) {
   .hero__scene { display: flex; flex-direction: column; }
+  .hero:not(.hero--road) .marina .companion { width: 5.25rem; }
   .marina { order: -1; justify-content: flex-end; margin-bottom: 1rem; }
   .marina__says { margin-bottom: 1rem; }
   .hero h1 { font-size: clamp(2.375rem, 11vw, 4.5rem); }
@@ -443,7 +444,7 @@ html:not(.js) .hero__pick { display: none; }
   .hero__scene { --shelf: clamp(9.5rem, min(31vw, 100svh - 32.5rem), 32rem); display: flex; align-items: flex-end; }
   .companion--you { display: block; flex: none; width: calc(var(--shelf) * 0.34); margin-left: 1rem; }
   .marina { flex: 1; justify-content: flex-end; min-width: 0; }
-  .marina .companion { width: calc(var(--shelf) * 0.23); }
+  .hero:not(.hero--road) .marina .companion { width: calc(var(--shelf) * 0.29); }
   .marina__says { max-width: 15rem; margin-bottom: calc(var(--shelf) * 0.22); }
 }
 
