@@ -74,8 +74,8 @@ test('site no ar: indexável antes da loja, com título, descrição e respostas
   assert.ok(title.length <= 60, `${title.length}`);
   assert.ok(description.length >= 110 && description.length <= 160, `${description.length}`);
   const graph = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(html)[1])['@graph'];
-  assert.deepEqual(graph.map((item) => item['@type']), ['WebSite', 'MobileApplication', 'FAQPage']);
-  assert.ok(graph[2].mainEntity.every(({ acceptedAnswer }) => acceptedAnswer.text.length > 20));
+  assert.deepEqual(graph.map((item) => item['@type']), ['Organization', 'WebSite', 'MobileApplication', 'FAQPage']);
+  assert.ok(graph[3].mainEntity.every(({ acceptedAnswer }) => acceptedAnswer.text.length > 20));
 });
 
 test('publicado: indexável, com loja, rodapé, mapa do site e dados estruturados', async () => {
@@ -88,14 +88,20 @@ test('publicado: indexável, com loja, rodapé, mapa do site e dados estruturado
   const file = async (name) => (await page.request.get(new URL(name, page.url()).href)).text();
   assert.match(await file('robots.txt'), /Sitemap: https:\/\/example\.com\/sitemap\.xml/);
   assert.match(await file('sitemap.xml'), /<loc>https:\/\/example\.com\/<\/loc><lastmod>\d{4}-\d\d-\d\d</);
-  const [, app, faq] = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+  const [organization, , app, faq] = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
   assert.equal(app['@type'], 'MobileApplication');
   assert.equal(app.installUrl, STORE);
-  assert.deepEqual(app.sameAs, ['https://www.instagram.com/exemplo/']);
+  assert.deepEqual(app.sameAs, [STORE, APP_STORE]);
+  assert.deepEqual(organization.sameAs, ['https://www.instagram.com/exemplo/']);
+  assert.equal(app.publisher['@id'], organization['@id']);
+  const logo = await page.request.get(new URL(organization.logo.replace('https://example.com/', ''), page.url()).href);
+  assert.equal(logo.status(), 200);
   for (const place of ['banner', 'contentinfo']) {
     assert.equal(await page.getByRole(place).getByRole('link', { name: 'Instagram' }).getAttribute('href'), 'https://www.instagram.com/exemplo/');
   }
-  assert.equal(app.aggregateRating ?? app.offers, undefined);
+  assert.equal(app.aggregateRating, undefined);
+  assert.deepEqual(app.offers, { '@type': 'Offer', price: '0', priceCurrency: 'BRL' });
+  assert.match(faq.mainEntity.find(({ name }) => name === 'O Letrum é grátis?').acceptedAnswer.text, /totalmente grátis/);
   const visible = await page.locator('summary').allTextContents();
   assert.deepEqual(faq.mainEntity.map(({ name }) => name), visible.map((text) => text.trim()));
   await page.context().close();

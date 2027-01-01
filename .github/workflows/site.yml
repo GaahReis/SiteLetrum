@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        with:
+          # O mapa do site usa a data do último commit de cada página.
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 22

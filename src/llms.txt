@@ -1,0 +1,16 @@
+# Letrum
+
+> Letrum é um app de diário de leitura em português do Brasil, para Android e iPhone. A pessoa organiza a estante, cronometra a leitura, define metas, guarda anotações e lê o mesmo livro com um amigo, sem spoiler. O app é totalmente grátis.
+
+<!-- if:nostore -->
+O app ainda não foi lançado.
+
+<!-- endif:nostore -->
+O Letrum não é leitor de e-books e não fornece livros. Funciona com livro de papel, e-book e audiolivro. O Ler junto é para duas pessoas: o comentário de um capítulo só abre para quem já marcou aquele capítulo como terminado.
+
+## Páginas
+
+- [Início]({{siteUrl}}): o que o app faz e dúvidas frequentes
+<!-- if:contact -->
+- [Contato]({{siteUrl}}contato.html): dúvidas, sugestões e problemas
+<!-- endif:contact -->

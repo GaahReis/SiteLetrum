@@ -1,9 +1,11 @@
 // Fills src/index.html with site.config.json and writes dist/.
 // Usage: node build.mjs [config file] [output folder]
 import { createHash } from 'node:crypto';
+import { execFile } from 'node:child_process';
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -25,45 +27,98 @@ const storeLink = (name, url) =>
 
 // The same features the page shows, for search and answer engines.
 const FEATURES = [
+  'Leitura conjunta em dupla, com comentários por capítulo e sem spoiler',
   'Biblioteca com status de leitura e releituras',
   'Cronômetro com Tempo, Pomodoro, Páginas, Livre e Despertador',
   'Meta do dia e meta anual',
-  'Anotações e citações',
+  'Diário com anotações e citações',
   'Avaliação com estrelas, resenha e reações',
-  'Ler junto, com comentários por capítulo e sem spoiler',
   'Conquistas de leitura',
+  'Importação da biblioteca do Goodreads',
+  'Controle de livros emprestados',
 ];
 
 const soonButton = (name) =>
   `<button class="store" type="button" data-soon="${name}"><svg class="icon" aria-hidden="true"><use href="#${STORE_ICONS[name]}"/></svg><span><small>Em breve ${IN_STORE[name]}</small> ${name}</span></button>`;
 
-// Search engines read the app and the questions from here. No price, rating or download count.
-const structuredData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl, instagramUrl }) => {
-  const plain = (value) => value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const plain = (value) => value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+const questionsOf = (html) => {
+  const questions = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(
+    ([, name, text]) => ({ '@type': 'Question', name: plain(name), acceptedAnswer: { '@type': 'Answer', text: plain(text) } }),
+  );
+  return questions.length ? [{ '@type': 'FAQPage', mainEntity: questions }] : [];
+};
+
+// Search engines read who makes the app, the app and the questions from here. No rating or download count.
+const homeData = (html, { siteUrl, shareImage, storeUrl, appStoreUrl, instagramUrl, contactEmail }) => {
   const description = /<meta name="description" content="([^"]+)"/.exec(html)?.[1];
-  const site = { '@type': 'WebSite', name: 'Letrum', description, inLanguage: 'pt-BR', url: siteUrl };
+  const publisher = siteUrl && { publisher: { '@id': `${siteUrl}#organizacao` } };
+  const stores = [storeUrl, appStoreUrl].filter(Boolean);
+  const organization = {
+    '@type': 'Organization',
+    '@id': `${siteUrl}#organizacao`,
+    name: 'Letrum',
+    url: siteUrl,
+    logo: `${siteUrl}images/apple-touch-icon.png`,
+    ...(contactEmail && { email: contactEmail }),
+    ...(instagramUrl && { sameAs: [instagramUrl] }),
+  };
+  const site = { '@type': 'WebSite', '@id': `${siteUrl}#site`, name: 'Letrum', description, inLanguage: 'pt-BR', url: siteUrl, ...publisher };
   const app = {
     '@type': 'MobileApplication',
+    ...(siteUrl && { '@id': `${siteUrl}#app` }),
     name: 'Letrum',
     description,
+    disambiguatingDescription: 'App brasileiro de acompanhamento de leitura. Não é leitor de e-books.',
     applicationCategory: 'LifestyleApplication',
     featureList: FEATURES,
     operatingSystem: 'Android, iOS',
     inLanguage: 'pt-BR',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
     ...(siteUrl && { url: siteUrl }),
     ...(shareImage && { image: shareImage }),
-    ...(instagramUrl && { sameAs: [instagramUrl] }),
-    ...((storeUrl || appStoreUrl) && { installUrl: storeUrl || appStoreUrl }),
+    ...(stores.length && { installUrl: stores[0], sameAs: stores }),
+    ...publisher,
   };
-  const questions = [...html.matchAll(/<details[^>]*>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)].map(
-    ([, name, text]) => ({ '@type': 'Question', name: plain(name), acceptedAnswer: { '@type': 'Answer', text: plain(text) } }),
-  );
-  const graph = [...(siteUrl ? [site] : []), app, ...(questions.length ? [{ '@type': 'FAQPage', mainEntity: questions }] : [])];
+  return [...(siteUrl ? [organization, site] : []), app, ...questionsOf(html)];
+};
+
+// The other pages point to the app and to the site described in the home page.
+const pageData = (html, { siteUrl }, name, updated) => {
+  if (!siteUrl) return questionsOf(html);
+  const url = siteUrl + name;
+  const heading = plain(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)[1]);
+  return [
+    {
+      '@type': 'WebPage',
+      '@id': url,
+      url,
+      name: /<title>(.*?)<\/title>/.exec(html)[1],
+      description: /<meta name="description" content="([^"]+)"/.exec(html)[1],
+      inLanguage: 'pt-BR',
+      ...(updated && { dateModified: updated }),
+      isPartOf: { '@id': `${siteUrl}#site` },
+      about: { '@id': `${siteUrl}#app` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: siteUrl },
+        { '@type': 'ListItem', position: 2, name: heading, item: url },
+      ],
+    },
+    ...questionsOf(html),
+  ];
+};
+
+const structuredData = (html, config, name, updated) => {
+  const graph = name === 'index.html' ? homeData(html, config) : pageData(html, config, name, updated);
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
   return `<script type="application/ld+json">${json}</script>`;
 };
 
-export function render(template, config) {
+export function render(template, config, name = 'index.html', updated = '') {
   const { storeUrl = '', appStoreUrl = '', siteUrl = '', shareImage = '', supportUrl = '', contactEmail = '' } = config;
   if (storeUrl && !isStoreUrl(storeUrl)) {
     throw new Error('storeUrl precisa ser a ficha pública do Google Play.');
@@ -133,7 +188,7 @@ export function render(template, config) {
       if (!values[key]) throw new Error(`Valor ausente na configuração: ${key}`);
       return escapeHtml(values[key]);
     });
-  return html.replace('<!-- structured-data -->', () => structuredData(html, config));
+  return html.replace('<!-- structured-data -->', () => structuredData(html, config, name, updated));
 }
 
 // The address of each style, script and image carries a version, so that a new release never mixes with files the browser kept.
@@ -145,6 +200,12 @@ async function versionOf(src) {
   return hash.digest('hex').slice(0, 10);
 }
 
+// The day of the last commit that changed the page. Without the history, the date is left out instead of guessed.
+async function updatedOn(file) {
+  const { stdout } = await promisify(execFile)('git', ['log', '-1', '--format=%cs', '--', file], { cwd: root }).catch(() => ({ stdout: '' }));
+  return stdout.trim();
+}
+
 export async function build(configFile = resolve(root, 'site.config.json'), out = resolve(root, 'dist')) {
   const src = resolve(root, 'src');
   const config = JSON.parse(await readFile(configFile, 'utf8'));
@@ -153,18 +214,20 @@ export async function build(configFile = resolve(root, 'site.config.json'), out 
   const pages = ['index.html', ...(config.contactEmail ? ['contato.html'] : [])];
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
-  await cp(src, out, { recursive: true, filter: (path) => !path.endsWith('.html') });
+  await cp(src, out, { recursive: true, filter: (path) => !/\.(html|txt)$/.test(path) });
+  const updated = Object.fromEntries(await Promise.all(pages.map(async (name) => [name, await updatedOn(`src/${name}`)])));
   for (const name of pages) {
-    const html = render(await readFile(resolve(src, name), 'utf8'), config);
+    const html = render(await readFile(resolve(src, name), 'utf8'), config, name, updated[name]);
     await writeFile(resolve(out, name), html.replace(/((?:src|href)="(?:css|images|js)\/[^"?#]+)"/g, `$1?v=${version}"`));
   }
   // While the page has noindex, robots must still let crawlers in to read it. The sitemap waits for the indexing.
   const sitemap = config.indexable ? new URL('sitemap.xml', config.siteUrl).href : '';
   await writeFile(resolve(out, 'robots.txt'), `User-agent: *\nAllow: /\n${sitemap && `Sitemap: ${sitemap}\n`}`);
   if (sitemap) {
+    await writeFile(resolve(out, 'llms.txt'), render(await readFile(resolve(src, 'llms.txt'), 'utf8'), config));
     await writeFile(
       resolve(out, 'sitemap.xml'),
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((name) => `<url><loc>${escapeHtml(config.siteUrl + (name === 'index.html' ? '' : name))}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('')}</urlset>\n`,
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((name) => `<url><loc>${escapeHtml(config.siteUrl + (name === 'index.html' ? '' : name))}</loc>${updated[name] && `<lastmod>${updated[name]}</lastmod>`}</url>`).join('')}</urlset>\n`,
     );
   }
   return out;
