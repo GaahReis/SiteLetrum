@@ -78,6 +78,7 @@
 | S-70 | O Ler junto ganha uma página própria (`ler-junto.html`), ligada à demonstração e ao rodapé | 31/12/2026 |
 | S-71 | O site publica um `llms.txt`, a pedido, mesmo sem uso confirmado pelos buscadores | 31/12/2026 |
 | S-72 | A página do Ler junto segue o estilo da principal, com as mesmas peças, em vez de uma composição própria | 31/12/2026 |
+| S-73 | Os agentes de IA escolhem o modelo pelo tamanho da tarefa, como descreve o fim do [`AGENTS.md`](../AGENTS.md). Os perfis do Codex ficam em [`codex-perfis`](../codex-perfis), um arquivo por nível | 30/12/2026 |
 
 ## Proposto, à espera de aprovação
 
